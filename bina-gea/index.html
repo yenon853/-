@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בינה גאה</title>
+<meta name="description" content="קהילה גאה שלומדת את הקשר בין בינה מלאכותית לזהות מינית ומגדרית, ומשתפת ידע.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Varela+Round&display=swap">
+<style>
+/* בינה גאה: עמוד אחד נגלל, RTL. פעולה אחת בלבד: הצטרפות לקהילה. */
+:root{
+  --deep:#0B2E33;--primary:#125B63;--mid:#1AA3AC;--accent:#5FD4D7;--pink:#D6339B;--amber:#F0A63C;--bg:#F4FAFA;
+  --tint:#E6F4F5;--border:#D7E8EA;--display:'Suez One',Georgia,serif;--body:'Varela Round',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{margin:0;font-family:var(--body);color:var(--deep);background:var(--bg);font-size:1.25rem;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+img{max-width:100%;display:block}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:72px 0;scroll-margin-top:72px}
+section.white{background:#fff}
+section.tint{background:var(--tint)}
+.eyebrow{font-family:var(--display);font-size:1.4rem;color:var(--pink);letter-spacing:2px;display:block}
+h2{font-size:clamp(2.25rem,5.4vw,2.9rem);margin:6px 0 18px}
+.lead{font-size:1.4rem;max-width:640px;margin-bottom:26px}
+.note{font-size:1.1rem;color:var(--primary)}
+.small{font-size:1rem;color:var(--primary)}
+
+/* כפתורים */
+.btn{display:inline-block;min-height:48px;padding:14px 32px;border-radius:999px;text-decoration:none;font-size:1.25rem;border:2px solid var(--deep);background:var(--deep);color:#fff;box-shadow:0 6px 14px rgba(11,46,51,.2);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(11,46,51,.26)}
+.btn.big{padding:18px 44px;font-size:1.4rem}
+.btn[aria-disabled="true"]{opacity:.6;pointer-events:none}
+
+/* כותרת ולשון פנייה */
+.top{position:sticky;top:0;z-index:10;background:rgba(244,250,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep)}
+.brand b{font-family:var(--display);font-weight:400;font-size:1.5rem}
+.brand span{font-size:1.4rem;color:var(--primary)}
+.seg{display:flex;gap:2px;background:var(--tint);padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--border)}
+.seg button{min-height:40px;min-width:0;padding:4px 14px;border:0;border-radius:999px;background:transparent;color:var(--deep);font-size:1.05rem;transition:background .25s ease,color .25s ease}
+.seg button:hover{background:#fff}
+.seg button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* פתיחה */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:36px;padding-bottom:48px}
+.hero h1{font-size:clamp(2.5rem,7vw,3.8rem)}
+.hero h1 span{background:linear-gradient(90deg,#125B63,#1AA3AC,#D6339B,#F0A63C,#1AA3AC,#125B63);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 7s linear infinite}
+.sub{font-size:clamp(1.4rem,3.5vw,1.9rem);color:var(--primary)}
+@keyframes hue{to{background-position:300% 0}}
+
+/* נגן הפתיח: שלוש סצנות */
+.player{width:100%;max-width:900px;margin-top:10px;border-radius:16px;overflow:hidden;background:#051A1E;box-shadow:0 14px 32px rgba(11,46,51,.32);text-align:start}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:radial-gradient(60% 80% at 72% 28%,#1B7480 0%,#0B2E33 55%,#051A1E 100%);color:#fff;overflow:hidden;cursor:pointer}
+.stage .gemfx{position:absolute;inset-inline-end:6%;top:8%;width:clamp(56px,11%,110px);height:auto;filter:drop-shadow(0 0 14px rgba(95,212,215,.55));animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(10deg)}}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,2vw,18px);padding:8% 10%;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.scene.on{opacity:1;visibility:visible}
+.scene.on>*{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) both}
+.scene.on>*:nth-child(2){animation-delay:.35s}
+.scene.on>*:nth-child(3){animation-delay:.7s}
+.scene .open{font-family:var(--display);font-size:clamp(1.8rem,6.4vw,3.6rem);line-height:1.2;text-shadow:0 2px 0 #6FB6BB,0 10px 18px rgba(0,0,0,.4)}
+.scene .open.us{color:#EE6CC0}
+.scene h3{font-size:clamp(1.45rem,4.6vw,2.6rem);line-height:1.35;text-shadow:0 2px 0 #6FB6BB,0 10px 18px rgba(0,0,0,.4)}
+.scene h3 em{font-style:normal;color:var(--accent)}
+.teaser{display:inline-block;margin-top:6px;padding:12px 32px;border-radius:999px;background:var(--amber);color:var(--deep);text-decoration:none;font-family:var(--display);font-size:clamp(1.25rem,3.4vw,1.8rem);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#051A1E;direction:ltr}
+.pp{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center}
+.pp:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.track{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5FD4D7,#EE6CC0,#F0A63C)}
+.count{color:#E6F4F5;font-size:1rem;min-width:38px;text-align:end;font-variant-numeric:tabular-nums}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* כרטיסים וחלקי העמוד */
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 220px;min-width:0;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:8px;background:#fff;box-shadow:0 6px 16px rgba(11,46,51,.10)}
+.card h3{font-size:1.6rem}
+.card.first{border-inline-start:6px solid var(--amber)}
+.card .tag{align-self:flex-start;padding:4px 14px;border-radius:999px;font-size:1.05rem;background:var(--amber);color:var(--deep)}
+.card.tinted{background:var(--tint)}
+.kind{display:inline-block;margin-inline-start:10px;padding:4px 16px;border-radius:999px;font-family:var(--body);font-size:1.1rem;vertical-align:middle;background:#FDF3E0;color:var(--deep)}
+.kind.val{background:#FBE8F4}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:#fff;border:2px solid var(--border);border-radius:999px;padding:10px 20px;font-size:1.15rem;min-height:48px;display:flex;align-items:center}
+.row5 li{font-family:var(--display);font-size:1.3rem;flex:1 1 0;justify-content:center}
+.steps{display:flex;flex-wrap:wrap;gap:20px;counter-reset:s}
+.steps .card{counter-increment:s}
+.steps .card::before{content:counter(s);font-family:var(--display);font-size:2rem;color:var(--pink);line-height:1}
+.sub3{font-family:var(--display);font-size:1.7rem;margin:44px 0 16px}
+.leader{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px;background:#fff;border-radius:16px;padding:32px;box-shadow:0 10px 24px rgba(11,46,51,.12)}
+.leader .mark{flex:none;width:170px;height:170px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 24px rgba(11,46,51,.22),0 0 0 3px var(--mid)}
+.leader .mark img{width:100%;height:100%;object-fit:cover}
+.leader>div:last-child{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.leader p{font-size:1.3rem;line-height:1.5}
+.leader p.strong{font-family:var(--display);font-size:1.7rem;color:var(--primary)}
+.textlink{font-size:1.15rem}
+.hook{background:linear-gradient(160deg,#125B63 0%,#0B2E33 70%);color:#fff;text-align:center}
+.hook .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.hook .eyebrow{color:var(--accent)}
+.hook h2{color:#fff;margin:0}
+.hook .q{font-size:clamp(1.5rem,4vw,2rem);color:var(--accent);max-width:720px}
+.hook .lead{color:var(--tint);margin:0}
+.price{justify-content:center;margin:8px 0 18px}
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:15;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(244,250,250,.94);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
+.dock .btn{width:min(100%,420px);text-align:center;padding:13px 24px;font-size:1.3rem}
+footer{padding:36px 24px 120px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;border-top:1px solid var(--border)}
+.sig{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;padding:14px 26px;background:var(--tint);border-radius:16px;font-family:var(--display);color:var(--primary)}
+
+/* נגישות */
+.a11y{position:fixed;inset-inline-start:12px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:10px}
+.a11y-btn{width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(11,46,51,.35)}
+.a11y-panel{background:#fff;border:2px solid var(--deep);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 28px rgba(11,46,51,.3);min-width:200px}
+.a11y-panel[hidden]{display:none}
+.a11y-panel strong{font-family:var(--display);font-weight:400;font-size:1.3rem}
+.a11y-panel button{min-height:48px;font-size:1.2rem;text-align:start;padding:10px 14px;border-radius:12px;border:2px solid var(--border);background:#fff;color:var(--deep)}
+.a11y-panel button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+html.big{font-size:120%}
+html.hc{--primary:#0B2E33;--bg:#fff;--tint:#EAF3F4;--border:#0B2E33}
+html.hc .card,html.hc .leader{box-shadow:none;border:2px solid var(--deep)}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:560px){.brand b{font-size:1.25rem}.brand span{font-size:1.15rem}.seg button{padding:4px 11px}.stage{aspect-ratio:4/5}.row5{flex-wrap:wrap}.row5 li{flex:1 1 28%}}
+.swap{animation:fadeUp .5s cubic-bezier(.2,.7,.2,1)}
+</style>
+</head>
+<body>
+
+<!-- הגדרות: ממלאים כאן פעם אחת. join ריק = הכפתור מוצג "בקרוב". -->
+<script>
+const LINKS = {
+  share: "",                           // טופס לשיתוף רעיונות להדרכה
+  join: "",                            // קישור ההצטרפות לקהילה (טלגרם / ווטסאפ)
+  site: "https://yinonz-bina.com/"     // האתר האישי של ינון זנו
+};
+const TUTORIAL = {
+  when: "יום שלישי · 22.12.2026 · 20:30", // ריק = "יפורסם בקרוב"
+  where: "בזום",
+  link: ""                                // ריק = "נשלח לחברי הקהילה"
+};
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="בינה גאה, לראש העמוד">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 130 130"><polygon points="60,60 60,4 46,46" fill="#8FE9EB"/><polygon points="60,60 74,46 60,4" fill="#1AA3AC"/><polygon points="60,60 116,60 74,46" fill="#EE6CC0"/><polygon points="60,60 74,74 116,60" fill="#B52A85"/><polygon points="60,60 60,116 74,74" fill="#C98220"/><polygon points="60,60 46,74 60,116" fill="#F7BD5E"/><polygon points="60,60 4,60 46,74" fill="#147E86"/><polygon points="60,60 46,46 4,60" fill="#5FD4D7"/></svg>
+      <b>בינה</b><span>גאה</span>
+    </a>
+    <div class="seg" role="group" aria-label="לשון פנייה">
+      <button type="button" data-voice="f" aria-pressed="false">את</button>
+      <button type="button" data-voice="m" aria-pressed="false">אתה</button>
+      <button type="button" data-voice="p" aria-pressed="true">אתם</button>
+    </div>
+  </div>
+</header>
+
+<div class="a11y">
+  <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="נגישות">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8" fill="currentColor"/><path d="M4.5 8.5c5 1.6 10 1.6 15 0M12 9.8v5M12 14.8l-3.2 5.7M12 14.8l3.2 5.7"/></svg>
+  </button>
+  <div class="a11y-panel" id="a11y-panel" hidden>
+    <strong>נגישות</strong>
+    <button type="button" data-a11y="big" aria-pressed="false">טקסט גדול</button>
+    <button type="button" data-a11y="hc" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" data-a11y="calm" aria-pressed="false">בלי אנימציות</button>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- פתיחה -->
+  <div class="wrap hero">
+    <h1>בינה <span>גאה</span></h1>
+    <p class="sub">הקהילה שמחברת בין מגדר, זהות ובינה מלאכותית</p>
+
+    <div class="player" role="group" aria-label="פתיח הקהילה">
+      <div class="stage" id="stage">
+        <svg class="gemfx" aria-hidden="true" viewBox="0 0 130 130"><polygon points="60,60 60,4 46,46" fill="#8FE9EB"/><polygon points="60,60 74,46 60,4" fill="#1AA3AC"/><polygon points="60,60 116,60 74,46" fill="#EE6CC0"/><polygon points="60,60 74,74 116,60" fill="#B52A85"/><polygon points="60,60 60,116 74,74" fill="#C98220"/><polygon points="60,60 46,74 60,116" fill="#F7BD5E"/><polygon points="60,60 4,60 46,74" fill="#147E86"/><polygon points="60,60 46,46 4,60" fill="#5FD4D7"/></svg>
+        <div class="scene on"><p class="open">לומדים.</p><p class="open">משתפים.</p><p class="open us">מתחברים.</p></div>
+        <div class="scene"><h3>קהילה גאה שלומדת את הקשר בין בינה מלאכותית לזהות מינית ומגדרית, <em>ומשתפת ידע.</em></h3></div>
+        <div class="scene"><h3>מה אפליקציית ההיכרויות שלי מספרת עליי?</h3><a class="teaser" href="#tutorial">רק לאמיצים ›</a></div>
+      </div>
+      <div class="bar">
+        <button type="button" class="pp" id="pp" aria-label="הפעלה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path id="pp-icon" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+        <div class="track"><i id="prog"></i></div>
+        <span class="count" id="count">1/3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 · מי אנחנו -->
+  <section class="white" id="about">
+    <div class="wrap">
+      <span class="eyebrow">01</span>
+      <h2>מי אנחנו?</h2>
+      <p class="lead">קהילה לומדת, משתפת ויוצרת של הקהילה הגאה, בהובלת מתנדבות ומתנדבים.</p>
+      <div class="leader">
+        <div class="mark"><img src="yinon.jpg" width="170" height="170" alt="ינון זנו, מוביל הקהילה" loading="lazy"></div>
+        <div>
+          <p class="strong">אני ינון, מוביל הקהילה.</p>
+          <p>הכול התחיל מפחד: לגלות מי אני באמת, מול הבינה המלאכותית.</p>
+          <p>ואז הבנתי: הבינה המלאכותית לא מונגשת ולא מותאמת לקהילה שלנו.</p>
+          <p>כמה ידע מתפספס, ויכול להגיע ולהשפיע על כל הקהילה הגאה.</p>
+          <p>כל חיי אני בונה גשרים. כבר בישיבה, בין הקודש לחול.</p>
+          <p>ומשם זה הפך לצורך: לבנות גשר בין הקהילה שלנו לבינה המלאכותית.</p>
+          <p class="strong">הקהילה היא אנחנו. כולנו.</p>
+          <p class="small">ינון זנו, מומחה לטכנולוגיות למידה ולבינה מלאכותית בחינוך. <a class="textlink" id="site-link" href="#about" hidden>לאתר של ינון ←</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · הערך -->
+  <section class="tint" id="why">
+    <div class="wrap">
+      <span class="eyebrow">02 <i class="kind val">הערך</i></span>
+      <h2 data-f="מה תרוויחי בקהילה שלנו?" data-m="מה תרוויח בקהילה שלנו?">מה תרוויחו בקהילה שלנו?</h2>
+      <div class="cards">
+        <div class="card"><h3 data-f="קודם כל, את בבית" data-m="קודם כל, אתה בבית">קודם כל, אתם בבית</h3><p>להרגיש חלק מקבוצה זה כיף, וזה נעים.</p></div>
+        <div class="card"><h3>שימוש מושכל</h3><p>ידע מצטבר שהופך לכלים של יום-יום.</p></div>
+        <div class="card"><h3>לצורך שלך</h3><p>כלים לזהות שלך ולתחומי האחריות שלך.</p></div>
+        <div class="card"><h3>בונים יחד</h3><p>כל אחת ואחד יכולים לתרום ולהוביל.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · הדרכות ותוכן -->
+  <section class="white" id="tutorial">
+    <div class="wrap">
+      <span class="eyebrow">03 <i class="kind">פעולה · לומדים</i></span>
+      <h2>הדרכות ותוכן</h2>
+      <p class="lead">למידה והעשרה בנושאי מגדר, זהות ושימוש בבינה מלאכותית.</p>
+      <div class="card first">
+        <span class="tag">ההדרכה הראשונה</span>
+        <h3>מה אפליקציית ההיכרויות שלי מספרת עליי?</h3>
+        <ul class="chips">
+          <li>מתי: <b id="tut-when" style="margin-inline-start:6px">יפורסם בקרוב</b></li>
+          <li>איפה: <b id="tut-where" style="margin-inline-start:6px">יפורסם בקרוב</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · ידע שיתופי -->
+  <section class="tint" id="library">
+    <div class="wrap">
+      <span class="eyebrow">04 <i class="kind">פעולה · משתפים</i></span>
+      <h2>ידע שיתופי</h2>
+      <p class="lead">מאגר מתפתח של כלים, חומרים, רעיונות ותובנות מחברי הקהילה, עם חוברת פרומפטים מלווה.</p>
+      <ul class="chips">
+        <li>1 · אוספים</li><li>2 · שואלים</li><li>3 · מסיקים</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 · קבוצה אישית ומקצועית -->
+  <section class="white" id="groups">
+    <div class="wrap">
+      <span class="eyebrow">05 <i class="kind">פעולה · משתייכים</i></span>
+      <h2>קבוצה אישית ומקצועית</h2>
+      <p class="lead">מרחב לשיתוף, להתייעצות וליצירת קשרים משמעותיים, עם קבוצה לכל זהות.</p>
+      <ul class="chips row5">
+        <li>לסביות</li><li>הומואים</li><li>טרנס</li><li>בי</li><li>קוויר</li>
+      </ul>
+      <p class="lead" style="margin:26px 0 0;max-width:none">מחפשים מתנדבות ומתנדבים להובלת הקבוצות ולניהול תחומי הידע, עם חברות בקהילה, תוכן מקצועי ואירועים למתנדבים.</p>
+    </div>
+  </section>
+
+  <!-- 06 · מרחב לדיונים -->
+  <section class="hook" id="talk">
+    <div class="wrap">
+      <span class="eyebrow">06 <i class="kind">פעולה · דנים</i></span>
+      <h2>מרחב לדיונים</h2>
+      <p class="q" data-f="אם בינה מלאכותית תקרא את הצ׳אטים שלך, מה היא תספר לך עלייך?" data-m="אם בינה מלאכותית תקרא את הצ׳אטים שלך, מה היא תספר לך עליך?">אם בינה מלאכותית תקרא את הצ׳אטים שלכם, מה היא תספר לכם עליכם?</p>
+      <p class="lead">שיח מקצועי, העלאת שאלות, שיתוף בדילמות ולמידה מעמיתים.</p>
+    </div>
+  </section>
+
+  <!-- 07 · הצטרפות לקהילה -->
+  <section class="white" id="join">
+    <div class="wrap">
+      <span class="eyebrow">07 <i class="kind">פעולה · מצטרפים</i></span>
+      <h2 data-f="שלושה צעדים ואת בפנים" data-m="שלושה צעדים ואתה בפנים">שלושה צעדים ואתם בפנים</h2>
+      <div class="steps">
+        <div class="card"><h3>מצטרפים</h3><p>לחיצה אחת ודמי חברות סמליים.</p></div>
+        <div class="card"><h3>אומרים שלום</h3><p>משפט אחד על מה שמעניין אתכם.</p></div>
+        <div class="card"><h3>מתחילים ליצור</h3><p>טיפ, פרומפט או שאלה ראשונה.</p></div>
+      </div>
+      <h3 class="sub3">ככה שומרים על המקום</h3>
+      <ul class="chips">
+        <li>מכבדים כל זהות וכל רמת ידע</li>
+        <li>מה שנאמר כאן נשאר כאן</li>
+        <li>לא משתפים פרטים של אחרים</li>
+        <li>בלי פרסום ובלי ספאם</li>
+        <li>מגיל 18 ומעלה</li>
+      </ul>
+      <h3 class="sub3">הצטרפו לקהילה</h3>
+      <p class="lead" style="margin:0">המקום שלכם ללמוד, לשתף ולהשפיע. חברות שנתית בסכום סמלי.</p>
+      <ul class="chips price">
+        <li>30 הראשונים: <b style="margin-inline-start:6px">49 ₪ לשנה</b></li>
+        <li>אחריהם: <b style="margin-inline-start:6px">99 ₪ לשנה</b></li>
+      </ul>
+      <a class="btn big" id="join-btn" href="#join">הצטרפות לקהילה</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="sig"><span>מבית ינון זנו</span><span aria-hidden="true">|</span><span>בינה אנושית. יתרון טכנולוגי.</span></div>
+  <p class="small">דמי החברות הם 99 ₪ לשנה. הובלת הקהילה נעשית בהתנדבות. הקהילה מיועדת לבני 18 ומעלה בלבד.</p>
+</footer>
+
+<div class="dock"><a class="btn" id="dock-btn" href="#join">הצטרפות לקהילה</a></div>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  /* הכפתור היחיד */
+  ['join-btn', 'dock-btn'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (LINKS.join) { b.href = LINKS.join; b.target = '_blank'; b.rel = 'noopener'; }
+    else { b.setAttribute('aria-disabled', 'true'); b.textContent = 'הצטרפות לקהילה (בקרוב)'; }
+  });
+  var site = document.getElementById('site-link');
+  if (LINKS.site) { site.href = LINKS.site; site.target = '_blank'; site.rel = 'noopener'; site.hidden = false; }
+
+  /* פרטי ההדרכה */
+  if (TUTORIAL.when) document.getElementById('tut-when').textContent = TUTORIAL.when;
+  if (TUTORIAL.where) document.getElementById('tut-where').textContent = TUTORIAL.where;
+
+  /* לשון פנייה: את / אתה / אתם, ברירת מחדל "אתם" */
+  var voiced = Array.prototype.slice.call(document.querySelectorAll('[data-f]'));
+  voiced.forEach(function (el) { el.dataset.p = el.textContent; });
+  function setVoice(v, animate) {
+    if (v !== 'f' && v !== 'm') v = 'p';
+    voiced.forEach(function (el) {
+      el.textContent = el.dataset[v] === undefined ? el.dataset.p : el.dataset[v];
+      if (animate && !reduce) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+    });
+    document.querySelectorAll('[data-voice]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.voice === v)); });
+    store('gaava-voice', v);
+  }
+  document.querySelectorAll('[data-voice]').forEach(function (b) {
+    b.addEventListener('click', function () { setVoice(b.dataset.voice, true); });
+  });
+  setVoice(load('gaava-voice') || 'p');
+
+  /* נגישות */
+  var abtn = document.getElementById('a11y-btn'), apanel = document.getElementById('a11y-panel');
+  abtn.addEventListener('click', function () { apanel.hidden = !apanel.hidden; abtn.setAttribute('aria-expanded', String(!apanel.hidden)); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !apanel.hidden) { apanel.hidden = true; abtn.setAttribute('aria-expanded', 'false'); abtn.focus(); }
+  });
+  document.querySelectorAll('[data-a11y]').forEach(function (b) {
+    var k = b.dataset.a11y;
+    function set(on) { document.documentElement.classList.toggle(k, on); b.setAttribute('aria-pressed', String(on)); store('gaava-' + k, on ? '1' : ''); }
+    b.addEventListener('click', function () { set(b.getAttribute('aria-pressed') !== 'true'); });
+    set(load('gaava-' + k) === '1');
+  });
+
+  /* נגן הפתיח: שלוש סצנות, מתנגן לבד כשהוא נכנס למסך */
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('#stage .scene'));
+  var DUR = [6200, 7400, 6200], i = 0, t = 0, last = 0, playing = false, raf = 0, started = false;
+  var pp = document.getElementById('pp'), icon = document.getElementById('pp-icon'), prog = document.getElementById('prog'), count = document.getElementById('count');
+  var PLAY = 'M8 5v14l11-7z', PAUSE = 'M6 5h4v14H6zm8 0h4v14h-4z', REPLAY = 'M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z';
+  function paint() {
+    scenes.forEach(function (s, n) { s.classList.toggle('on', n === i); });
+    count.textContent = (i + 1) + '/' + scenes.length;
+  }
+  function setIcon() {
+    var ended = !playing && i === scenes.length - 1 && t >= DUR[i];
+    icon.setAttribute('d', playing ? PAUSE : (ended ? REPLAY : PLAY));
+    pp.setAttribute('aria-label', playing ? 'השהיה' : (ended ? 'הפעלה מחדש' : 'הפעלה'));
+  }
+  function frame(now) {
+    if (!playing) return;
+    t += now - last; last = now;
+    if (t >= DUR[i]) {
+      if (i < scenes.length - 1) { i++; t = 0; paint(); }
+      else { t = DUR[i]; playing = false; }
+    }
+    var done = i + Math.min(t / DUR[i], 1);
+    prog.style.width = (done / scenes.length * 100) + '%';
+    setIcon();
+    if (playing) raf = requestAnimationFrame(frame);
+  }
+  function play() {
+    if (i === scenes.length - 1 && t >= DUR[i]) { i = 0; t = 0; paint(); }
+    playing = true; started = true; last = performance.now(); setIcon(); raf = requestAnimationFrame(frame);
+  }
+  function pause() { if (!playing) return; playing = false; cancelAnimationFrame(raf); setIcon(); }
+  function toggle() { playing ? pause() : play(); }
+  pp.addEventListener('click', toggle);
+  document.getElementById('stage').addEventListener('click', toggle);
+  if (!reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !started) play();
+        else if (!e.isIntersecting) pause();
+      });
+    }, { threshold: 0.5 }).observe(document.getElementById('stage'));
+  }
+  paint(); setIcon();
+
+  /* כניסה עדינה של מקטעים בגלילה */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('swap'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('section .card, section .leader, section .lead').forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
