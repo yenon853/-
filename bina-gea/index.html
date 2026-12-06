@@ -231,6 +231,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 @media (min-width:980px){.join-grid{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
 .steps{margin-top:1.75rem;padding:0;list-style:none;counter-reset:st;display:grid;gap:.8rem;max-width:30rem}
 .steps li{counter-increment:st;display:flex;gap:.9rem;align-items:center;font-size:1.1rem}
+.steps a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
 .steps li::before{content:counter(st);flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--deep);font-family:var(--display)}
 .join-sub{margin-top:2.75rem;font-family:var(--display);font-size:1.5rem;color:var(--accent)}
 .join .join-text{margin-top:.75rem;font-size:1.1rem}
@@ -271,7 +272,7 @@ html.hc .join-form,html.hc .field input,html.hc .field select,html.hc .field tex
 <script>
 const LINKS = {
   volunteer: "",                     // טופס או קישור להתנדבות
-  join: "",                          // קישור ההצטרפות לקהילה (ווטסאפ / טלגרם)
+  join: "https://chat.whatsapp.com/C4aOEFNk1hL5gQas4Fg7NP",  // קבוצת הווטסאפ של הקהילה
   email: "",                         // לאן נשלח טופס ההצטרפות (ריק = הכפתור מציג "בקרוב")
   site: "https://yinonz-bina.com/"  // האתר הרשמי של ינון זנו
 };
@@ -508,7 +509,7 @@ const EVENT = {
         <p class="join-q">ההצטרפות חינם. ההובלה בהתנדבות.</p>
         <ol class="steps" aria-label="איך מצטרפים">
           <li><span>ממלאים את הפרטים כאן.</span></li>
-          <li><span>מקבלים קישור לקבוצה.</span></li>
+          <li><span>נכנסים <a href="https://chat.whatsapp.com/C4aOEFNk1hL5gQas4Fg7NP" target="_blank" rel="noopener">לקבוצת הווטסאפ</a>.</span></li>
           <li><span>אומרים שלום במשפט אחד על מה שמעניין אתכם.</span></li>
           <li><span>מתחילים ליצור: טיפ, פרומפט או שאלה ראשונה.</span></li>
         </ol>
