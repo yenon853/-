@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>בינה גאה</title>
-<meta name="description" content="קהילה גאה שלומדת את הקשר בין בינה מלאכותית לזהות מינית ומגדרית, ומשתפת ידע." />
+<meta name="description" content="הקהילה שמחברת בין מגדר, זהות ובינה מלאכותית." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Varela+Round&display=swap" rel="stylesheet" />
@@ -19,348 +19,140 @@ html{font-size:16px}
 @media (max-width:1024px){html{font-size:1.5625vw}}
 @media (max-width:640px){html{font-size:4.444444vw}}
 
-/* ---------- Tokens (בינה גאה) ---------- */
+/* ---------- Tokens ---------- */
 :root{
-  --background:#F4FAFA;--foreground:#0B2E33;
-  --brand:#125B63;--brand-deep:#0B2E33;--brand-light:#5FD4D7;--accent-teal:#1AA3AC;
-  --pink:#D6339B;--amber:#F0A63C;
-  --surface:#E6F4F5;--surface-card:#FFFFFF;
-  --ink:#0B2E33;--ink-soft:#4F6E71;--ghost:#CBE6E7;--hairline:#D3E7E8;--on-brand:#FFFFFF;
-  --radius-card:1.5rem;--radius-card-lg:2rem;--radius-pill:62.5rem;
+  --deep:#0B2E33;--primary:#125B63;--mid:#1AA3AC;--accent:#5FD4D7;--pink:#D6339B;--amber:#F0A63C;
+  --bg:#F4FAFA;--tint:#E3F1F2;--line:#CFE4E6;--ink-soft:#42656A;
   --display:'Suez One',Georgia,serif;--body:'Varela Round',system-ui,sans-serif;
+  --r:1.5rem;--r-lg:2.25rem;
 }
 
 /* ---------- Reset ---------- */
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
 [hidden]{display:none!important}
-html.locked{position:relative!important;overflow:hidden!important;height:100%!important}
-body{min-height:100vh;background:var(--background);color:var(--foreground);font-family:var(--body);font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.5}
-img{display:block;max-width:100%}
+html.locked{overflow:hidden!important;height:100%!important}
+body{min-height:100vh;background:var(--bg);color:var(--deep);font-family:var(--body);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer;font:inherit;color:inherit;background:none;border:0}
-ul{list-style:none}
-input,textarea{font:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-main{width:100%;overflow-x:clip;padding:.5rem}
-@media (min-width:640px){main{padding:.75rem}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2}
+p{text-wrap:pretty}
+.gem{display:block;flex-shrink:0}
 
-/* ---------- Shared ---------- */
-.ico{display:block;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.gem{display:block;width:1.5rem;height:1.5rem;flex-shrink:0}
-.brand{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--display);font-size:1.25rem;line-height:1;white-space:nowrap}
-.brand .gem{width:1.6rem;height:1.6rem}
-.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:400;letter-spacing:0}
-.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:var(--radius-pill);background:var(--pink)}
-.eyebrow.dark{color:var(--ink-soft)}
-.eyebrow.light{color:rgba(255,255,255,.75)}
-.eyebrow.light::before{background:var(--amber)}
-.h2{font-family:var(--display);font-size:clamp(2.2rem,4.6vw,3rem);font-weight:400;line-height:1.15;margin-top:1rem}
-.line-clip{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.18em}
-.line{display:block;will-change:transform,opacity}
-.clip{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em 0 .16em;margin:-.12em 0 -.16em}
-.w{display:inline-block;white-space:nowrap;will-change:transform,opacity}
-.fw{display:inline-block;will-change:transform,opacity}
-.pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius-pill);padding:.875rem 1.75rem;font-size:1rem;font-weight:400;transition:background .25s,color .25s;will-change:transform,opacity}
-.pill .ico{width:1rem;height:1rem}
-.pill.light{background:#fff;color:var(--brand-deep)}
-.pill.light:hover{background:var(--amber);color:var(--brand-deep)}
-.pill.dark{background:var(--brand-deep);color:#fff}
-.pill.dark:hover{background:var(--brand)}
-.pill.amber{background:var(--amber);color:var(--brand-deep)}
-.pill.amber:hover{background:#FFC46B}
-.pill[aria-disabled="true"]{opacity:.7;pointer-events:none}
-.dots{display:flex;align-items:center;gap:.5rem}
-.dot-btn{display:block;padding:.375rem}
-.dot{display:block;height:.4rem;width:.4rem;border-radius:var(--radius-pill);background:var(--ghost);transition:width .35s ease,background .35s ease}
-.dot-btn[aria-current="true"] .dot{width:1.4rem;background:var(--brand-deep)}
-.dots.light .dot{background:rgba(255,255,255,.4)}
-.dots.light .dot-btn[aria-current="true"] .dot{background:var(--amber)}
-.x-btn{width:2.5rem;height:2.5rem;border-radius:var(--radius-pill);display:grid;place-items:center;flex-shrink:0;background:var(--surface);color:var(--ink);transition:background .2s,color .2s}
-.x-btn:hover{background:var(--hairline)}
-.x-btn .ico{width:1.25rem;height:1.25rem}
-.x-ico{display:grid;place-items:center;will-change:transform}
-
-/* ---------- Loader curtain ---------- */
-.curtain{position:fixed;inset:0;z-index:200;background:var(--brand-deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;will-change:transform}
+/* ---------- Loader ---------- */
+.curtain{position:fixed;inset:0;z-index:200;background:var(--deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;will-change:transform}
 .loader-mark{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-size:1.75rem}
 .loader-mark .gem{width:2rem;height:2rem}
-.track{width:10rem;height:1px;border-radius:var(--radius-pill);background:rgba(255,255,255,.2);overflow:hidden}
+.track{width:10rem;height:2px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
 .fill{width:100%;height:100%;background:var(--amber);transform:scaleX(0);transform-origin:right center}
 
 /* ---------- Header ---------- */
-.hdr{position:relative;z-index:5;display:flex;align-items:center;padding:1rem 1.25rem 0;font-size:.9rem;color:#fff;gap:.75rem}
-@media (min-width:640px){.hdr{padding:1.5rem 2.5rem 0}}
-.hdr-nav{flex:1;display:none;gap:2rem}
+.hdr{position:relative;z-index:10;display:flex;align-items:center;gap:1rem;padding:1.25rem 1.25rem 0;color:#fff}
+@media (min-width:640px){.hdr{padding:1.75rem 2.5rem 0}}
+.brand{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--display);font-size:1.3rem;white-space:nowrap}
+.brand .gem{width:1.6rem;height:1.6rem}
+.hdr-nav{display:none;gap:2rem;margin-inline-start:auto;font-size:1rem}
 @media (min-width:1024px){.hdr-nav{display:flex}}
-.hdr-nav a{opacity:.9;transition:opacity .2s}
-.hdr-nav a:hover{opacity:1;color:var(--brand-light)}
-.hdr-brand{flex:1;display:flex;justify-content:center}
-.hdr-actions{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:.6rem}
-.seg{display:flex;gap:2px;background:rgba(255,255,255,.12);padding:3px;border-radius:var(--radius-pill);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.seg button{min-height:36px;padding:4px 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:#fff;font-size:.9rem;transition:background .25s,color .25s}
+.hdr-nav a{opacity:.85;transition:opacity .2s,color .2s}
+.hdr-nav a:hover{opacity:1;color:var(--accent)}
+.hdr-actions{margin-inline-start:auto;display:flex;align-items:center;gap:.6rem}
+@media (min-width:1024px){.hdr-actions{margin-inline-start:0}}
+.seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.seg button{min-height:36px;padding:4px 12px;border-radius:999px;color:#fff;font-size:.95rem;transition:background .25s,color .25s}
 .seg button:hover{background:rgba(255,255,255,.2)}
-.seg button[aria-pressed="true"]{background:var(--amber);color:var(--brand-deep)}
-.burger{width:2.5rem;height:2.5rem;border-radius:var(--radius-pill);background:rgba(255,255,255,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-content:center;gap:5px;transition:background .2s}
-.burger:hover{background:rgba(255,255,255,.25)}
-.burger span{display:block;width:1rem;height:1.5px;background:#fff}
-
-/* ---------- Accessibility ---------- */
+.seg button[aria-pressed="true"]{background:var(--amber);color:var(--deep)}
 .a11y{position:relative}
-.a11y-btn{width:2.5rem;height:2.5rem;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.a11y-btn{width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .a11y-btn:hover{background:rgba(255,255,255,.25)}
-.a11y-panel{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:60;background:#fff;border:2px solid var(--brand-deep);border-radius:var(--radius-card);padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 28px rgba(11,46,51,.3);min-width:210px;color:var(--ink)}
-.a11y-panel strong{font-family:var(--display);font-weight:400;font-size:1.15rem}
-.a11y-panel button{min-height:44px;font-size:1rem;text-align:start;padding:8px 14px;border-radius:14px;border:2px solid var(--hairline);background:#fff;color:var(--ink)}
-.a11y-panel button[aria-pressed="true"]{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.a11y-panel{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:60;width:12.5rem;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:#fff;color:var(--deep);box-shadow:0 14px 30px rgba(11,46,51,.3);border:2px solid var(--deep)}
+.a11y-panel strong{font-family:var(--display);font-weight:400;font-size:1.1rem}
+.a11y-panel button{min-height:44px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);text-align:start;font-size:1rem}
+.a11y-panel button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
 html.big{zoom:1.2}
-html.hc{--ink:#000;--ink-soft:#0B2E33;--background:#fff;--surface:#EAF3F4;--hairline:#0B2E33}
-html.hc .card,html.hc .tut,html.hc .leader{box-shadow:none;border:2px solid var(--brand-deep)}
-html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.hc{--bg:#fff;--tint:#EAF3F4;--line:#0B2E33;--ink-soft:#0B2E33}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
 
-/* ---------- Hero / intro ---------- */
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-card-lg);background:var(--brand-deep);color:#fff;min-height:calc(100svh - 1rem);display:flex;flex-direction:column}
-@media (min-width:640px){.hero{min-height:calc(100svh - 1.5rem)}}
-.hero-plate{position:absolute;inset:0;z-index:-10;overflow:hidden}
-.hero-plate-inner{position:absolute;left:0;right:0;top:-16%;height:132%;width:100%;will-change:transform;background:radial-gradient(60% 55% at 22% 30%,#1AA3AC 0%,rgba(18,91,99,0) 70%),radial-gradient(50% 50% at 85% 80%,#D6339B 0%,rgba(214,51,155,0) 70%),linear-gradient(160deg,#125B63 0%,#0B2E33 75%)}
-.plate-gem{position:absolute;inset-inline-end:-6%;top:6%;width:min(70vw,640px);height:auto;opacity:.22}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,46,51,.55),rgba(11,46,51,.25),rgba(11,46,51,.8))}
-.hero-title-wrap{padding:1rem 1.25rem 0}
-@media (min-width:640px){.hero-title-wrap{padding:1rem 2.5rem 0}}
-.hero-title{font-family:var(--display);font-weight:400;font-size:13vw;line-height:1.05;white-space:nowrap}
-.hero-bottom{margin-top:auto;padding:0 1.25rem 6.5rem;display:flex;flex-direction:column;gap:1.5rem}
-@media (min-width:640px){.hero-bottom{padding:0 2.5rem 6.5rem;flex-direction:row;justify-content:space-between;align-items:flex-end}}
-.tagline{font-family:var(--display);font-size:2.2rem;line-height:1.2;color:rgba(255,255,255,.92)}
-@media (min-width:1024px){.tagline{font-size:2.8rem}}
-.hero-cluster{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem}
+/* ---------- Section 1: purpose ---------- */
+.purpose{position:relative;isolation:isolate;overflow:hidden;margin:.5rem;border-radius:var(--r-lg);background:linear-gradient(160deg,var(--primary) 0%,var(--deep) 75%);color:#fff;min-height:calc(100svh - 1rem);display:flex;flex-direction:column}
+@media (min-width:640px){.purpose{margin:.75rem;min-height:calc(100svh - 1.5rem)}}
+.plate-gem{position:absolute;inset-inline-end:-8%;top:8%;width:min(78vw,760px);height:auto;opacity:.16;z-index:-1;will-change:transform}
+.purpose-title{padding:2.5rem 1.25rem 0;font-size:clamp(3.4rem,13vw,11rem);line-height:1.02;white-space:nowrap}
+@media (min-width:640px){.purpose-title{padding:3rem 2.5rem 0}}
+.word{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .04em .12em}
+.word>span{display:inline-block;will-change:transform,opacity}
+.purpose-body{margin-top:auto;padding:0 1.25rem 9rem;max-width:40rem}
+@media (min-width:640px){.purpose-body{padding:0 2.5rem 9.5rem}}
+.purpose-lead{font-family:var(--display);font-size:clamp(1.7rem,4.2vw,2.8rem);line-height:1.3;color:var(--accent);opacity:0;transform:translateY(16px);transition:opacity .9s ease .3s,transform .9s ease .3s}
+.loaded .purpose-lead{opacity:1;transform:none}
 
-.slider{display:flex;width:min(17rem,100%);flex-direction:column;gap:.75rem}
-.slide-stage{display:grid}
-.slide-card{grid-area:1/1;display:flex;align-items:center;gap:.75rem;border-radius:var(--radius-card);border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);padding:.75rem;box-shadow:0 20px 40px -16px rgba(11,46,51,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);will-change:transform,opacity}
-.slide-card.leaving{pointer-events:none}
-.sc-img{width:3.5rem;height:3.5rem;border-radius:.75rem;overflow:hidden;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,#1AA3AC,#125B63)}
-.sc-img .gem{width:2.2rem;height:2.2rem}
-.sc-brand{font-family:var(--display);font-size:.9rem}
-.sc-title{font-size:.85rem;opacity:.9;margin-top:.2rem;line-height:1.4}
-.sc-cta{display:inline-block;margin-top:.4rem;font-size:.8rem;color:var(--amber);text-decoration:underline;text-underline-offset:.25em}
+/* ---------- Section 2: what members gain ---------- */
+.gain{padding:6rem 1.25rem}
+@media (min-width:640px){.gain{padding:7rem 2.5rem}}
+.gain-head{max-width:46rem}
+.h2{font-size:clamp(2.4rem,5.6vw,4rem);line-height:1.12}
+.gain-split{margin-top:3rem;display:grid;gap:2rem;align-items:stretch}
+@media (min-width:1024px){.gain-split{grid-template-columns:minmax(18rem,26rem) 1fr;gap:3rem}}
 
-.member{width:100%;max-width:20rem;display:flex;gap:.75rem;align-items:stretch;padding:.75rem;border-radius:var(--radius-card);border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);box-shadow:0 20px 40px -16px rgba(11,46,51,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);will-change:transform,opacity}
-@media (min-width:640px){.member{max-width:15rem}}
-.member-left{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem}
-.member-val{font-family:var(--display);font-size:2rem;line-height:1}
-.avatars{display:flex}
-.avatars span{width:1.25rem;height:1.25rem;border-radius:var(--radius-pill);border:1px solid rgba(11,46,51,.4)}
-.avatars span+span{margin-inline-start:-.5rem}
-.member-cap{font-size:.8rem;opacity:.85;margin-top:.5rem}
-.member-img{width:4rem;aspect-ratio:3/4;border-radius:.75rem;overflow:hidden;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(160deg,#F0A63C,#D6339B)}
-.member-img .gem{width:2.2rem;height:2.2rem}
+/* Tablist (right side on desktop, row above panel on phones) */
+.tablist{display:flex;gap:.6rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.25rem;margin-inline:-.25rem}
+.tablist::-webkit-scrollbar{display:none}
+@media (min-width:1024px){.tablist{flex-direction:column;overflow:visible;margin:0;padding:0;gap:0}}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:.9rem;min-height:3rem;padding:.6rem 1.1rem;border-radius:999px;border:2px solid transparent;background:transparent;text-align:start;color:var(--deep);font-family:var(--display);font-size:1.15rem;line-height:1.25;transition:background .35s ease,border-color .35s ease,color .35s ease}
+.tab:hover{background:var(--tint)}
+.tab .tab-gem{width:1.1rem;height:1.1rem;flex-shrink:0;opacity:.45;transition:opacity .35s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tab[aria-selected="true"]{background:#fff;border-color:var(--deep);color:var(--deep)}
+.tab[aria-selected="true"] .tab-gem{opacity:1;transform:rotate(45deg)}
+@media (min-width:1024px){
+  .tab{border-radius:0;border:0;border-bottom:1px solid var(--line);padding:1.5rem .25rem;font-size:clamp(1.5rem,2.2vw,2rem);background:transparent!important}
+  .tab:first-child{border-top:1px solid var(--line)}
+  .tab:hover{color:var(--primary)}
+  .tab[aria-selected="true"]{color:var(--primary);border-color:var(--line);border-inline-start:6px solid var(--pink);padding-inline-start:1.1rem}
+  .tab[aria-selected="true"] .tab-gem{transform:rotate(45deg)}
+  .tab .tab-gem{width:1.4rem;height:1.4rem}
+}
 
-/* ---------- Cards / shared sections ---------- */
-section{scroll-margin-top:24px}
-.wrap-s{padding:5rem 1.25rem}
-@media (min-width:640px){.wrap-s{padding:6rem 2.5rem}}
-.card{border-radius:var(--radius-card);background:var(--surface-card);padding:1.5rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 8px 20px rgba(11,46,51,.08);will-change:transform,opacity}
-.card h3{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.25}
-.card p{font-size:1rem;color:var(--ink-soft);line-height:1.6}
-.cards{display:grid;gap:1.25rem;margin-top:2.5rem}
-@media (min-width:768px){.cards{grid-template-columns:repeat(4,1fr)}}
-.tag{align-self:flex-start;padding:.3rem .9rem;border-radius:var(--radius-pill);font-size:.9rem;background:var(--amber);color:var(--brand-deep)}
-.lead{font-size:1.2rem;color:var(--ink-soft);max-width:38rem;margin-top:1.25rem;line-height:1.65}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
-.chips li{background:#fff;border:2px solid var(--hairline);border-radius:var(--radius-pill);padding:.5rem 1.1rem;font-size:1rem;display:flex;align-items:center;gap:.4rem}
-.chips b{font-family:var(--display);font-weight:400}
-.kind{display:inline-block;margin-inline-start:.6rem;padding:.2rem .9rem;border-radius:var(--radius-pill);font-size:.85rem;vertical-align:middle;background:#FDF3E0;color:var(--brand-deep)}
+/* Panel */
+.panel{position:relative;overflow:hidden;border-radius:var(--r-lg);min-height:26rem;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;color:#fff;background:var(--panel-bg,linear-gradient(160deg,var(--mid),var(--primary)));transition:background .8s ease}
+@media (min-width:640px){.panel{padding:2.75rem;min-height:30rem}}
+.panel[data-idx="0"]{--panel-bg:linear-gradient(160deg,#1AA3AC 0%,#125B63 80%)}
+.panel[data-idx="1"]{--panel-bg:linear-gradient(160deg,#5FD4D7 0%,#1AA3AC 90%)}
+.panel[data-idx="2"]{--panel-bg:linear-gradient(160deg,#D6339B 0%,#7A1D5C 90%)}
+.panel[data-idx="3"]{--panel-bg:linear-gradient(160deg,#F0A63C 0%,#B5651D 90%)}
+.panel[data-idx="1"]{color:var(--deep)}
+.panel[data-idx="3"]{color:var(--deep)}
+.panel-gem{position:absolute;inset-inline-end:-12%;top:-8%;width:min(70%,22rem);height:auto;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform:rotate(calc(var(--turn,0) * 90deg))}
+.panel-body{position:relative;max-width:30rem;transition:opacity .45s ease,transform .45s ease}
+.panel-body.swap-out{opacity:0;transform:translateY(12px)}
+.panel-title{font-size:clamp(2rem,4.4vw,3rem);line-height:1.15}
+.panel-text{margin-top:1rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.55;max-width:26rem}
 
-/* ---------- 01 · About ---------- */
-.about{background:var(--background)}
-.fac-grid{display:grid;gap:2.5rem;align-items:end}
-@media (min-width:768px){.fac-grid{grid-template-columns:1fr 1fr}}
-.fac-intro{max-width:26rem}
-.fac-icon{width:4.5rem;height:4.5rem;border-radius:var(--radius-card);display:grid;place-items:center;background:linear-gradient(135deg,#1AA3AC,#125B63);will-change:transform,opacity}
-.fac-icon .gem{width:2.6rem;height:2.6rem}
-.fac-title{margin-top:1.5rem}
-.fac-body{font-size:1.05rem;color:var(--ink-soft);max-width:22rem;margin-top:1.25rem;line-height:1.7}
-.courts{display:flex;align-items:flex-end;gap:1.25rem}
-.court{position:relative;flex:1;aspect-ratio:3/4;border-radius:var(--radius-card);overflow:hidden;background:linear-gradient(160deg,#125B63,#0B2E33);will-change:transform,opacity}
-.court:nth-child(2){margin-bottom:2rem;background:linear-gradient(160deg,#D6339B,#7A1D5C)}
-.court-art{position:absolute;inset:0;display:grid;place-items:center}
-.court-art .gem{width:45%;height:auto;opacity:.9}
-.court-cap{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.9rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;padding:.75rem 1rem;background:rgba(11,46,51,.45)}
-.court-name{display:block;font-family:var(--display);font-size:1rem;line-height:1.3}
-.court-desc{display:block;font-size:.8rem;opacity:.9;margin-top:.25rem;line-height:1.45}
-.founder-link{display:inline-block;margin-top:1.25rem;font-size:1rem;color:var(--brand);text-decoration:underline;text-underline-offset:.25em}
-
-/* ---------- 02 · Value ---------- */
-.value{background:var(--surface)}
-.testi-grid{display:grid;gap:1.25rem;margin-top:2.5rem}
-@media (min-width:768px){.testi-grid{grid-template-columns:repeat(4,1fr)}}
-.testi-item{display:flex;will-change:transform,opacity}
-.t-card{flex:1;display:flex;flex-direction:column;justify-content:space-between;border-radius:var(--radius-card);background:#fff;padding:1.75rem;will-change:transform}
-.qgem{width:2rem;height:2rem}
-.t-card h3{font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.3;margin-top:1rem}
-.t-card p{font-size:1rem;color:var(--ink-soft);line-height:1.6;margin-top:.6rem}
-
-/* ---------- 03 · Tutorials ---------- */
-.tutorial{background:var(--background)}
-.tut{max-width:40rem;margin-top:2.5rem;border-radius:var(--radius-card-lg);background:var(--surface-card);padding:2rem;display:flex;flex-direction:column;gap:.9rem;border-inline-start:6px solid var(--amber);box-shadow:0 10px 24px rgba(11,46,51,.1);will-change:transform,opacity}
-.tut h3{font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1.3}
-.tut-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.5rem}
-.prog-list{margin-top:2.5rem}
-.prog-row{display:flex;align-items:center;gap:1.25rem;padding:1.5rem 0;border-top:1px solid var(--hairline);will-change:transform,opacity}
-.prog-list li:last-child .prog-row{border-bottom:1px solid var(--hairline)}
-.prog-idx{width:2.5rem;flex-shrink:0;font-family:var(--display);font-size:1.1rem;color:var(--pink)}
-.prog-text{flex:1;min-width:0}
-.prog-name{display:block;font-family:var(--display);font-size:1.5rem;line-height:1.25}
-@media (min-width:640px){.prog-name{font-size:1.75rem}}
-.prog-desc{display:block;font-size:1rem;color:var(--ink-soft);margin-top:.25rem}
-.prog-arrow{width:2.75rem;height:2.75rem;border-radius:var(--radius-pill);border:1px solid var(--hairline);display:grid;place-items:center;flex-shrink:0}
-.prog-arrow .ico{width:1.25rem;height:1.25rem}
-
-/* ---------- 05 · Groups (carousel) ---------- */
-.groups{position:relative;isolation:isolate;overflow:hidden;background:var(--background);padding:4rem 1.25rem}
-@media (min-width:640px){.groups{padding:5rem 2.5rem}}
-.groups-top{position:relative;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
-@media (min-width:640px){.groups-top{flex-direction:row;align-items:flex-start}}
-.pct-badge{width:7.5rem;height:7.5rem;border-radius:var(--radius-pill);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.5rem;will-change:transform,opacity}
-@media (min-width:640px){.pct-badge{width:8.5rem;height:8.5rem}}
-.pct-val{font-family:var(--display);font-size:1.9rem;line-height:1}
-.pct-cap{font-size:.75rem;color:var(--ink-soft);margin-top:.3rem;line-height:1.3}
-.badge-card{max-width:30rem;display:flex;gap:1rem;border-radius:var(--radius-card);background:var(--surface);padding:1.25rem;will-change:transform,opacity}
-@media (min-width:640px){.badge-card{gap:1.25rem;padding:1.5rem}}
-.chip{height:fit-content;border-radius:.75rem;background:#fff;padding:.5rem 1rem;font-family:var(--display);font-size:1.1rem}
-.badge-card h3{font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.3}
-.badge-card p{font-size:.95rem;color:var(--ink-soft);line-height:1.6;margin-top:.5rem}
-.ghost{position:relative;z-index:0;max-width:88rem;margin:3rem auto 0;font-family:var(--display);font-weight:400;font-size:8vw;line-height:1.15;color:var(--ghost);pointer-events:none;user-select:none}
-.ghost-row{display:flex;justify-content:space-between;align-items:baseline;gap:2vw}
-.gw{display:inline-block;will-change:transform}
-.gw.ink{color:var(--brand)}
-.coach{position:relative;display:block;width:13rem;aspect-ratio:3/4;margin:2.5rem auto 0;border-radius:var(--radius-card);background:linear-gradient(160deg,#1AA3AC,#125B63);overflow:hidden;transform:rotate(-5deg);z-index:10}
-@media (min-width:640px){.coach{width:16rem}}
-.coach-inner{position:absolute;inset:0;will-change:transform,opacity;display:grid;place-items:center}
-.coach-art .gem{width:50%;height:auto;opacity:.95}
-.glass{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;border-radius:.75rem;background:rgba(11,46,51,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;padding:.6rem .8rem}
-.coach-name{display:block;font-family:var(--display);font-size:1.05rem}
-.coach-role{display:block;font-size:.78rem;opacity:.9;line-height:1.4;margin-top:.15rem}
-.groups-controls{position:relative;z-index:20;margin-top:3rem;display:flex;align-items:center;justify-content:space-between}
-@media (min-width:640px){.groups-controls{margin-top:3rem}}
-.arrow{width:3rem;height:3rem;border-radius:var(--radius-pill);border:1px solid;display:grid;place-items:center;transition:background .25s,border-color .25s,color .25s}
-@media (min-width:640px){.arrow{width:3.5rem;height:3.5rem}}
-.arrow.outline{border-color:var(--hairline);color:var(--ink);background:transparent}
-.arrow.outline:hover{border-color:var(--ink)}
-.arrow.solid{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
-.arrow.solid:hover{background:var(--brand);border-color:var(--brand)}
-.arrow .ico{width:1.25rem;height:1.25rem}
-.arrow.prev .ico{transform:scaleX(-1)}
-.ai{display:grid;place-items:center;will-change:transform}
-
-/* ---------- 06 · Talk ---------- */
-.talk{background:linear-gradient(160deg,#125B63 0%,#0B2E33 70%);color:#fff;text-align:center}
-.talk .wrap-s{display:flex;flex-direction:column;align-items:center}
-.talk .eyebrow{color:rgba(255,255,255,.8)}
-.talk .eyebrow::before{background:var(--amber)}
-.q{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.4;color:var(--brand-light);max-width:40rem;margin-top:1.5rem}
-.talk .lead{color:rgba(255,255,255,.82);margin-top:1rem}
-
-/* ---------- Stats ---------- */
-.stats{background:var(--brand-deep);color:#fff;border-radius:var(--radius-card-lg);margin:.75rem .25rem 0;padding:5rem 1.25rem}
-@media (min-width:640px){.stats{padding:5rem 2.5rem}}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem 2rem;margin-top:3.5rem}
-@media (min-width:1024px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
-.stat{border-top:1px solid rgba(255,255,255,.2);padding-top:1.25rem;will-change:transform,opacity}
-.stat-val{display:block;font-family:var(--display);font-size:3.25rem;line-height:1;color:var(--amber)}
-@media (min-width:640px){.stat-val{font-size:4rem}}
-.stat-lbl{display:block;font-size:1rem;color:rgba(255,255,255,.75);margin-top:.75rem;line-height:1.4}
-
-/* ---------- 07 · Join ---------- */
-.join{background:var(--background)}
-.steps{display:grid;gap:1.25rem;margin-top:2.5rem;counter-reset:s}
-@media (min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{counter-increment:s}
-.step::before{content:counter(s);font-family:var(--display);font-size:2rem;color:var(--pink);line-height:1}
-.sub3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin-top:3.5rem}
-.price{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
-.price li{background:#fff;border:2px solid var(--hairline);border-radius:var(--radius-card);padding:1rem 1.25rem;font-size:1rem;color:var(--ink-soft)}
-.price b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--brand-deep)}
-.join-actions{margin-top:2rem;display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
-.join-note{font-size:.95rem;color:var(--ink-soft)}
-
-/* ---------- Dock (fixed join CTA) ---------- */
-.dock{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(244,250,250,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--hairline)}
-.dock .pill{width:min(100%,420px);justify-content:center;padding:.85rem 1.5rem;font-size:1.1rem}
+/* ---------- Section 3: join ---------- */
+.join{position:relative;isolation:isolate;overflow:hidden;margin:0 .5rem .5rem;border-radius:var(--r-lg);background:var(--deep);color:#fff;padding:6rem 1.25rem 5rem}
+@media (min-width:640px){.join{margin:0 .75rem .75rem;padding:7rem 2.5rem 6rem}}
+.join .h2{max-width:28rem}
+.join-text{margin-top:1.5rem;font-size:clamp(1.2rem,2.2vw,1.5rem);max-width:34rem;color:rgba(255,255,255,.85)}
+.join-actions{margin-top:2.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:.9rem 2rem;border-radius:999px;font-size:1.15rem;background:var(--amber);color:var(--deep);transition:background .25s,transform .25s}
+.pill:hover{background:#FFC46B;transform:translateY(-2px)}
+.pill[aria-disabled="true"]{opacity:.7;pointer-events:none}
+.join-note{font-size:1rem;color:rgba(255,255,255,.7)}
+.join-gem{position:absolute;inset-inline-start:-6%;bottom:-18%;width:min(60vw,420px);opacity:.1;pointer-events:none;z-index:-1}
 
 /* ---------- Footer ---------- */
-.footer{background:var(--brand-deep);color:#fff;border-radius:var(--radius-card-lg);margin-top:.75rem;padding:3.5rem 1.25rem 7.5rem}
-@media (min-width:640px){.footer{padding:4rem 2.5rem 7.5rem}}
-.cta-band{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2rem;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:3rem}
-@media (min-width:640px){.cta-band{flex-direction:row;align-items:flex-end}}
-.cta-title{font-family:var(--display);font-size:3rem;line-height:1.2;margin-top:1rem}
-.foot-grid{display:grid;gap:2.5rem;padding:3rem 0}
-@media (min-width:768px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
-.foot-brand{max-width:22rem}
-.foot-blurb{font-size:.95rem;color:rgba(255,255,255,.7);margin-top:1rem;line-height:1.6}
-.foot-h{font-family:var(--display);font-weight:400;font-size:1.1rem;color:var(--amber)}
-.foot-links{display:grid;gap:.7rem;margin-top:1rem;font-size:1rem;color:rgba(255,255,255,.85)}
-.foot-links a:hover{color:#fff;text-decoration:underline}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:1.75rem;display:flex;flex-direction:column;gap:1rem;font-size:.9rem;color:rgba(255,255,255,.65)}
-@media (min-width:640px){.foot-bottom{flex-direction:row;justify-content:space-between;align-items:center}}
-.sig{display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 1rem;background:rgba(255,255,255,.08);border-radius:var(--radius-pill);font-family:var(--display);color:#fff}
-.sig .gem{width:1.2rem;height:1.2rem}
+.foot{display:flex;flex-direction:column;gap:.75rem;align-items:center;text-align:center;padding:2.5rem 1.25rem 8rem;font-size:.95rem;color:var(--ink-soft)}
+.sig{font-family:var(--display);color:var(--primary);font-size:1.05rem}
+.foot a{text-decoration:underline;text-underline-offset:.25em}
 
-/* ---------- Contact / share modal ---------- */
-.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:.75rem;pointer-events:none}
-@media (min-width:640px){.modal{align-items:center;padding:1.5rem}}
-.modal.open{pointer-events:auto}
-.modal-backdrop{position:absolute;inset:0;background:rgba(11,46,51,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0}
-.modal-panel{position:relative;width:100%;max-height:92svh;overflow-y:auto;border-radius:var(--radius-card-lg);background:var(--surface-card);color:var(--ink);padding:1.5rem;box-shadow:0 40px 80px -20px rgba(11,46,51,.5);opacity:0;will-change:transform,opacity}
-@media (min-width:640px){.modal-panel{max-width:32rem;padding:2rem}}
-.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-.modal-title{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin-top:.5rem}
-@media (min-width:640px){.modal-title{font-size:2.4rem}}
-.visit-form{margin-top:1.5rem;display:flex;flex-direction:column;gap:1rem}
-.field{display:flex;flex-direction:column;gap:.45rem}
-.field span{font-size:.95rem;color:var(--ink-soft)}
-.field input,.field textarea{width:100%;border-radius:.9rem;border:1px solid var(--hairline);background:var(--background);padding:.75rem 1rem;font-size:1rem;color:var(--ink);resize:vertical}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand-light);box-shadow:0 0 0 3px rgba(95,212,215,.35)}
-.submit{align-self:flex-start;border-radius:var(--radius-pill);background:var(--brand-deep);color:#fff;padding:.85rem 1.75rem;font-size:1rem;transition:background .25s}
-.submit:hover{background:var(--brand)}
-.visit-ok{margin-top:1.5rem;border-radius:var(--radius-card);background:var(--surface);padding:1.5rem;text-align:center}
-.ok-check{width:3rem;height:3rem;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;margin:0 auto}
-.ok-check .ico{width:1.5rem;height:1.5rem}
-.ok-title{font-family:var(--display);font-size:1.2rem;margin-top:1rem}
-.ok-sub{font-size:.95rem;color:var(--ink-soft);margin-top:.5rem;line-height:1.6}
-.ok-done{margin-top:1.25rem;border-radius:var(--radius-pill);background:var(--brand-deep);color:#fff;padding:.85rem 1.75rem;font-size:1rem;transition:background .25s}
-.ok-done:hover{background:var(--brand)}
-
-/* ---------- Fullscreen menu ---------- */
-.menu{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;pointer-events:none;color:#fff}
-.menu.open{pointer-events:auto}
-.menu-backdrop{position:absolute;inset:0;background:var(--brand-deep);opacity:0}
-.menu-panel{position:relative;flex:1;display:flex;flex-direction:column;padding:.5rem;opacity:0;will-change:transform,opacity}
-@media (min-width:640px){.menu-panel{padding:.75rem}}
-.menu-inner{flex:1;display:flex;flex-direction:column;padding:1.5rem}
-@media (min-width:640px){.menu-inner{padding:2.5rem}}
-.menu .x-btn{background:rgba(255,255,255,.15);color:#fff}
-.menu .x-btn:hover{background:rgba(255,255,255,.25)}
-.menu-top{display:flex;align-items:center;justify-content:space-between}
-.menu-nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.35rem}
-.menu-item{will-change:transform,opacity}
-.menu-link{display:block;font-family:var(--display);font-size:2.4rem;line-height:1.3;transition:color .2s}
-@media (min-width:640px){.menu-link{font-size:3.6rem}}
-.menu-link:hover{color:var(--amber)}
-.menu-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:2rem;display:flex;flex-direction:column;gap:1.25rem}
-@media (min-width:640px){.menu-bottom{flex-direction:row;justify-content:space-between;align-items:center}}
-.menu-bottom p{color:rgba(255,255,255,.75);font-size:.95rem}
+/* ---------- Fixed join bar ---------- */
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(244,250,250,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.dock .pill{width:min(100%,420px)}
 
 /* ---------- Mobile tweaks ---------- */
 @media (max-width:560px){
-  .hdr-actions{gap:.4rem}
-  .hdr-brand .brand span{display:none}
-  .seg button{padding:4px 9px;font-size:.85rem}
-  .courts{gap:.75rem}
-  .court-cap{left:.5rem;right:.5rem;bottom:.5rem;padding:.55rem .65rem}
-  .court-desc{display:none}
+  .seg button{padding:4px 9px;font-size:.88rem}
+  .hdr .brand span{display:none}
 }
 </style>
 </head>
@@ -369,29 +161,20 @@ section{scroll-margin-top:24px}
 <!-- הגדרות: ממלאים כאן פעם אחת. join ריק = הכפתורים מוצגים "בקרוב". -->
 <script>
 const LINKS = {
-  share: "",                         // טופס לשיתוף רעיונות להדרכה (אם ריק - הטופס בתוך העמוד)
   join: "",                          // קישור ההצטרפות לקהילה (טלגרם / ווטסאפ)
-  site: "https://yinonz-bina.com/"  // האתר האישי של ינון זנו
-};
-const TUTORIAL = {
-  when: "יום שלישי · 22.12.2026 · 20:30", // ריק = "יפורסם בקרוב"
-  where: "בזום",
-  link: ""                                // ריק = "נשלח לחברי הקהילה"
+  site: "https://yinonz-bina.com/"  // האתר הרשמי של ינון זנו
 };
 </script>
 
 <!-- Shared icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-gem" viewBox="0 0 130 130"><polygon points="60,60 60,4 46,46" fill="#8FE9EB"/><polygon points="60,60 74,46 60,4" fill="#1AA3AC"/><polygon points="60,60 116,60 74,46" fill="#EE6CC0"/><polygon points="60,60 74,74 116,60" fill="#B52A85"/><polygon points="60,60 60,116 74,74" fill="#C98220"/><polygon points="60,60 46,74 60,116" fill="#F7BD5E"/><polygon points="60,60 4,60 46,74" fill="#147E86"/><polygon points="60,60 46,46 4,60" fill="#5FD4D7"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
 </svg>
 
 <!-- Intro loader -->
 <div class="curtain" id="curtain" role="status" aria-label="טוען">
-  <div class="loader-mark" id="loader-mark">
-    <svg class="gem" aria-hidden="true"><use href="#i-gem"/></svg>
+  <div class="loader-mark">
+    <svg class="gem" width="32" height="32" aria-hidden="true"><use href="#i-gem"/></svg>
     <span>בינה גאה</span>
   </div>
   <div class="track"><div class="fill" id="loader-fill"></div></div>
@@ -399,392 +182,104 @@ const TUTORIAL = {
 
 <main>
 
-  <!-- 00 · פתיחה (נגן הפתיח) -->
-  <section class="hero" data-hero id="top" aria-label="פתיחה">
-    <div class="hero-plate" aria-hidden="true">
-      <div class="hero-plate-inner" data-plate>
-        <svg class="plate-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+  <!-- 1 · מטרת הקהילה -->
+  <section class="purpose" id="top" aria-label="מטרת הקהילה">
+  <header class="hdr">
+    <a class="brand" href="#top" aria-label="בינה גאה, לראש העמוד">
+      <svg class="gem" width="26" height="26" aria-hidden="true"><use href="#i-gem"/></svg>
+      <span>בינה גאה</span>
+    </a>
+    <nav class="hdr-nav" aria-label="ניווט">
+      <a href="#gain">מה תרוויחו</a>
+      <a href="#join">הצטרפות</a>
+    </nav>
+    <div class="hdr-actions">
+      <div class="seg" role="group" aria-label="לשון פנייה">
+        <button type="button" data-voice="f" aria-pressed="false">את</button>
+        <button type="button" data-voice="m" aria-pressed="false">אתה</button>
+        <button type="button" data-voice="p" aria-pressed="true">אתם</button>
       </div>
-      <div class="hero-overlay"></div>
-    </div>
-
-    <header class="hdr">
-      <nav class="hdr-nav" aria-label="ראשי">
-        <a href="#about">מי אנחנו</a>
-        <a href="#tutorial">הדרכות</a>
-        <a href="#groups">קבוצות</a>
-        <a href="#join">הצטרפות</a>
-      </nav>
-      <div class="hdr-brand">
-        <a class="brand" href="#top" aria-label="בינה גאה, לראש העמוד">
-          <svg class="gem" aria-hidden="true"><use href="#i-gem"/></svg>
-          <span>בינה גאה</span>
-        </a>
-      </div>
-      <div class="hdr-actions">
-        <div class="seg" role="group" aria-label="לשון פנייה">
-          <button type="button" data-voice="f" aria-pressed="false">את</button>
-          <button type="button" data-voice="m" aria-pressed="false">אתה</button>
-          <button type="button" data-voice="p" aria-pressed="true">אתם</button>
-        </div>
-        <div class="a11y">
-          <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="נגישות">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8" fill="currentColor"/><path d="M4.5 8.5c5 1.6 10 1.6 15 0M12 9.8v5M12 14.8l-3.2 5.7M12 14.8l3.2 5.7"/></svg>
-          </button>
-          <div class="a11y-panel" id="a11y-panel" hidden>
-            <strong>נגישות</strong>
-            <button type="button" data-a11y="big" aria-pressed="false">טקסט גדול</button>
-            <button type="button" data-a11y="hc" aria-pressed="false">ניגודיות גבוהה</button>
-            <button type="button" data-a11y="calm" aria-pressed="false">בלי אנימציות</button>
-          </div>
-        </div>
-        <button type="button" class="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu" data-open-menu><span></span><span></span></button>
-      </div>
-    </header>
-
-    <div class="hero-title-wrap">
-      <h1 class="hero-title" id="hero-title">בינה גאה</h1>
-    </div>
-
-    <div class="hero-bottom">
-      <p class="tagline" data-stack data-manual data-base="350" data-stagger="110" data-dur="900">
-        <span class="line-clip"><span class="line">לומדים. משתפים.</span></span>
-        <span class="line-clip"><span class="line">מתחברים.</span></span>
-      </p>
-
-      <div class="hero-cluster">
-        <div class="slider" data-slider>
-          <div class="slide-stage" data-slide-stage></div>
-          <div class="dots light" data-slider-dots></div>
-        </div>
-
-        <article class="member" data-member>
-          <div class="member-left">
-            <p class="member-val">30</p>
-            <div>
-              <div class="avatars" aria-hidden="true">
-                <span style="background:#5FD4D7"></span><span style="background:#F0A63C"></span><span style="background:#D6339B"></span><span style="background:#ffffff"></span>
-              </div>
-              <p class="member-cap">מקומות ראשונים ב-49 ₪ לשנה</p>
-            </div>
-          </div>
-          <div class="member-img" aria-hidden="true"><svg class="gem" viewBox="0 0 130 130"><use href="#i-gem"/></svg></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 01 · מי אנחנו -->
-  <section class="about wrap-s" id="about" aria-labelledby="about-title">
-    <div class="fac-grid">
-      <div class="fac-intro">
-        <span class="eyebrow dark">01 · מי אנחנו</span>
-        <div class="fac-icon" aria-hidden="true"><svg class="gem" viewBox="0 0 130 130"><use href="#i-gem"/></svg></div>
-        <h2 class="h2 fac-title" id="about-title" data-stack data-stagger="120">
-          <span class="line-clip"><span class="line">מי אנחנו?</span></span>
-        </h2>
-        <p class="fac-body" data-fade>קהילה לומדת, משתפת ויוצרת של הקהילה הגאה, בהובלת מתנדבות ומתנדבים.</p>
-        <a class="founder-link" href="#about" data-site hidden>לאתר של ינון ←</a>
-      </div>
-
-      <div class="courts">
-        <figure class="court">
-          <div class="court-art" aria-hidden="true"><svg class="gem" viewBox="0 0 130 130"><use href="#i-gem"/></svg></div>
-          <figcaption class="court-cap">
-            <span class="court-name">אני ינון, מוביל הקהילה</span>
-            <span class="court-desc">הכול התחיל מפחד לגלות מי אני באמת, מול הבינה המלאכותית.</span>
-          </figcaption>
-        </figure>
-        <figure class="court">
-          <div class="court-art" aria-hidden="true"><svg class="gem" viewBox="0 0 130 130"><use href="#i-gem"/></svg></div>
-          <figcaption class="court-cap">
-            <span class="court-name">הקהילה היא אנחנו. כולנו.</span>
-            <span class="court-desc">בונים גשר בין הקהילה הגאה לבינה המלאכותית, כדי שהידע לא יתפספס.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 · הערך -->
-  <section class="value wrap-s" id="why" aria-labelledby="why-title">
-    <span class="eyebrow dark">02 · הערך</span>
-    <h2 class="h2" id="why-title" data-stack>
-      <span class="line-clip"><span class="line">מה תרוויחו</span></span>
-      <span class="line-clip"><span class="line">בקהילה שלנו?</span></span>
-    </h2>
-    <ul class="testi-grid">
-      <li class="testi-item">
-        <article class="t-card">
-          <svg class="qgem" aria-hidden="true"><use href="#i-gem"/></svg>
-          <div>
-            <h3 data-f="קודם כל, את בבית" data-m="קודם כל, אתה בבית">קודם כל, אתם בבית</h3>
-            <p data-f="להרגיש חלק מקבוצה זה כיף, וזה נעים." data-m="להרגיש חלק מקבוצה זה כיף, וזה נעים.">להרגיש חלק מקבוצה זה כיף, וזה נעים.</p>
-          </div>
-        </article>
-      </li>
-      <li class="testi-item">
-        <article class="t-card">
-          <svg class="qgem" aria-hidden="true"><use href="#i-gem"/></svg>
-          <div><h3>שימוש מושכל</h3><p>ידע מצטבר שהופך לכלים של יום-יום.</p></div>
-        </article>
-      </li>
-      <li class="testi-item">
-        <article class="t-card">
-          <svg class="qgem" aria-hidden="true"><use href="#i-gem"/></svg>
-          <div><h3>לצורך שלכם</h3><p>כלים לזהות שלכם ולתחומי האחריות שלכם.</p></div>
-        </article>
-      </li>
-      <li class="testi-item">
-        <article class="t-card">
-          <svg class="qgem" aria-hidden="true"><use href="#i-gem"/></svg>
-          <div><h3>בונים יחד</h3><p>כל אחת ואחד יכולים לתרום ולהוביל.</p></div>
-        </article>
-      </li>
-    </ul>
-  </section>
-
-  <!-- 03 · הדרכות ותוכן -->
-  <section class="tutorial wrap-s" id="tutorial" aria-labelledby="tut-title">
-    <span class="eyebrow dark">03 · הדרכות <i class="kind">לומדים</i></span>
-    <h2 class="h2" id="tut-title" data-stack>
-      <span class="line-clip"><span class="line">הדרכות ותוכן</span></span>
-    </h2>
-    <p class="lead">למידה והעשרה בנושאי מגדר, זהות ושימוש בבינה מלאכותית.</p>
-
-    <article class="tut">
-      <span class="tag">ההדרכה הראשונה</span>
-      <h3>מה אפליקציית ההיכרויות שלי מספרת עליי?</h3>
-      <ul class="chips">
-        <li>מתי: <b id="tut-when">יפורסם בקרוב</b></li>
-        <li>איפה: <b id="tut-where">יפורסם בקרוב</b></li>
-      </ul>
-      <div class="tut-actions">
-        <a class="pill dark" id="tut-link" href="#tutorial" aria-disabled="true">להרשמה</a>
-        <button type="button" class="pill light" style="color:var(--brand-deep);box-shadow:inset 0 0 0 2px var(--hairline)" data-open-contact>שתפו רעיון להדרכה</button>
-      </div>
-    </article>
-  </section>
-
-  <!-- 04 · ידע שיתופי -->
-  <section class="wrap-s" id="library" aria-labelledby="lib-title" style="background:var(--surface)">
-    <span class="eyebrow dark">04 · ידע שיתופי <i class="kind">משתפים</i></span>
-    <h2 class="h2" id="lib-title" data-stack>
-      <span class="line-clip"><span class="line">ידע שיתופי</span></span>
-    </h2>
-    <p class="lead">מאגר מתפתח של כלים, חומרים, רעיונות ותובנות מחברי הקהילה, עם חוברת פרומפטים מלווה.</p>
-    <ul class="prog-list">
-      <li><div class="prog-row"><span class="prog-idx">01</span><span class="prog-text"><span class="prog-name">אוספים</span><span class="prog-desc">כלים, חומרים ורעיונות מחברי הקהילה.</span></span></div></li>
-      <li><div class="prog-row"><span class="prog-idx">02</span><span class="prog-text"><span class="prog-name">שואלים</span><span class="prog-desc">שאלות על בינה מלאכותית, זהות ושימוש בה.</span></span></div></li>
-      <li><div class="prog-row"><span class="prog-idx">03</span><span class="prog-text"><span class="prog-name">מסיקים</span><span class="prog-desc">תובנות מעשיות שאפשר להשתמש בהן מחר בבוקר.</span></span></div></li>
-    </ul>
-  </section>
-
-  <!-- 05 · קבוצה אישית ומקצועית (קרוסלה) -->
-  <section class="groups" id="groups" aria-labelledby="groups-title">
-    <div class="groups-top">
-      <div class="pct-badge">
-        <p class="pct-val">5</p>
-        <p class="pct-cap">קבוצות אישיות ומקצועיות</p>
-      </div>
-      <article class="badge-card">
-        <span class="chip">#05</span>
-        <div>
-          <h3>קבוצה לכל זהות</h3>
-          <p>מרחב לשיתוף, להתייעצות וליצירת קשרים משמעותיים, עם קבוצה שמתאימה לכם.</p>
-        </div>
-      </article>
-    </div>
-
-    <h2 class="ghost" id="groups-title" aria-label="מתחברים לכל זהות">
-      <span class="ghost-row">
-        <span class="gw"><span class="clip"><span class="w">לסביות</span></span></span>
-        <span class="gw"><span class="clip"><span class="w">מתחברות</span></span></span>
-      </span>
-      <span class="ghost-row">
-        <span class="gw ink"><span class="clip"><span class="w">ומשתפות</span></span></span>
-        <span class="gw"><span class="clip"><span class="w">ידע</span></span></span>
-      </span>
-    </h2>
-
-    <figure class="coach">
-      <div class="coach-inner" data-coach-inner>
-        <div class="coach-art" aria-hidden="true"><svg class="gem" viewBox="0 0 130 130"><use href="#i-gem"/></svg></div>
-        <div class="glass">
-          <span class="coach-name" data-coach-name>לסביות</span>
-          <span class="coach-role" data-coach-role>שיח, תמיכה וידע מקצועי</span>
+      <div class="a11y">
+        <button type="button" class="a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="נגישות">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8" fill="currentColor"/><path d="M4.5 8.5c5 1.6 10 1.6 15 0M12 9.8v5M12 14.8l-3.2 5.7M12 14.8l3.2 5.7"/></svg>
+        </button>
+        <div class="a11y-panel" id="a11y-panel" hidden>
+          <strong>נגישות</strong>
+          <button type="button" data-a11y="big" aria-pressed="false">טקסט גדול</button>
+          <button type="button" data-a11y="hc" aria-pressed="false">ניגודיות גבוהה</button>
+          <button type="button" data-a11y="calm" aria-pressed="false">בלי אנימציות</button>
         </div>
       </div>
-    </figure>
+    </div>
+  </header>
 
-    <div class="groups-controls">
-      <button type="button" class="arrow outline prev" data-prev aria-label="הקבוצה הקודמת"><span class="ai"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
-      <div class="dots dark" data-groups-dots></div>
-      <button type="button" class="arrow solid next" data-next aria-label="הקבוצה הבאה"><span class="ai"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+    <svg class="plate-gem" viewBox="0 0 130 130" aria-hidden="true" data-parallax><use href="#i-gem"/></svg>
+    <h1 class="purpose-title" id="hero-title">בינה גאה</h1>
+    <div class="purpose-body">
+      <p class="purpose-lead" data-f="הקהילה שמחברת בין מגדר, זהות ובינה מלאכותית." data-m="הקהילה שמחברת בין מגדר, זהות ובינה מלאכותית.">הקהילה שמחברת בין מגדר, זהות ובינה מלאכותית.</p>
     </div>
   </section>
 
-  <!-- 06 · מרחב לדיונים -->
-  <section class="talk wrap-s" id="talk" aria-labelledby="talk-title">
-    <span class="eyebrow">06 · מרחב לדיונים</span>
-    <h2 class="h2" id="talk-title" data-stack>
-      <span class="line-clip"><span class="line">שיחה פתוחה</span></span>
-    </h2>
-    <p class="q" data-f="אם בינה מלאכותית תקרא את הצ׳אטים שלך, מה היא תספר לך עלייך?" data-m="אם בינה מלאכותית תקרא את הצ׳אטים שלך, מה היא תספר לך עליך?">אם בינה מלאכותית תקרא את הצ׳אטים שלכם, מה היא תספר לכם עליכם?</p>
-    <p class="lead">שיח מקצועי, העלאת שאלות, שיתוף בדילמות ולמידה מעמיתים.</p>
-  </section>
-
-  <!-- נתונים -->
-  <section class="stats" aria-labelledby="stats-title">
-    <span class="eyebrow light">במספרים</span>
-    <h2 class="h2" id="stats-title" data-stack>
-      <span class="line-clip"><span class="line">מתחילים ביחד</span></span>
-    </h2>
-    <dl class="stat-grid">
-      <div class="stat"><dt class="sr-only">קבוצות אישיות</dt><dd><span class="stat-val">5</span><span class="stat-lbl">קבוצות אישיות ומקצועיות</span></dd></div>
-      <div class="stat"><dt class="sr-only">מקומות ראשונים</dt><dd><span class="stat-val">30</span><span class="stat-lbl">מקומות ראשונים במחיר מיוחד</span></dd></div>
-      <div class="stat"><dt class="sr-only">מחיר ראשוני</dt><dd><span class="stat-val">49 ₪</span><span class="stat-lbl">לשנה למצטרפים הראשונים</span></dd></div>
-      <div class="stat"><dt class="sr-only">מחיר מלא</dt><dd><span class="stat-val">99 ₪</span><span class="stat-lbl">לשנה במחיר מלא</span></dd></div>
-    </dl>
-  </section>
-
-  <!-- 07 · הצטרפות -->
-  <section class="join wrap-s" id="join" aria-labelledby="join-title">
-    <span class="eyebrow dark">07 · הצטרפות <i class="kind">מצטרפים</i></span>
-    <h2 class="h2" id="join-title" data-stack>
-      <span class="line-clip"><span class="line">שלושה צעדים</span></span>
-      <span class="line-clip"><span class="line">ואתם בפנים</span></span>
-    </h2>
-
-    <div class="steps">
-      <div class="card step"><h3>מצטרפים</h3><p>לחיצה אחת ודמי חברות סמליים.</p></div>
-      <div class="card step"><h3>אומרים שלום</h3><p>משפט אחד על מה שמעניין אתכם.</p></div>
-      <div class="card step"><h3>מתחילים ליצור</h3><p>טיפ, פרומפט או שאלה ראשונה.</p></div>
+  <!-- 2 · מה תרוויחו בקהילה שלנו? -->
+  <section class="gain" id="gain" aria-labelledby="gain-title">
+    <div class="gain-head">
+      <h2 class="h2" id="gain-title">מה תרוויחו בקהילה שלנו?</h2>
     </div>
 
-    <h3 class="sub3">ככה שומרים על המקום</h3>
-    <ul class="chips">
-      <li>מכבדים כל זהות וכל רמת ידע</li>
-      <li>מה שנאמר כאן נשאר כאן</li>
-      <li>לא משתפים פרטים של אחרים</li>
-      <li>בלי פרסום ובלי ספאם</li>
-      <li>מגיל 18 ומעלה</li>
-    </ul>
+    <div class="gain-split">
+      <div class="tablist" role="tablist" aria-orientation="vertical" aria-label="תחומי התוכן">
+        <button type="button" class="tab" role="tab" id="tab-0" aria-controls="panel" aria-selected="true" tabindex="0">
+          <svg class="tab-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+          <span>הדרכות ותכנים מקצועיים</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-1" aria-controls="panel" aria-selected="false" tabindex="-1">
+          <svg class="tab-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+          <span>ידע שיתופי</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-2" aria-controls="panel" aria-selected="false" tabindex="-1">
+          <svg class="tab-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+          <span>מרחב לדיונים</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-3" aria-controls="panel" aria-selected="false" tabindex="-1">
+          <svg class="tab-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+          <span>קבוצה אישית ומקצועית</span>
+        </button>
+      </div>
 
-    <h3 class="sub3">הצטרפו לקהילה</h3>
-    <p class="lead" style="margin-top:.75rem">המקום שלכם ללמוד, לשתף ולהשפיע. חברות שנתית בסכום סמלי.</p>
-    <ul class="price">
-      <li><b>49 ₪ לשנה</b>30 הראשונים</li>
-      <li><b>99 ₪ לשנה</b>אחריהם</li>
-    </ul>
+      <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-0" data-idx="0" tabindex="0">
+        <svg class="panel-gem" viewBox="0 0 130 130" aria-hidden="true" id="panel-gem"><use href="#i-gem"/></svg>
+        <div class="panel-body" id="panel-body">
+          <h3 class="panel-title" id="panel-title">הדרכות ותכנים מקצועיים</h3>
+          <p class="panel-text" id="panel-text">למידה והעשרה בנושאי מגדר, זהות ושימוש בבינה מלאכותית.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · הצטרפות לקהילה -->
+  <section class="join" id="join" aria-labelledby="join-title">
+    <svg class="join-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+    <h2 class="h2" id="join-title">הצטרפות לקהילה</h2>
+    <p class="join-text" data-f="מוזמנות להצטרף. ההצטרפות בחינם." data-m="מוזמן להצטרף. ההצטרפות בחינם." data-p-default="מוזמנים להצטרף. ההצטרפות בחינם.">מוזמנים להצטרף. ההצטרפות בחינם.</p>
     <div class="join-actions">
-      <a class="pill amber" data-join href="#join">הצטרפות לקהילה</a>
-      <p class="join-note">דמי החברות הם 99 ₪ לשנה. הובלת הקהילה נעשית בהתנדבות.</p>
+      <a class="pill" data-join href="#join">הצטרפות לקהילה</a>
+      <p class="join-note">הקהילה מיועדת לבני 18 ומעלה.</p>
     </div>
   </section>
 
 </main>
 
-<!-- Footer -->
-<footer class="footer" id="contact">
-  <div class="cta-band">
-    <div>
-      <div class="eyebrow light">מוכנים?</div>
-      <p class="cta-title">בואו נלמד ביחד</p>
-    </div>
-    <a class="pill light cta-pill" data-join href="#join">הצטרפות לקהילה<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </div>
-
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <a class="brand" href="#top"><svg class="gem" aria-hidden="true"><use href="#i-gem"/></svg><span>בינה גאה</span></a>
-      <p class="foot-blurb">קהילה גאה שלומדת את הקשר בין בינה מלאכותית לזהות מינית ומגדרית, ומשתפת ידע.</p>
-      <p class="foot-blurb"><a href="#about" data-site hidden>לאתר של ינון זנו ←</a></p>
-    </div>
-    <nav aria-label="הקהילה">
-      <h3 class="foot-h">הקהילה</h3>
-      <ul class="foot-links">
-        <li><a href="#about">מי אנחנו</a></li>
-        <li><a href="#why">הערך</a></li>
-        <li><a href="#tutorial">הדרכות ותוכן</a></li>
-        <li><a href="#library">ידע שיתופי</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="השתתפות">
-      <h3 class="foot-h">השתתפות</h3>
-      <ul class="foot-links">
-        <li><a href="#groups">קבוצה אישית</a></li>
-        <li><a href="#talk">מרחב לדיונים</a></li>
-        <li><a href="#join">הצטרפות</a></li>
-      </ul>
-    </nav>
-  </div>
-
-  <div class="foot-bottom">
-    <p>© 2026 בינה גאה. הקהילה מיועדת לבני 18 ומעלה בלבד.</p>
-    <span class="sig"><svg class="gem" aria-hidden="true"><use href="#i-gem"/></svg>בינה אנושית. יתרון טכנולוגי.</span>
-  </div>
+<footer class="foot">
+  <p class="sig">מבית ינון זנו | בינה אנושית. יתרון טכנולוגי.</p>
+  <p><a href="#" data-site hidden>לאתר הרשמי של ינון זנו</a></p>
 </footer>
 
-<!-- Dock: הצטרפות לקהילה (קבוע בתחתית המסך) -->
-<div class="dock"><a class="pill amber" data-join href="#join">הצטרפות לקהילה</a></div>
-
-<!-- Share / contact modal -->
-<div class="modal" id="modal">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-head">
-      <div>
-        <div class="eyebrow dark">שיתוף רעיון</div>
-        <h2 class="modal-title" id="modal-title">שתפו רעיון להדרכה</h2>
-      </div>
-      <button type="button" class="x-btn" aria-label="סגירה" data-close><span class="x-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></span></button>
-    </div>
-
-    <form class="visit-form" id="visit-form" novalidate>
-      <label class="field"><span>שם מלא</span><input id="f-name" name="name" type="text" placeholder="השם שלכם" autocomplete="name" /></label>
-      <label class="field"><span>אימייל</span><input name="email" type="email" placeholder="you@email.com" autocomplete="email" /></label>
-      <label class="field"><span>על מה תרצו לשמוע?</span><textarea name="message" rows="3" placeholder="נושא, שאלה או רעיון להדרכה"></textarea></label>
-      <button type="submit" class="submit" id="visit-submit">שליחה</button>
-    </form>
-
-    <div class="visit-ok" id="visit-ok" hidden>
-      <div class="ok-check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></div>
-      <p class="ok-title">הטופס עוד לא מחובר</p>
-      <p class="ok-sub">לא נשלח כלום. כשהטופס יחובר לשרת, הרעיון יגיע לכאן.</p>
-      <button type="button" class="ok-done" data-close>סגירה</button>
-    </div>
-  </div>
-</div>
-
-<!-- Fullscreen menu -->
-<div class="menu" id="menu" aria-hidden="true">
-  <div class="menu-backdrop" data-close-menu></div>
-  <div class="menu-panel">
-    <div class="menu-inner">
-      <div class="menu-top">
-        <a class="brand" href="#top"><svg class="gem" aria-hidden="true"><use href="#i-gem"/></svg><span>בינה גאה</span></a>
-        <button type="button" class="x-btn" aria-label="סגירת תפריט" data-close-menu><span class="x-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></span></button>
-      </div>
-      <nav class="menu-nav" aria-label="תפריט">
-        <div class="menu-item"><a class="menu-link" href="#about">מי אנחנו</a></div>
-        <div class="menu-item"><a class="menu-link" href="#tutorial">הדרכות</a></div>
-        <div class="menu-item"><a class="menu-link" href="#library">ידע שיתופי</a></div>
-        <div class="menu-item"><a class="menu-link" href="#groups">קבוצות</a></div>
-        <div class="menu-item"><a class="menu-link" href="#talk">דיונים</a></div>
-        <div class="menu-item"><a class="menu-link" href="#join">הצטרפות</a></div>
-      </nav>
-      <div class="menu-bottom">
-        <a class="pill amber" data-join href="#join">הצטרפות לקהילה</a>
-        <p>מבית ינון זנו</p>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- כפתור הצטרפות קבוע -->
+<div class="dock"><a class="pill" data-join href="#join">הצטרפות לקהילה</a></div>
 
 <script type="module">
 /* ============================================================
-   בינה גאה: מנוע תנועה (Baseline), תוכן ועיצוב בינה גאה
+   בינה גאה: מנוע תנועה (Baseline), שלושה מקטעים בלבד
    ============================================================ */
 
 // ---------- Smooth scroll (Lenis) ----------
@@ -794,7 +289,6 @@ try {
   const { default: Lenis } = await import('lenis');
   lenis = new Lenis({ smoothWheel: true });
 } catch (err) {
-  // Fallback keeps the page usable if the CDN is unreachable.
   lenis = {
     raf() {}, start() {}, stop() {},
     scrollTo(t) { const el = typeof t === 'string' ? document.querySelector(t) : t; el && el.scrollIntoView({ behavior: 'smooth' }); },
@@ -805,28 +299,11 @@ try {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
-let reduce = reducedMq.matches;                 // "calm" מהנגישות מוסיף עליו
-const canHover = () => matchMedia('(min-width: 769px)').matches;
-const cfg = (tension, friction) => ({ tension, friction });
-const clamp01 = v => Math.min(1, Math.max(0, v));
+let reduce = reducedMq.matches;               // "בלי אנימציות" בנגישות מוסיף עליו
+const htmlEl = document.documentElement;
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-
-const E = {
-  easeOutExpo: t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
-  easeOutQuart: t => 1 - Math.pow(1 - t, 4),
-  easeInOutCubic: t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
-};
-
-const htmlEl = document.documentElement;
-
-// ---------- Scroll lock ----------
-const locks = new Set();
-function setLock(key, on) {
-  on ? locks.add(key) : locks.delete(key);
-  if (locks.size) lenis.stop(); else lenis.start();
-  htmlEl.classList.toggle('locked', locks.size > 0);
-}
+const E = { easeOutExpo: t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)), easeInOutCubic: t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) };
 
 // ---------- Adaptive rem scale (scale-up above 1920px) ----------
 function scaleUp() {
@@ -839,415 +316,116 @@ function scaleUp() {
 scaleUp();
 addEventListener('resize', scaleUp);
 
-// ---------- Spring + tween engine (single rAF loop) ----------
+// ---------- Spring helper (rAF) ----------
 const springs = new Set();
-const tweens = new Set();
-
-// Spring: v += (-k(x-t) - c*v) dt ; x += v dt  (4 substeps per frame)
-function spring(init, config, render) {
-  const s = { x: { ...init }, v: {}, to: { ...init }, cfg: config, render, startAt: 0, onRest: null };
+function spring(init, { tension, friction }, render) {
+  const s = { x: { ...init }, v: {}, to: { ...init }, render, startAt: 0 };
   for (const k in init) s.v[k] = 0;
-  s.go = (target, opts = {}) => {
+  s.go = (target, delay = 0) => {
     Object.assign(s.to, target);
-    if (opts.config) s.cfg = opts.config;
-    if (reduce) {
-      for (const k in s.to) { s.x[k] = s.to[k]; s.v[k] = 0; }
-      s.render(s.x);
-      if (opts.onRest) opts.onRest();
-      return s;
-    }
-    s.startAt = performance.now() + (opts.delay || 0);
-    s.onRest = opts.onRest || null;
+    if (reduce) { for (const k in s.to) { s.x[k] = s.to[k]; s.v[k] = 0; } s.render(s.x); return; }
+    s.startAt = performance.now() + delay;
     springs.add(s);
-    return s;
   };
   s.step = (dt, now) => {
     if (now < s.startAt) return;
-    const k = s.cfg.tension, c = s.cfg.friction, h = dt / 4;
-    let settled = true;
+    const h = dt / 4; let settled = true;
     for (const key in s.to) {
-      const tg = s.to[key];
-      let x = s.x[key], v = s.v[key];
-      for (let i = 0; i < 4; i++) { v += (-k * (x - tg) - c * v) * h; x += v * h; }
+      const tg = s.to[key]; let x = s.x[key], v = s.v[key];
+      for (let i = 0; i < 4; i++) { v += (-tension * (x - tg) - friction * v) * h; x += v * h; }
       s.x[key] = x; s.v[key] = v;
       if (Math.abs(x - tg) > 1e-3 || Math.abs(v) > 1e-2) settled = false;
     }
     s.render(s.x);
-    if (settled) {
-      for (const key in s.to) { s.x[key] = s.to[key]; s.v[key] = 0; }
-      s.render(s.x);
-      springs.delete(s);
-      const f = s.onRest; s.onRest = null; if (f) f();
-    }
+    if (settled) { for (const key in s.to) { s.x[key] = s.to[key]; s.v[key] = 0; } s.render(s.x); springs.delete(s); }
   };
   render(s.x);
   return s;
 }
 
-// Timed tween with easing; onUpdate receives eased progress 0..1
-function tween({ duration = 0, delay = 0, ease = E.easeOutExpo, onUpdate, onDone }) {
-  if (reduce || duration <= 0) { onUpdate(1); if (onDone) onDone(); return { cancel() {} }; }
-  const t = {
-    start: performance.now() + delay,
-    step(now) {
-      if (now < t.start) return;
-      const p = Math.min(1, (now - t.start) / duration);
-      onUpdate(ease(p));
-      if (p >= 1) { tweens.delete(t); if (onDone) onDone(); }
-    },
-    cancel() { tweens.delete(t); },
-  };
+// ---------- Tween (timed, eased) ----------
+const tweens = new Set();
+function tween({ duration, delay = 0, ease = E.easeOutExpo, onUpdate, onDone }) {
+  if (reduce || duration <= 0) { onUpdate(1); onDone && onDone(); return; }
+  const t = { start: performance.now() + delay, step(now) {
+    if (now < t.start) return;
+    const p = Math.min(1, (now - t.start) / duration);
+    onUpdate(ease(p));
+    if (p >= 1) { tweens.delete(t); onDone && onDone(); }
+  } };
   onUpdate(ease(0));
   tweens.add(t);
-  return t;
 }
 
-// Map spring state onto an element: opacity, x/y (px), scale, rotate
-function applyFx(el) {
-  return x => {
-    if ('opacity' in x) el.style.opacity = x.opacity;
-    const t = [];
-    if ('x' in x) t.push(`translateX(${x.x}px)`);
-    if ('y' in x) t.push(`translateY(${x.y}px)`);
-    if ('scale' in x) t.push(`scale(${x.scale})`);
-    if ('rotate' in x) t.push(`rotate(${x.rotate}deg)`);
-    if (t.length) el.style.transform = t.join(' ');
-  };
-}
+// ---------- Hero: clip-mask word reveal ----------
+const heroTitle = $('#hero-title');
+const heroWords = heroTitle.textContent.trim().split(/\s+/);
+heroTitle.innerHTML = heroWords.map(w => `<span class="word"><span>${w}</span></span>`).join(' ');
+const wordSpans = $$('.word>span', heroTitle);
+wordSpans.forEach(s => { s.style.transform = 'translateY(115%)'; s.style.opacity = 0; });
+function revealWord(el, p) { el.style.transform = `translateY(${(115 * (1 - p)).toFixed(3)}%)`; el.style.opacity = p; }
 
-// Clip-mask slide-up (y 115% → 0, opacity 0 → 1)
-function setClip(el, p) {
-  el.style.transform = `translateY(${(115 * (1 - p)).toFixed(3)}%)`;
-  el.style.opacity = p;
-}
-function clipTween(el, { delay = 0, duration = 1100, ease = E.easeOutExpo } = {}) {
-  return tween({ delay, duration, ease, onUpdate: p => setClip(el, p) });
-}
-
-// Stacked lines: data-stagger / data-base / data-dur on the container
-function stackPrep(el) { $$('.line', el).forEach(l => setClip(l, 0)); }
-function stackPlay(el) {
-  const st = +(el.dataset.stagger || 120), base = +(el.dataset.base || 0), dur = +(el.dataset.dur || 950);
-  $$('.line', el).forEach((l, i) => clipTween(l, { delay: base + i * st, duration: dur }));
-}
-
-// Split a headline into clip-masked words
-function splitWords(el) {
-  const words = el.textContent.trim().split(/\s+/);
-  el.innerHTML = words.map(w => `<span class="clip"><span class="w">${w}</span></span>`).join(' ');
-  return $$('.w', el);
-}
-
-// Fade + rise word by word (body copy)
-function splitFade(el) {
-  const words = el.textContent.trim().split(/\s+/);
-  el.innerHTML = words.map(w => `<span class="fw">${w}</span>`).join(' ');
-  const spans = $$('.fw', el);
-  spans.forEach(s => { s.style.opacity = 0; s.style.transform = 'translateY(18px)'; });
-  onView(el, () => spans.forEach((s, i) => tween({
-    delay: 250 + i * 28, duration: 700, ease: E.easeOutQuart,
-    onUpdate: p => { s.style.opacity = p; s.style.transform = `translateY(${(18 * (1 - p)).toFixed(3)}px)`; },
-  })));
-}
-
-// Run a callback once an element enters the viewport
-const io = new IntersectionObserver(entries => {
-  for (const en of entries) {
-    if (en.isIntersecting) { io.unobserve(en.target); if (en.target._onView) en.target._onView(); }
-  }
-}, { threshold: 0.15 });
-function onView(el, fn) {
-  if (reduce) { fn(); return; }
-  el._onView = fn;
-  io.observe(el);
-}
-
-// Inview rise-in: from → to, once, after delay
-function inview(el, { from, to, config, delay = 0, manual = false }) {
-  const s = spring(from, config, applyFx(el));
-  const play = () => s.go(to, { delay });
-  if (!manual) onView(el, play);
-  return play;
-}
-
-// Hover spring (desktop only; disabled ≤768px)
-function hover(trigger, el, from, to, config) {
-  const s = spring(from, config, applyFx(el));
-  trigger.addEventListener('pointerenter', () => { if (canHover()) s.go(to); });
-  trigger.addEventListener('pointerleave', () => { if (canHover()) s.go(from); });
-}
-
-// ---------- Hero ----------
-const heroEl = $('[data-hero]');
-const plate = $('[data-plate]');
-const heroWords = splitWords($('#hero-title'));
-heroWords.forEach(w => setClip(w, 0));
-
-const playSlider = inview($('[data-slider]'), { from: { opacity: 0, y: 28 }, to: { opacity: 1, y: 0 }, config: cfg(200, 26), delay: 650, manual: true });
-const playMember = inview($('[data-member]'), { from: { opacity: 0, y: 28 }, to: { opacity: 1, y: 0 }, config: cfg(200, 26), delay: 780, manual: true });
-
-// נגן הפתיח: שלוש סצנות בזו אחר זו
-const SLIDES = [
-  { brand: 'בינה גאה', title: 'קהילה גאה שלומדת את הקשר בין בינה מלאכותית לזהות מינית ומגדרית, ומשתפת ידע.', cta: 'לקהילה ›', href: '#about' },
-  { brand: 'הדרכה ראשונה', title: 'מה אפליקציית ההיכרויות שלי מספרת עליי?', cta: 'לפרטים ›', href: '#tutorial' },
-  { brand: 'הצטרפות', title: 'שלושה צעדים ואתם בפנים', cta: 'להצטרפות ›', href: '#join' },
+// ---------- Section 2: tablist + panel ----------
+const TABS = [
+  { title: 'הדרכות ותכנים מקצועיים', text: 'למידה והעשרה בנושאי מגדר, זהות ושימוש בבינה מלאכותית.' },
+  { title: 'ידע שיתופי',              text: 'מרחב משותף לגילוי, לשיתוף ולהחלפת ידע, כלים ומשאבים.' },
+  { title: 'מרחב לדיונים',            text: 'מקום להעלות שאלות, לשתף בדילמות ולקיים שיח פתוח ומכבד.' },
+  { title: 'קבוצה אישית ומקצועית',    text: 'חיבור בין אנשים, יצירת קשרים, התייעצות וצמיחה משותפת.' },
 ];
-const stage = $('[data-slide-stage]');
-const SLIDE_CFG = cfg(210, 24);
-let sIdx = 0;
-let sTimer = null;
+const tabs = $$('[role="tab"]');
+const panel = $('#panel');
+const panelBody = $('#panel-body');
+const panelTitle = $('#panel-title');
+const panelText = $('#panel-text');
+const panelGem = $('#panel-gem');
+let turns = 0;
+let active = 0;
 
-function slideCard(i) {
-  const s = SLIDES[i];
-  const a = document.createElement('article');
-  a.className = 'slide-card';
-  a.innerHTML = `<div class="sc-img"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></div>
-    <div><p class="sc-brand">${s.brand}</p><p class="sc-title">${s.title}</p><a class="sc-cta" href="${s.href}">${s.cta}</a></div>`;
-  return a;
-}
-
-function showSlide(i, animate = true) {
-  const old = stage.querySelector('.slide-card:not(.leaving)');
-  const card = slideCard(i);
-  stage.appendChild(card);
-  if (animate && old) {
-    card._sp = spring({ opacity: 0, y: 16, scale: 0.96 }, SLIDE_CFG, applyFx(card));
-    card._sp.go({ opacity: 1, y: 0, scale: 1 });
-    old.classList.add('leaving');
-    old._sp.go({ opacity: 0, y: 16, scale: 0.96 }, { onRest: () => old.remove() });
-  } else {
-    card._sp = spring({ opacity: 1, y: 0, scale: 1 }, SLIDE_CFG, applyFx(card));
-    if (old) old.remove();
-  }
-  sIdx = i;
-  markDots(sBtns, i);
-}
-
-function makeDots(container, n, tone, onPick) {
-  container.className = `dots ${tone}`;
-  container.innerHTML = '';
-  for (let i = 0; i < n; i++) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'dot-btn';
-    b.setAttribute('aria-label', `פריט ${i + 1} מתוך ${n}`);
-    b.innerHTML = '<span class="dot"></span>';
-    b.addEventListener('click', () => onPick(i));
-    container.appendChild(b);
-  }
-  return [...container.children];
-}
-function markDots(btns, idx) {
-  btns.forEach((b, i) => b.setAttribute('aria-current', i === idx ? 'true' : 'false'));
-}
-
-const sBtns = makeDots($('[data-slider-dots]'), SLIDES.length, 'light', i => { showSlide(i); restartAutoplay(); });
-showSlide(0, false);
-
-function startAutoplay() { sTimer = setInterval(() => showSlide((sIdx + 1) % SLIDES.length), 4200); }
-function restartAutoplay() { clearInterval(sTimer); startAutoplay(); }
-
-// ---------- קבוצות (קרוסלה) ----------
-const GROUPS = [
-  { name: 'לסביות',  role: 'שיח, תמיכה וידע מקצועי', head: ['לסביות', 'מתחברות', 'ומשתפות', 'ידע'] },
-  { name: 'הומואים', role: 'שיח, תמיכה וידע מקצועי', head: ['הומואים', 'מתחברים', 'ומשתפים', 'ידע'] },
-  { name: 'טרנס',    role: 'מרחב בטוח לשאלות ולשיח', head: ['טרנס', 'מרחב', 'בטוח', 'לשאלות'] },
-  { name: 'בי',      role: 'מרחב לשיח על זהות ותחומים', head: ['בי', 'מרחב', 'לשיח', 'ולשאלות'] },
-  { name: 'קוויר',   role: 'מרחב פתוח לכל מי שמרגיש שייך', head: ['קוויר', 'מרחב', 'פתוח', 'לכולם'] },
-];
-const groupsEl = $('#groups');
-const ghostWords = $$('#groups-title .w');
-const ghostGw = $$('#groups-title .gw');
-const GHOST_RANGES = [[-3, 3], [3, -3], [-2, 4], [4, -3]]; // % x-parallax per word
-let gIdx = 0;
-let ghostTw = [];
-const coachInner = $('[data-coach-inner]');
-const coachName = $('[data-coach-name]');
-const coachRole = $('[data-coach-role]');
-const coachSp = spring({ opacity: 1 }, cfg(260, 26), o => { coachInner.style.opacity = o.opacity; });
-
-function ghostPlay() {
-  ghostWords.forEach((w, k) => {
-    if (ghostTw[k]) ghostTw[k].cancel();
-    ghostTw[k] = clipTween(w, { delay: k * 80, duration: 700 });
+function showTab(i, { focus = false } = {}) {
+  active = (i + TABS.length) % TABS.length;
+  tabs.forEach((t, k) => {
+    t.setAttribute('aria-selected', String(k === active));
+    t.tabIndex = k === active ? 0 : -1;
   });
+  panel.setAttribute('aria-labelledby', tabs[active].id);
+  panel.dataset.idx = active;
+  if (focus) tabs[active].focus();
+  // גוף הפאנל מתחלף בעדינות; הגם מסתובב צעד של 90°
+  panelBody.classList.add('swap-out');
+  turns += 1;
+  panelGem.style.setProperty('--turn', turns);
+  setTimeout(() => {
+    panelTitle.textContent = TABS[active].title;
+    panelText.textContent = TABS[active].text;
+    panelBody.classList.remove('swap-out');
+  }, reduce ? 0 : 260);
 }
-function coachSwap(i) {
-  coachSp.go({ opacity: 0 }, {
-    onRest: () => {
-      coachName.textContent = GROUPS[i].name;
-      coachRole.textContent = GROUPS[i].role;
-      coachSp.go({ opacity: 1 });
-    },
+
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => showTab(i));
+  t.addEventListener('keydown', e => {
+    const keys = { ArrowDown: 1, ArrowRight: -1, ArrowUp: -1, ArrowLeft: 1 };
+    if (e.key in keys) { e.preventDefault(); showTab(active + keys[e.key], { focus: true }); }
+    if (e.key === 'Home') { e.preventDefault(); showTab(0, { focus: true }); }
+    if (e.key === 'End') { e.preventDefault(); showTab(TABS.length - 1, { focus: true }); }
   });
-}
-function groupGo(i) {
-  gIdx = (i + GROUPS.length) % GROUPS.length;
-  ghostWords.forEach((w, k) => { w.textContent = GROUPS[gIdx].head[k]; });
-  ghostPlay();
-  coachSwap(gIdx);
-  markDots(gBtns, gIdx);
-}
-const gBtns = makeDots($('[data-groups-dots]'), GROUPS.length, 'dark', i => groupGo(i));
-markDots(gBtns, 0);
-ghostWords.forEach((w, k) => { w.textContent = GROUPS[0].head[k]; setClip(w, 0); });
-onView($('#groups-title'), ghostPlay);
-$('[data-prev]').addEventListener('click', () => groupGo(gIdx - 1));
-$('[data-next]').addEventListener('click', () => groupGo(gIdx + 1));
-
-// ---------- Sections ----------
-$$('.prog-row').forEach((a, i) => {
-  inview(a, { from: { opacity: 0, y: 26 }, to: { opacity: 1, y: 0 }, config: cfg(190, 26), delay: i * 90 });
 });
-inview($('.fac-icon'), { from: { opacity: 0, scale: 0.85 }, to: { opacity: 1, scale: 1 }, config: cfg(240, 20) });
-$$('.court').forEach((f, i) => {
-  inview(f, { from: { opacity: 0, y: 48 }, to: { opacity: 1, y: 0 }, config: cfg(180, 26), delay: i * 140 });
-  hover(f, $('.court-art', f), { scale: 1 }, { scale: 1.04 }, cfg(300, 22));
-});
-splitFade($('[data-fade]'));
+// כותרות התוכן הראשוני כבר בתוך ה-HTML; מסנכרנים את המצב
+showTab(0);
 
-$$('.stat').forEach((s, i) => {
-  inview(s, { from: { opacity: 0, y: 30 }, to: { opacity: 1, y: 0 }, config: cfg(180, 24), delay: i * 110 });
-});
-$$('.testi-item').forEach((li, i) => {
-  inview(li, { from: { opacity: 0, y: 40 }, to: { opacity: 1, y: 0 }, config: cfg(180, 26), delay: i * 120 });
-  hover(li, $('.t-card', li), { y: 0 }, { y: -8 }, cfg(300, 22));
-});
-$$('.step').forEach((s, i) => inview(s, { from: { opacity: 0, y: 30 }, to: { opacity: 1, y: 0 }, config: cfg(180, 26), delay: i * 100 }));
-inview($('.tut'), { from: { opacity: 0, y: 30 }, to: { opacity: 1, y: 0 }, config: cfg(180, 26) });
-inview($('.pct-badge'), { from: { opacity: 0, scale: 0.9 }, to: { opacity: 1, scale: 1 }, config: cfg(220, 22) });
-inview($('.badge-card'), { from: { opacity: 0, y: 24 }, to: { opacity: 1, y: 0 }, config: cfg(200, 26), delay: 120 });
-inview($('.coach'), { from: { opacity: 0, y: 60, scale: 0.92 }, to: { opacity: 1, y: 0, scale: 1 }, config: cfg(170, 26) });
-inview($('.join-actions .pill'), { from: { opacity: 0, y: 20 }, to: { opacity: 1, y: 0 }, config: cfg(200, 24), delay: 150 });
-inview($('.cta-pill'), { from: { opacity: 0, y: 20 }, to: { opacity: 1, y: 0 }, config: cfg(200, 24), delay: 150 });
-
-$$('[data-stack]').forEach(el => {
-  stackPrep(el);
-  if (!el.hasAttribute('data-manual')) onView(el, () => stackPlay(el));
-});
-
-$$('.arrow').forEach(b => hover(b, $('.ai', b), { scale: 1 }, { scale: 1.15 }, cfg(320, 18)));
-$$('.pill').filter(p => $('.ico', p)).forEach(p => hover(p, $('.ico', p), { x: 0 }, { x: -5 }, cfg(320, 20)));
-$$('.x-btn').forEach(b => hover(b, $('.x-ico', b), { rotate: 0 }, { rotate: 90 }, cfg(300, 18)));
-
-// ---------- Parallax (מונע ממיקום הסקשן) ----------
-function progressOf(el) {
-  const r = el.getBoundingClientRect();
-  return clamp01((innerHeight - r.top) / (innerHeight + r.height));
-}
-function parallax() {
-  if (reduce) return;
-  plate.style.transform = `translateY(${(progressOf(heroEl) * 12).toFixed(2)}%)`;
-  const q = progressOf(groupsEl);
-  ghostGw.forEach((g, k) => {
-    const [a, b] = GHOST_RANGES[k];
-    g.style.transform = `translateX(${(a + (b - a) * q).toFixed(2)}%)`;
-  });
-}
-
-// ---------- Share modal ----------
-const modal = $('#modal');
-const mBackEl = $('.modal-backdrop');
-const mPanelEl = $('.modal-panel');
-const form = $('#visit-form');
-const submitBtn = $('#visit-submit');
-const nameIn = $('#f-name');
-const okBox = $('#visit-ok');
-let modalOpen = false;
-const mBackS = spring({ opacity: 0 }, cfg(240, 30), applyFx(mBackEl));
-const mPanelS = spring({ opacity: 0, y: 28, scale: 0.96 }, cfg(240, 26), applyFx(mPanelEl));
-
-function resetForm() {
-  form.reset();
-  form.hidden = false;
-  okBox.hidden = true;
-  submitBtn.disabled = false;
-}
-function openModal() {
-  if (modalOpen) return;
-  modalOpen = true;
-  modal.classList.add('open');
-  setLock('modal', true);
-  mBackS.go({ opacity: 1 });
-  mPanelS.go({ opacity: 1, y: 0, scale: 1 });
-  setTimeout(() => nameIn.focus(), 120);
-}
-function closeModal() {
-  if (!modalOpen) return;
-  modalOpen = false;
-  setLock('modal', false);
-  mBackS.go({ opacity: 0 });
-  mPanelS.go({ opacity: 0, y: 28, scale: 0.96 }, { onRest: () => { if (!modalOpen) modal.classList.remove('open'); } });
-  setTimeout(() => { if (!modalOpen) resetForm(); }, 350);
-}
-
-// הטופס לא מחובר לשרת: לא נשלח דבר, וההודעה אומרת זאת במפורש.
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  form.hidden = true;
-  okBox.hidden = false;
-});
-
-// ---------- Fullscreen menu ----------
-const menu = $('#menu');
-const mnBackEl = $('.menu-backdrop');
-const mnPanelEl = $('.menu-panel');
-let menuOpen = false;
-const mnBackS = spring({ opacity: 0 }, cfg(260, 30), applyFx(mnBackEl));
-const mnPanelS = spring({ opacity: 0, y: -24 }, cfg(220, 28), applyFx(mnPanelEl));
-const mnLinkS = $$('.menu-item').map(el => spring({ opacity: 0, y: 28 }, cfg(200, 26), applyFx(el)));
-const burger = $('[data-open-menu]');
-
-function openMenu() {
-  if (menuOpen) return;
-  menuOpen = true;
-  menu.classList.add('open');
-  menu.setAttribute('aria-hidden', 'false');
-  burger.setAttribute('aria-expanded', 'true');
-  setLock('menu', true);
-  mnBackS.go({ opacity: 1 });
-  mnPanelS.go({ opacity: 1, y: 0 });
-  mnLinkS.forEach((s, i) => s.go({ opacity: 1, y: 0 }, { delay: 120 + i * 70 }));
-}
-function closeMenu() {
-  if (!menuOpen) return;
-  menuOpen = false;
-  setLock('menu', false);
-  menu.setAttribute('aria-hidden', 'true');
-  burger.setAttribute('aria-expanded', 'false');
-  mnBackS.go({ opacity: 0 });
-  mnPanelS.go({ opacity: 0, y: -24 }, { onRest: () => { if (!menuOpen) menu.classList.remove('open'); } });
-  mnLinkS.forEach(s => s.go({ opacity: 0, y: 28 }));
-}
-
-// ---------- כפתורי הצטרפות ----------
-// LINKS.join ריק = הכפתורים "בקרוב" (aria-disabled, בלי ניווט)
-$$('[data-join]').forEach(b => {
-  if (LINKS.join) { b.href = LINKS.join; b.target = '_blank'; b.rel = 'noopener'; }
-  else { b.setAttribute('aria-disabled', 'true'); b.textContent = 'הצטרפות לקהילה (בקרוב)'; }
-});
-// פרטי ההדרכה
-if (TUTORIAL.when) $('#tut-when').textContent = TUTORIAL.when;
-if (TUTORIAL.where) $('#tut-where').textContent = TUTORIAL.where;
-const tutLink = $('#tut-link');
-if (TUTORIAL.link) { tutLink.href = TUTORIAL.link; tutLink.target = '_blank'; tutLink.rel = 'noopener'; tutLink.removeAttribute('aria-disabled'); }
-else { tutLink.textContent = 'נשלח לחברי הקהילה'; }
-// קישור לאתר
-$$('[data-site]').forEach(a => { if (LINKS.site) { a.href = LINKS.site; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; } });
-
-// ---------- לשון פנייה: את / אתה / אתם (ברירת מחדל: אתם) ----------
+// ---------- Voice: את / אתה / אתם (ברירת מחדל: אתם) ----------
 const voiced = $$('[data-f]');
-voiced.forEach(el => { el.dataset.p = el.textContent; });
+voiced.forEach(el => { el.dataset.p = el.dataset.pDefault || el.textContent; });
 function setVoice(v) {
   if (v !== 'f' && v !== 'm') v = 'p';
-  voiced.forEach(el => { el.textContent = el.dataset[v] === undefined ? el.dataset.p : el.dataset[v]; });
+  voiced.forEach(el => { el.textContent = v === 'p' ? el.dataset.p : el.dataset[v]; });
   $$('[data-voice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.voice === v)));
   store('gaava-voice', v);
 }
 $$('[data-voice]').forEach(b => b.addEventListener('click', () => setVoice(b.dataset.voice)));
 setVoice(load('gaava-voice') || 'p');
 
-// ---------- נגישות ----------
+// ---------- Accessibility ----------
 const abtn = $('#a11y-btn'), apanel = $('#a11y-panel');
 abtn.addEventListener('click', () => {
   apanel.hidden = !apanel.hidden;
@@ -1256,64 +434,60 @@ abtn.addEventListener('click', () => {
 $$('[data-a11y]').forEach(b => {
   const k = b.dataset.a11y;
   function set(on) {
-    if (k === 'hc') htmlEl.classList.toggle('hc', on);
     if (k === 'big') htmlEl.classList.toggle('big', on);
-    if (k === 'calm') {
-      htmlEl.classList.toggle('calm', on);
-      reduce = on || reducedMq.matches;
-    }
+    if (k === 'hc') htmlEl.classList.toggle('hc', on);
+    if (k === 'calm') { htmlEl.classList.toggle('calm', on); reduce = on || reducedMq.matches; }
     b.setAttribute('aria-pressed', String(on));
     store('gaava-' + k, on ? '1' : '');
   }
   b.addEventListener('click', () => set(b.getAttribute('aria-pressed') !== 'true'));
   set(load('gaava-' + k) === '1');
 });
-
-// ---------- Global interaction ----------
-document.addEventListener('click', e => {
-  const t = e.target;
-  if (t.closest('[data-open-contact]')) { e.preventDefault(); if (menuOpen) closeMenu(); openModal(); return; }
-  if (t.closest('[data-open-menu]')) { e.preventDefault(); openMenu(); return; }
-  if (t.closest('[data-close-menu]')) { closeMenu(); return; }
-  if (t.closest('[data-close]')) { closeModal(); return; }
-  const a = t.closest('a[href^="#"]');
-  if (a) {
-    e.preventDefault();
-    if (a.getAttribute('aria-disabled') === 'true') return;
-    const href = a.getAttribute('href');
-    if (menuOpen && a.closest('#menu')) closeMenu();
-    const target = href.length > 1 ? document.querySelector(href) : null;
-    if (target) lenis.scrollTo(target, { offset: 0 });
-    else if (href === '#top') lenis.scrollTo(0);
-  }
-});
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if (modalOpen) closeModal();
-  else if (menuOpen) closeMenu();
-  else if (!apanel.hidden) { apanel.hidden = true; abtn.setAttribute('aria-expanded', 'false'); abtn.focus(); }
+  if (e.key === 'Escape' && !apanel.hidden) { apanel.hidden = true; abtn.setAttribute('aria-expanded', 'false'); abtn.focus(); }
 });
+
+// ---------- Join buttons ----------
+$$('[data-join]').forEach(b => {
+  if (LINKS.join) { b.href = LINKS.join; b.target = '_blank'; b.rel = 'noopener'; }
+  else { b.setAttribute('aria-disabled', 'true'); b.textContent = 'הצטרפות לקהילה (בקרוב)'; }
+});
+if (LINKS.site) { const s = $('[data-site]'); s.href = LINKS.site; s.target = '_blank'; s.rel = 'noopener'; s.hidden = false; }
+
+// ---------- In-page links ----------
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.getAttribute('aria-disabled') === 'true') return;
+  const href = a.getAttribute('href');
+  const target = href.length > 1 ? document.querySelector(href) : null;
+  if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: 0 }); }
+});
+
+// ---------- Parallax on the decorative gem ----------
+const gemPlate = $('[data-parallax]');
+const purposeEl = $('.purpose');
+function progressOf(el) {
+  const r = el.getBoundingClientRect();
+  return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+}
+function parallax() {
+  if (reduce) return;
+  gemPlate.style.transform = `translateY(${(progressOf(purposeEl) * 14).toFixed(2)}%) rotate(${(progressOf(purposeEl) * 20).toFixed(1)}deg)`;
+}
 
 // ---------- Loader ----------
 const curtain = $('#curtain');
 const fill = $('#loader-fill');
-const wmEl = $('#loader-mark');
-const MIN_VISIBLE = reduce ? 200 : 1400;
-const MAX_VISIBLE = 2600;
+const MIN_VISIBLE = reduce ? 200 : 1300;
 const EXIT_MS = reduce ? 0 : 850;
 let exited = false;
-
 function heroIn() {
-  heroWords.forEach((w, i) => clipTween(w, { delay: i * 140, duration: 1100 }));
-  stackPlay($('[data-hero] .tagline'));
-  playSlider();
-  playMember();
-  startAutoplay();
+  wordSpans.forEach((s, i) => tween({ delay: i * 140, duration: 1100, onUpdate: p => revealWord(s, p) }));
+  htmlEl.classList.add('loaded');
 }
 function exitLoader() {
   if (exited) return;
   exited = true;
-  setLock('loader', false);
   heroIn();
   if (EXIT_MS === 0) { curtain.remove(); return; }
   tween({
@@ -1322,14 +496,10 @@ function exitLoader() {
     onDone: () => curtain.remove(),
   });
 }
-
-// ---------- Start ----------
-setLock('loader', true);
-spring({ opacity: 0, y: 16 }, cfg(200, 22), applyFx(wmEl)).go({ opacity: 1, y: 0 });
 tween({ duration: MIN_VISIBLE - 120, delay: 120, ease: E.easeInOutCubic, onUpdate: p => { fill.style.transform = `scaleX(${p})`; } });
 if (document.readyState === 'complete') setTimeout(exitLoader, MIN_VISIBLE);
 else addEventListener('load', () => setTimeout(exitLoader, MIN_VISIBLE), { once: true });
-setTimeout(exitLoader, MAX_VISIBLE);
+setTimeout(exitLoader, 2600);
 
 // ---------- Frame loop ----------
 let last = performance.now();
