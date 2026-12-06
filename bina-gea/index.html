@@ -124,16 +124,46 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 .panel{position:relative;overflow:hidden;border-radius:var(--r-lg);min-height:26rem;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;color:#fff;background:var(--panel-bg,linear-gradient(160deg,var(--mid),var(--primary)));transition:background .8s ease}
 @media (min-width:640px){.panel{padding:2.75rem;min-height:30rem}}
 .panel[data-idx="0"]{--panel-bg:linear-gradient(160deg,#1AA3AC 0%,#125B63 80%)}
-.panel[data-idx="1"]{--panel-bg:linear-gradient(160deg,#5FD4D7 0%,#1AA3AC 90%)}
+.panel[data-idx="1"]{--panel-bg:#fff;box-shadow:inset 0 0 0 3px var(--mid)}
 .panel[data-idx="2"]{--panel-bg:linear-gradient(160deg,#D6339B 0%,#7A1D5C 90%)}
 .panel[data-idx="3"]{--panel-bg:linear-gradient(160deg,#F0A63C 0%,#B5651D 90%)}
 .panel[data-idx="1"]{color:var(--deep)}
+.panel[data-idx="1"] .panel-gem{opacity:.18}
+.panel[data-idx="1"] .panel-title::before{content:"ספריית התוכן";display:block;font-family:var(--body);font-size:.95rem;color:var(--pink);margin-bottom:.4rem}
+.shelf{display:none;margin-top:1.25rem;gap:.6rem;flex-wrap:wrap;list-style:none;padding:0}
+.panel[data-idx="1"] .shelf{display:flex}
+.shelf li{padding:.45rem 1rem;border-radius:999px;background:var(--tint);color:var(--primary);font-size:.95rem;border:1px solid var(--line)}
 .panel[data-idx="3"]{color:var(--deep)}
 .panel-gem{position:absolute;inset-inline-end:-12%;top:-8%;width:min(70%,22rem);height:auto;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform:rotate(calc(var(--turn,0) * 90deg))}
 .panel-body{position:relative;max-width:30rem;transition:opacity .45s ease,transform .45s ease}
 .panel-body.swap-out{opacity:0;transform:translateY(12px)}
 .panel-title{font-size:clamp(2rem,4.4vw,3rem);line-height:1.15}
 .panel-text{margin-top:1rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.55;max-width:26rem}
+
+/* ---------- 1b · Intro player ---------- */
+.intro{min-height:100svh;display:grid;place-items:center;padding:3rem 1.25rem}
+@media (min-width:640px){.intro{padding:4rem 2.5rem}}
+.player{width:min(100%,64rem);border-radius:var(--r-lg);overflow:hidden;background:#051A1E;box-shadow:0 24px 60px rgba(11,46,51,.35)}
+.stage{position:relative;aspect-ratio:16/9;background:radial-gradient(60% 80% at 72% 28%,#1B7480 0%,#0B2E33 55%,#051A1E 100%);color:#fff;overflow:hidden;cursor:pointer}
+@media (max-width:560px){.stage{aspect-ratio:4/5}}
+.stage-gem{position:absolute;inset-inline-end:6%;top:8%;width:clamp(56px,11%,110px);height:auto;filter:drop-shadow(0 0 14px rgba(95,212,215,.55));animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(10deg)}}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,2vw,18px);padding:8% 10%;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.scene.on{opacity:1;visibility:visible}
+.scene.on>*{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) both}
+.scene.on>*:nth-child(2){animation-delay:.35s}
+.scene.on>*:nth-child(3){animation-delay:.7s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.scene .open{font-family:var(--display);font-size:clamp(2rem,6.4vw,4rem);line-height:1.2;text-shadow:0 2px 0 #6FB6BB,0 10px 18px rgba(0,0,0,.4)}
+.scene .open.us{color:#EE6CC0}
+.scene h3{font-size:clamp(1.5rem,4.2vw,2.6rem);line-height:1.35;text-shadow:0 2px 0 #6FB6BB,0 10px 18px rgba(0,0,0,.4)}
+.scene h3 em{font-style:normal;color:var(--accent)}
+.teaser{display:inline-block;margin-top:6px;padding:12px 32px;border-radius:999px;background:var(--amber);color:var(--deep);font-family:var(--display);font-size:clamp(1.2rem,3vw,1.7rem);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#051A1E;direction:ltr}
+.pp{flex:none;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.ptrack{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.ptrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5FD4D7,#EE6CC0,#F0A63C)}
+.count{color:#E6F4F5;font-size:1rem;min-width:38px;text-align:end;font-variant-numeric:tabular-nums}
 
 /* ---------- 2 · Leadership circle ---------- */
 .leaders{padding:6rem 1.25rem 0}
@@ -213,7 +243,8 @@ const LINKS = {
       <span>בינה גאה</span>
     </a>
     <nav class="hdr-nav" aria-label="ניווט">
-      <a href="#leaders">המובילים</a>
+      <a href="#intro">הסרטון</a>
+    <a href="#leaders">המובילים</a>
     <a href="#gain">מה תרוויחו</a>
       <a href="#join">הצטרפות</a>
     </nav>
@@ -249,6 +280,23 @@ const LINKS = {
       <div class="purpose-actions">
         <a class="pill" data-volunteer href="#join">הצטרפו לעשייה</a>
         <a class="pill ghost" data-join href="#join">הצטרפות לקהילה</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b · הסרטון: פתיח בשלוש סצנות -->
+  <section class="intro" id="intro" aria-label="פתיח הקהילה">
+    <div class="player">
+      <div class="stage" id="stage">
+        <svg class="stage-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+        <div class="scene on"><p class="open">לומדים.</p><p class="open">משתפים.</p><p class="open us">מתחברים.</p></div>
+        <div class="scene"><h3>קהילה גאה שלומדת את הקשר בין בינה מלאכותית לזהות מינית ומגדרית, <em>ומשתפת ידע.</em></h3></div>
+        <div class="scene"><h3>מה אפליקציית ההיכרויות שלי מספרת עליי?</h3><a class="teaser" href="#gain">רק לאמיצים ›</a></div>
+      </div>
+      <div class="bar">
+        <button type="button" class="pp" id="pp" aria-label="הפעלה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path id="pp-icon" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+        <div class="ptrack"><i id="prog"></i></div>
+        <span class="count" id="count">1/3</span>
       </div>
     </div>
   </section>
@@ -330,6 +378,9 @@ const LINKS = {
         <div class="panel-body" id="panel-body">
           <h3 class="panel-title" id="panel-title">הדרכות ותכנים מקצועיים</h3>
           <p class="panel-text" id="panel-text">למידה והעשרה בנושאי מגדר, זהות ושימוש בבינה מלאכותית.</p>
+          <ul class="shelf" aria-label="מה יהיה בספרייה">
+            <li>חוברת פרומפטים</li><li>כלים מומלצים</li><li>סיכומי הדרכות</li><li>מדריכים קצרים</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -443,6 +494,39 @@ heroTitle.innerHTML = heroWords.map(w => `<span class="word"><span>${w}</span></
 const wordSpans = $$('.word>span', heroTitle);
 wordSpans.forEach(s => { s.style.transform = 'translateY(115%)'; s.style.opacity = 0; });
 function revealWord(el, p) { el.style.transform = `translateY(${(115 * (1 - p)).toFixed(3)}%)`; el.style.opacity = p; }
+
+
+// ---------- Intro player: three scenes ----------
+{
+  const scenes = $$('#stage .scene');
+  const DUR = [6200, 7400, 6200];
+  let i = 0, t = 0, last = 0, playing = false, raf = 0, started = false;
+  const pp = $('#pp'), icon = $('#pp-icon'), prog = $('#prog'), count = $('#count');
+  const PLAY = 'M8 5v14l11-7z', PAUSE = 'M6 5h4v14H6zm8 0h4v14h-4z', REPLAY = 'M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z';
+  const paint = () => { scenes.forEach((sc, n) => sc.classList.toggle('on', n === i)); count.textContent = (i + 1) + '/' + scenes.length; };
+  const setIcon = () => {
+    const ended = !playing && i === scenes.length - 1 && t >= DUR[i];
+    icon.setAttribute('d', playing ? PAUSE : (ended ? REPLAY : PLAY));
+    pp.setAttribute('aria-label', playing ? 'השהיה' : (ended ? 'הפעלה מחדש' : 'הפעלה'));
+  };
+  const frame = now => {
+    if (!playing) return;
+    t += now - last; last = now;
+    if (t >= DUR[i]) { if (i < scenes.length - 1) { i++; t = 0; paint(); } else { t = DUR[i]; playing = false; } }
+    prog.style.width = ((i + Math.min(t / DUR[i], 1)) / scenes.length * 100) + '%';
+    setIcon();
+    if (playing) raf = requestAnimationFrame(frame);
+  };
+  const play = () => { if (i === scenes.length - 1 && t >= DUR[i]) { i = 0; t = 0; paint(); } playing = true; started = true; last = performance.now(); setIcon(); raf = requestAnimationFrame(frame); };
+  const pause = () => { if (!playing) return; playing = false; cancelAnimationFrame(raf); setIcon(); };
+  const toggle = () => (playing ? pause() : play());
+  pp.addEventListener('click', toggle);
+  $('#stage').addEventListener('click', toggle);
+  if (!reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !started) play(); else if (!e.isIntersecting) pause(); }), { threshold: 0.5 }).observe($('#stage'));
+  }
+  paint(); setIcon();
+}
 
 // ---------- Section 2: tablist + panel ----------
 const TABS = [
