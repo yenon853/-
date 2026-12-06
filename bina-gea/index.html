@@ -138,33 +138,16 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 /* ---------- 2 · Leadership circle ---------- */
 .leaders{padding:6rem 1.25rem 0}
 @media (min-width:640px){.leaders{padding:7rem 2.5rem 0}}
-.ring{position:relative;width:min(100%,36rem);aspect-ratio:1;margin:3rem auto 0;border-radius:50%;border:1px dashed var(--line)}
-.ring-core{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 14px 30px rgba(11,46,51,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;gap:.15rem}
-.core-photo{width:clamp(3.4rem,8vw,5rem);height:clamp(3.4rem,8vw,5rem);border-radius:50%;object-fit:cover;border:3px solid var(--mid)}
-.core-name{font-family:var(--display);font-size:1.05rem;margin-top:.3rem}
-.core-role{font-size:.8rem;color:var(--ink-soft)}
-.core-purpose{font-size:.75rem;line-height:1.4;margin-top:.3rem;color:var(--primary);max-width:88%}
-.node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:6.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem}
-.node-av{width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--mid),var(--primary));color:#fff}
-.node-av .gem{width:1.8rem;height:1.8rem}
-.node-name{font-size:.8rem;color:var(--ink-soft);line-height:1.3}
-.node-field{font-family:var(--display);font-size:.9rem;line-height:1.3}
-.n1{--x:50%;--y:10%}
-.n2{--x:83%;--y:70%}
-.n3{--x:17%;--y:70%}
+.people{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1.5rem 1rem;max-width:64rem}
+.person{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem}
+.person-photo,.person-av{width:5.5rem;height:5.5rem;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:linear-gradient(160deg,var(--mid),var(--primary));color:#fff;border:3px solid #fff;box-shadow:0 10px 24px rgba(11,46,51,.14)}
+.person-photo{border-color:var(--mid)}
+.person-av .gem{width:2.4rem;height:2.4rem}
+.person-name{font-family:var(--display);font-size:1.05rem;line-height:1.3;margin-top:.3rem}
+.person-field{font-size:.9rem;color:var(--ink-soft);line-height:1.3}
+.person.lead .person-field{color:var(--primary)}
+@media (max-width:560px){.people{grid-template-columns:repeat(3,1fr);gap:1.25rem .5rem}.person-photo,.person-av{width:4.5rem;height:4.5rem}.person-name{font-size:.95rem}.person-field{font-size:.8rem}}
 .leaders .about-body{margin-top:3.5rem}
-@media (max-width:560px){
-  .ring-core{width:48%;padding:.8rem}
-  .core-purpose{font-size:.68rem}
-  .core-name{margin-top:0}
-  .node{width:5.5rem}
-  .node-av{width:3rem;height:3rem}
-  .node-name{font-size:.72rem}
-  .node-field{font-size:.8rem}
-  .n1{--x:50%;--y:7%}
-  .n2{--x:88%;--y:74%}
-  .n3{--x:12%;--y:74%}
-}
 .leaders .about-sig{margin-top:1.5rem}
 
 /* ---------- Section 3: join ---------- */
@@ -273,29 +256,38 @@ const LINKS = {
   <!-- 2 · האנשים שמובילים את הקהילה -->
   <section class="leaders" id="leaders" aria-labelledby="leaders-title">
     <h2 class="h2" id="leaders-title">האנשים שמאחורי הקהילה</h2>
-    <div class="ring" role="list" aria-label="מעגל ההנהגה">
-      <div class="ring-core" role="listitem">
-        <img class="core-photo" src="yinon.jpg" alt="ינון זנו, מוביל הקהילה" width="80" height="80" />
-        <p class="core-name">ינון</p>
-        <p class="core-role">מוביל הקהילה</p>
-        <p class="core-purpose">יצירת מרחב מקצועי, שיתופי ומכיל המחבר בין מגדר, זהות ובינה מלאכותית.</p>
-      </div>
-      <div class="node n1" role="listitem">
-        <span class="node-av"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></span>
-        <span class="node-name">מנהל.ת תחום</span>
-        <span class="node-field">תחום פעילות א׳</span>
-      </div>
-      <div class="node n2" role="listitem">
-        <span class="node-av"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></span>
-        <span class="node-name">מנהל.ת תחום</span>
-        <span class="node-field">תחום פעילות ב׳</span>
-      </div>
-      <div class="node n3" role="listitem">
-        <span class="node-av"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></span>
-        <span class="node-name">מנהל.ת תחום</span>
-        <span class="node-field">תחום פעילות ג׳</span>
-      </div>
-    </div>
+    <ul class="people" aria-label="מובילי ומובילות הקהילה">
+      <li class="person lead">
+        <img class="person-photo" src="yinon.jpg" alt="ינון זנו" width="96" height="96" />
+        <span class="person-name">ינון זנו</span>
+        <span class="person-field">מוביל הקהילה</span>
+      </li>
+      <li class="person">
+        <span class="person-av"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></span>
+        <span class="person-name">מנהל.ת תחום</span>
+        <span class="person-field">לסביות</span>
+      </li>
+      <li class="person">
+        <span class="person-av"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></span>
+        <span class="person-name">מנהל.ת תחום</span>
+        <span class="person-field">הומואים</span>
+      </li>
+      <li class="person">
+        <span class="person-av"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></span>
+        <span class="person-name">מנהל.ת תחום</span>
+        <span class="person-field">טרנס</span>
+      </li>
+      <li class="person">
+        <span class="person-av"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></span>
+        <span class="person-name">מנהל.ת תחום</span>
+        <span class="person-field">בי</span>
+      </li>
+      <li class="person">
+        <span class="person-av"><svg class="gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg></span>
+        <span class="person-name">מנהל.ת תחום</span>
+        <span class="person-field">קוויר</span>
+      </li>
+    </ul>
     <div class="about-body">
       <p class="strong">אני ינון, מוביל הקהילה.</p>
       <p>הכול התחיל מפחד: לגלות מי אני באמת, מול הבינה המלאכותית.</p>
@@ -304,7 +296,6 @@ const LINKS = {
       <p>כל חיי אני בונה גשרים. כבר בישיבה, בין הקודש לחול.</p>
       <p>ומשם זה הפך לצורך: לבנות גשר בין הקהילה שלנו לבינה המלאכותית.</p>
       <p class="strong">הקהילה היא אנחנו. כולנו.</p>
-      <p class="about-sig">ינון זנו, מומחה לטכנולוגיות למידה ולבינה מלאכותית בחינוך.</p>
     </div>
     <p class="about-sig">ינון זנו, מומחה לטכנולוגיות למידה ולבינה מלאכותית בחינוך.</p>
   </section>
