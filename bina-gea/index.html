@@ -75,17 +75,24 @@ html.hc{--bg:#fff;--tint:#EAF3F4;--line:#0B2E33;--ink-soft:#0B2E33}
 html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
 
 /* ---------- Section 1: purpose ---------- */
-.purpose{position:relative;isolation:isolate;overflow:hidden;margin:.5rem;border-radius:var(--r-lg);background:linear-gradient(160deg,var(--primary) 0%,var(--deep) 75%);color:#fff;min-height:calc(100svh - 1rem);display:flex;flex-direction:column}
-@media (min-width:640px){.purpose{margin:.75rem;min-height:calc(100svh - 1.5rem)}}
+.purpose{position:relative;isolation:isolate;overflow:hidden;margin:.5rem;border-radius:var(--r-lg);background:linear-gradient(160deg,var(--primary) 0%,var(--deep) 75%);color:#fff;display:flex;flex-direction:column}
+@media (min-width:640px){.purpose{margin:.75rem}}
 .plate-gem{position:absolute;inset-inline-end:-8%;top:8%;width:min(78vw,760px);height:auto;opacity:.16;z-index:-1;will-change:transform}
-.purpose-title{padding:2.5rem 1.25rem 0;font-size:clamp(3.4rem,13vw,11rem);line-height:1.02;white-space:nowrap}
-@media (min-width:640px){.purpose-title{padding:3rem 2.5rem 0}}
+.purpose-title{font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1.2}
+@media (min-width:641px){.purpose-title{white-space:nowrap}}
+.purpose-dash{color:var(--accent)}
+.purpose-def{color:var(--accent);font-size:.72em;display:inline-block}
+@media (max-width:640px){.purpose-dash{display:none}.purpose-def{display:block;margin-top:.35rem}}
 .word{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .04em .12em}
 .word>span{display:inline-block;will-change:transform,opacity}
-.purpose-body{margin-top:auto;padding:0 1.25rem 4rem;max-width:40rem}
-@media (min-width:640px){.purpose-body{padding:0 2.5rem 5rem}}
-.purpose-lead{font-family:var(--display);font-size:clamp(1.7rem,4.2vw,2.8rem);line-height:1.3;color:var(--accent);opacity:0;transform:translateY(16px);transition:opacity .9s ease .3s,transform .9s ease .3s}
+.purpose-body{padding:2.5rem 1.25rem 3rem;max-width:48rem;display:grid;gap:1.5rem}
+@media (min-width:640px){.purpose-body{padding:3.5rem 2.5rem 4rem}}
+.purpose-lead{display:grid;gap:.5rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.6;max-width:36rem;opacity:0;transform:translateY(16px);transition:opacity .9s ease .3s,transform .9s ease .3s}
 .loaded .purpose-lead{opacity:1;transform:none}
+.purpose-actions{display:flex;flex-wrap:wrap;gap:.75rem;opacity:0;transform:translateY(16px);transition:opacity .9s ease .55s,transform .9s ease .55s}
+.loaded .purpose-actions{opacity:1;transform:none}
+.seg-label{font-size:.85rem;color:rgba(255,255,255,.8);white-space:nowrap}
+@media (max-width:1180px){.seg-label{display:none}}
 
 /* ---------- Section 2: what members gain ---------- */
 .gain{padding:6rem 1.25rem}
@@ -228,7 +235,8 @@ const LINKS = {
       <a href="#join">הצטרפות</a>
     </nav>
     <div class="hdr-actions">
-      <div class="seg" role="group" aria-label="לשון פנייה">
+      <span class="seg-label" id="seg-label">בחרו לשון פנייה</span>
+    <div class="seg" role="group" aria-labelledby="seg-label">
         <button type="button" data-voice="f" aria-pressed="false">את</button>
         <button type="button" data-voice="m" aria-pressed="false">אתה</button>
         <button type="button" data-voice="p" aria-pressed="true">אתם</button>
@@ -248,9 +256,17 @@ const LINKS = {
   </header>
 
     <svg class="plate-gem" viewBox="0 0 130 130" aria-hidden="true" data-parallax><use href="#i-gem"/></svg>
-    <h1 class="purpose-title" id="hero-title">בינה גאה</h1>
     <div class="purpose-body">
-      <p class="purpose-lead">יצירת מרחב מקצועי, שיתופי ומכיל המחבר בין מגדר, זהות ובינה מלאכותית.</p>
+      <h1 class="purpose-title"><span id="hero-title">בינה גאה</span><span class="purpose-dash" aria-hidden="true"> – </span><span class="purpose-def">מרחב קהילתי לומד, משתף ויוצר</span></h1>
+      <div class="purpose-lead">
+        <p>קהילה של הקהילה הגאה, שלומדת את הקשר בין מגדר, זהות ובינה מלאכותית.</p>
+        <p>כאן משתפים ידע, שואלים שאלות ומפתחים כלים שמתאימים לנו.</p>
+        <p>ההצטרפות בחינם, ואפשר גם להוביל: תחום, קבוצה או הדרכה.</p>
+      </div>
+      <div class="purpose-actions">
+        <a class="pill" data-volunteer href="#join">הצטרפו לעשייה</a>
+        <a class="pill ghost" data-join href="#join">הצטרפות לקהילה</a>
+      </div>
     </div>
   </section>
 
