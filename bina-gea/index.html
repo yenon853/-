@@ -127,12 +127,23 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 .panel[data-idx="1"]{--panel-bg:#fff;box-shadow:inset 0 0 0 3px var(--mid)}
 .panel[data-idx="2"]{--panel-bg:linear-gradient(160deg,#D6339B 0%,#7A1D5C 90%)}
 .panel[data-idx="3"]{--panel-bg:linear-gradient(160deg,#F0A63C 0%,#B5651D 90%)}
+.panel[data-idx="4"]{--panel-bg:linear-gradient(160deg,#0B2E33 0%,#125B63 90%)}
 .panel[data-idx="1"]{color:var(--deep)}
 .panel[data-idx="1"] .panel-gem{opacity:.18}
 .panel[data-idx="1"] .panel-title::before{content:"ספריית התוכן";display:block;font-family:var(--body);font-size:.95rem;color:var(--pink);margin-bottom:.4rem}
 .shelf{display:none;margin-top:1.25rem;gap:.6rem;flex-wrap:wrap;list-style:none;padding:0}
 .panel[data-idx="1"] .shelf{display:flex}
 .shelf li{padding:.45rem 1rem;border-radius:999px;background:var(--tint);color:var(--primary);font-size:.95rem;border:1px solid var(--line)}
+.event{display:none;margin-top:1.25rem;padding:1.1rem 1.25rem;border-radius:var(--r);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);max-width:28rem}
+.panel[data-idx="4"] .event{display:block}
+.event-kicker{font-size:.85rem;color:var(--amber)}
+.event-title{font-family:var(--display);font-size:1.25rem;line-height:1.3;margin-top:.25rem}
+.event-meta{display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;margin-top:.75rem;font-size:.95rem}
+.event-meta div{display:contents}
+.event-meta dt{color:rgba(255,255,255,.7)}
+.event-meta dd{margin:0}
+.event-link{margin-top:.75rem;font-size:.9rem;color:rgba(255,255,255,.8)}
+.event-link a{color:var(--amber);text-decoration:underline;text-underline-offset:.25em}
 .panel[data-idx="3"]{color:var(--deep)}
 .panel-gem{position:absolute;inset-inline-end:-12%;top:-8%;width:min(70%,22rem);height:auto;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform:rotate(calc(var(--turn,0) * 90deg))}
 .panel-body{position:relative;max-width:30rem;transition:opacity .45s ease,transform .45s ease}
@@ -216,6 +227,12 @@ const LINKS = {
   volunteer: "",                     // טופס או קישור להתנדבות
   join: "",                          // קישור ההצטרפות לקהילה (טלגרם / ווטסאפ)
   site: "https://yinonz-bina.com/"  // האתר הרשמי של ינון זנו
+};
+const EVENT = {
+  title: "מה אפליקציית ההיכרויות שלי מספרת עליי?",
+  when: "יום שלישי, 22.12.2026, 20:30",   // תאריך זמני; ריק = "יפורסם בקרוב"
+  where: "בזום",
+  link: ""                                 // ריק = "קישור נשלח לחברי הקהילה"
 };
 </script>
 
@@ -371,6 +388,10 @@ const LINKS = {
           <svg class="tab-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
           <span>קבוצה אישית ומקצועית</span>
         </button>
+        <button type="button" class="tab" role="tab" id="tab-4" aria-controls="panel" aria-selected="false" tabindex="-1">
+          <svg class="tab-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+          <span>אירועים</span>
+        </button>
       </div>
 
       <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-0" data-idx="0" tabindex="0">
@@ -381,6 +402,15 @@ const LINKS = {
           <ul class="shelf" aria-label="מה יהיה בספרייה">
             <li>חוברת פרומפטים</li><li>כלים מומלצים</li><li>סיכומי הדרכות</li><li>מדריכים קצרים</li>
           </ul>
+          <div class="event" aria-label="האירוע הקרוב">
+            <p class="event-kicker">האירוע הקרוב</p>
+            <p class="event-title" id="ev-title"></p>
+            <dl class="event-meta">
+              <div><dt>מתי</dt><dd id="ev-when"></dd></div>
+              <div><dt>איפה</dt><dd id="ev-where"></dd></div>
+            </dl>
+            <p class="event-link" id="ev-link"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -534,6 +564,7 @@ const TABS = [
   { title: 'ידע שיתופי',              text: 'מרחב משותף לגילוי, לשיתוף ולהחלפת ידע, כלים ומשאבים.' },
   { title: 'מרחב לדיונים',            text: 'מקום להעלות שאלות, לשתף בדילמות ולקיים שיח פתוח ומכבד.' },
   { title: 'קבוצה אישית ומקצועית',    text: 'חיבור בין אנשים, יצירת קשרים, התייעצות וצמיחה משותפת.' },
+  { title: 'אירועים',                 text: 'מפגשים והדרכות, בזום ובמפגשים פיזיים, לחברות ולחברי הקהילה.' },
 ];
 const tabs = $$('[role="tab"]');
 const panel = $('#panel');
@@ -573,6 +604,12 @@ tabs.forEach((t, i) => {
     if (e.key === 'End') { e.preventDefault(); showTab(TABS.length - 1, { focus: true }); }
   });
 });
+// האירוע הקרוב, מתוך EVENT בראש הקובץ
+$('#ev-title').textContent = EVENT.title;
+$('#ev-when').textContent = EVENT.when || 'יפורסם בקרוב';
+$('#ev-where').textContent = EVENT.where || 'יפורסם בקרוב';
+if (EVENT.link) { const a = document.createElement('a'); a.href = EVENT.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'להרשמה'; $('#ev-link').append(a); }
+else $('#ev-link').textContent = 'קישור ההרשמה נשלח לחברות ולחברי הקהילה.';
 // כותרות התוכן הראשוני כבר בתוך ה-HTML; מסנכרנים את המצב
 showTab(0);
 
