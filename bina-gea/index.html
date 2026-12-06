@@ -196,8 +196,9 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 .mission .m3{display:block;width:100%;height:auto;margin-top:.5rem;overflow:visible}
 .mission .m3.narrow{display:none}
 @media (max-width:560px){.mission .m3{display:none}.mission .m3.narrow{display:block}}
-.mission .m3 text{font-family:var(--display);font-size:118px;fill:url(#mg)}
-html.hc .mission .m3 text{fill:var(--deep)}
+.mission .m3 text{font-family:var(--display);font-size:118px}
+.mission .m3:not(.narrow) text{fill:url(#mg)}
+html.hc .mission .m3 text{fill:var(--deep)!important}
 
 /* ---------- Section 3: join ---------- */
 .join{position:relative;isolation:isolate;overflow:hidden;margin:0 .5rem .5rem;border-radius:var(--r-lg);background:var(--deep);color:#fff;padding:6rem 1.25rem 5rem}
@@ -453,8 +454,9 @@ const A11Y = { contact: "", date: "דצמבר 2026" }; // רכז/ת נגישות
         <text x="1295" y="118" text-anchor="start" textLength="1290" lengthAdjust="spacingAndGlyphs">ללמוד, לשתף וליצור. ביחד.</text>
       </svg>
       <svg class="m3 narrow" viewBox="0 0 760 290" aria-hidden="true" direction="rtl">
-        <text x="755" y="118" text-anchor="start" textLength="750" lengthAdjust="spacingAndGlyphs" fill="url(#mg)">ללמוד, לשתף וליצור.</text>
-        <text x="755" y="262" text-anchor="start" fill="url(#mg)">ביחד.</text>
+        <defs><linearGradient id="mg2" x1="0" x2="1"><stop offset="0" stop-color="#D6339B"/><stop offset=".55" stop-color="#1AA3AC"/><stop offset="1" stop-color="#F0A63C"/></linearGradient></defs>
+        <text x="755" y="118" text-anchor="start" textLength="750" lengthAdjust="spacingAndGlyphs" fill="url(#mg2)">ללמוד, לשתף וליצור.</text>
+        <text x="755" y="262" text-anchor="start" fill="url(#mg2)">ביחד.</text>
       </svg>
     </div>
   </section>
