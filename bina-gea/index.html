@@ -169,6 +169,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .scene .open{font-family:var(--display);font-size:clamp(2rem,6.4vw,4rem);line-height:1.2;text-shadow:0 2px 0 #6FB6BB,0 10px 18px rgba(0,0,0,.4)}
 .scene .open.us{color:#EE6CC0}
+.scene .kick{font-size:clamp(1rem,2.2vw,1.3rem);color:var(--accent);letter-spacing:.03em}
 .scene h3{font-size:clamp(1.5rem,4.2vw,2.6rem);line-height:1.35;text-shadow:0 2px 0 #6FB6BB,0 10px 18px rgba(0,0,0,.4)}
 .scene h3 em{font-style:normal;color:var(--accent)}
 .teaser{display:inline-block;margin-top:6px;padding:12px 32px;border-radius:999px;background:var(--amber);color:var(--deep);font-family:var(--display);font-size:clamp(1.2rem,3vw,1.7rem);box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -372,11 +373,11 @@ const A11Y = { contact: "", date: "דצמבר 2026" }; // רכז/ת נגישות
       <span>בינה גאה</span>
     </a>
     <nav class="hdr-nav" aria-label="ניווט">
-      <a href="#leaders">המובילים</a>
+      <a href="#leaders">אודות</a>
     <a href="#gain">מה תרוויחו</a>
       <a href="#rules">הכללים</a>
       <a href="#join">הצטרפות</a>
-      <a href="#intro">הסרטון</a>
+      <a href="#intro">ההדרכה הראשונה</a>
     </nav>
     <div class="hdr-actions">
       <button type="button" class="voice-btn" id="voice-btn" aria-label="לשון פנייה" title="לשון פנייה">
@@ -615,13 +616,15 @@ const A11Y = { contact: "", date: "דצמבר 2026" }; // רכז/ת נגישות
   </section>
 
   <!-- 6 · הסרטון: פתיח בשלוש סצנות -->
-  <section class="intro" id="intro" aria-label="פתיח הקהילה">
+  <section class="intro" id="intro" aria-label="ההדרכה הראשונה">
     <div class="player">
       <div class="stage" id="stage">
         <svg class="stage-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
-        <div class="scene on"><p class="open">לומדים.</p><p class="open">משתפים.</p><p class="open us">מתחברים.</p></div>
-        <div class="scene"><h3>קהילה גאה שלומדת את הקשר בין בינה מלאכותית לזהות מינית ומגדרית, <em>ומשתפת ידע.</em></h3></div>
-        <div class="scene"><h3>מה אפליקציית ההיכרויות שלי מספרת עליי?</h3><a class="teaser" href="#gain">רק לאמיצים ›</a></div>
+        <div class="scene on"><p class="open">בינה גאה</p><h3>לבנות גשר בין הקהילה הגאה <em>לבינה המלאכותית.</em></h3></div>
+        <div class="scene"><p class="open">ללמוד.</p><p class="open">לשתף.</p><p class="open">וליצור.</p><p class="open us">ביחד.</p></div>
+        <div class="scene"><p class="kick">אירוע למידה ראשון · טיפ ראשון</p><h3>מה אפליקציית ההיכרויות שלי <em>מספרת עליי?</em></h3></div>
+        <div class="scene"><p class="kick">ההדרכה הראשונה</p><p class="open">פרטים בקרוב</p><h3>לחברות ולחברי הקהילה.</h3></div>
+        <div class="scene"><h3>הקהילה היא אנחנו. <em>כולנו.</em></h3><a class="teaser" href="#join-form" data-join>הצטרפות לקהילה ›</a></div>
       </div>
       <div class="bar">
         <button type="button" class="pp" id="pp" aria-label="הפעלה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path id="pp-icon" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
@@ -731,7 +734,7 @@ function revealWord(el, p) { el.style.transform = `translateY(${(115 * (1 - p)).
 // ---------- Intro player: three scenes ----------
 {
   const scenes = $$('#stage .scene');
-  const DUR = [6200, 7400, 6200];
+  const DUR = [6800, 6400, 7600, 5800, 6400];
   let i = 0, t = 0, last = 0, playing = false, raf = 0, started = false, userPaused = false;
   const pp = $('#pp'), icon = $('#pp-icon'), prog = $('#prog'), count = $('#count');
   const PLAY = 'M8 5v14l11-7z', PAUSE = 'M6 5h4v14H6zm8 0h4v14h-4z', REPLAY = 'M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z';
