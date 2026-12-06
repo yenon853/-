@@ -373,11 +373,11 @@ const A11Y = { contact: "", date: "דצמבר 2026" }; // רכז/ת נגישות
       <span>בינה גאה</span>
     </a>
     <nav class="hdr-nav" aria-label="ניווט">
+      <a href="#intro">ההדרכה הראשונה</a>
       <a href="#leaders">אודות</a>
     <a href="#gain">מה תרוויחו</a>
       <a href="#rules">הכללים</a>
       <a href="#join">הצטרפות</a>
-      <a href="#intro">ההדרכה הראשונה</a>
     </nav>
     <div class="hdr-actions">
       <button type="button" class="voice-btn" id="voice-btn" aria-label="לשון פנייה" title="לשון פנייה">
@@ -408,6 +408,25 @@ const A11Y = { contact: "", date: "דצמבר 2026" }; // רכז/ת נגישות
       <div class="purpose-actions">
         <a class="pill" data-volunteer href="#join">הצטרפו לעשייה</a>
         <a class="pill ghost" data-join href="#join">הצטרפות לקהילה</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b · ההדרכה הראשונה: פתיח -->
+  <section class="intro" id="intro" aria-label="ההדרכה הראשונה">
+    <div class="player">
+      <div class="stage" id="stage">
+        <svg class="stage-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
+        <div class="scene on"><p class="open">בינה גאה</p><h3>לבנות גשר בין הקהילה הגאה <em>לבינה המלאכותית.</em></h3></div>
+        <div class="scene"><p class="open">ללמוד.</p><p class="open">לשתף.</p><p class="open">וליצור.</p><p class="open us">ביחד.</p></div>
+        <div class="scene"><p class="kick">אירוע למידה ראשון · טיפ ראשון</p><h3>מה אפליקציית ההיכרויות שלי <em>מספרת עליי?</em></h3></div>
+        <div class="scene"><p class="kick">ההדרכה הראשונה</p><p class="open">פרטים בקרוב</p><h3>לחברות ולחברי הקהילה.</h3></div>
+        <div class="scene"><h3>הקהילה היא אנחנו. <em>כולנו.</em></h3><a class="teaser" href="#join-form" data-join>הצטרפות לקהילה ›</a></div>
+      </div>
+      <div class="bar">
+        <button type="button" class="pp" id="pp" aria-label="הפעלה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path id="pp-icon" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+        <div class="ptrack"><i id="prog"></i></div>
+        <span class="count" id="count">1/3</span>
       </div>
     </div>
   </section>
@@ -615,24 +634,6 @@ const A11Y = { contact: "", date: "דצמבר 2026" }; // רכז/ת נגישות
     </div>
   </section>
 
-  <!-- 6 · הסרטון: פתיח בשלוש סצנות -->
-  <section class="intro" id="intro" aria-label="ההדרכה הראשונה">
-    <div class="player">
-      <div class="stage" id="stage">
-        <svg class="stage-gem" viewBox="0 0 130 130" aria-hidden="true"><use href="#i-gem"/></svg>
-        <div class="scene on"><p class="open">בינה גאה</p><h3>לבנות גשר בין הקהילה הגאה <em>לבינה המלאכותית.</em></h3></div>
-        <div class="scene"><p class="open">ללמוד.</p><p class="open">לשתף.</p><p class="open">וליצור.</p><p class="open us">ביחד.</p></div>
-        <div class="scene"><p class="kick">אירוע למידה ראשון · טיפ ראשון</p><h3>מה אפליקציית ההיכרויות שלי <em>מספרת עליי?</em></h3></div>
-        <div class="scene"><p class="kick">ההדרכה הראשונה</p><p class="open">פרטים בקרוב</p><h3>לחברות ולחברי הקהילה.</h3></div>
-        <div class="scene"><h3>הקהילה היא אנחנו. <em>כולנו.</em></h3><a class="teaser" href="#join-form" data-join>הצטרפות לקהילה ›</a></div>
-      </div>
-      <div class="bar">
-        <button type="button" class="pp" id="pp" aria-label="הפעלה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path id="pp-icon" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
-        <div class="ptrack"><i id="prog"></i></div>
-        <span class="count" id="count">1/3</span>
-      </div>
-    </div>
-  </section>
 
 
 </main>
