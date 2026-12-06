@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220">
+  <!-- Main spark: 4 points, each point split into a light facet and a dark facet -->
+  <g transform="translate(100 115)">
+    <polygon points="0,-105 -22,-22 0,0" fill="#8FE9EB"/>
+    <polygon points="0,-105 22,-22 0,0" fill="#1AA3AC"/>
+    <polygon points="105,0 22,-22 0,0" fill="#EE6CC0"/>
+    <polygon points="105,0 22,22 0,0" fill="#B52A85"/>
+    <polygon points="0,105 22,22 0,0" fill="#C98220"/>
+    <polygon points="0,105 -22,22 0,0" fill="#F7BD5E"/>
+    <polygon points="-105,0 -22,22 0,0" fill="#1AA3AC"/>
+    <polygon points="-105,0 -22,-22 0,0" fill="#8FE9EB"/>
+  </g>
+  <!-- Small amber spark -->
+  <g class="mini" transform="translate(196 38)">
+    <polygon points="0,-34 -7,-7 0,0" fill="#F7BD5E"/>
+    <polygon points="0,-34 7,-7 0,0" fill="#C98220"/>
+    <polygon points="34,0 7,-7 0,0" fill="#F7BD5E"/>
+    <polygon points="34,0 7,7 0,0" fill="#C98220"/>
+    <polygon points="0,34 7,7 0,0" fill="#C98220"/>
+    <polygon points="0,34 -7,7 0,0" fill="#F7BD5E"/>
+    <polygon points="-34,0 -7,7 0,0" fill="#C98220"/>
+    <polygon points="-34,0 -7,-7 0,0" fill="#F7BD5E"/>
+  </g>
+</svg>
