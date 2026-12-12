@@ -270,6 +270,7 @@ html.hc .mission .m3 text{fill:var(--deep)!important}
 .checks a{text-decoration:underline;text-underline-offset:.2em;color:var(--accent)}
 .join-form .pill{justify-self:start;border:0;cursor:pointer}
 .form-msg{font-size:1rem;color:var(--accent);min-height:1.5em}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 .form-msg.err{color:#FFB3DD}
 html.hc .join-form,html.hc .field input,html.hc .field select,html.hc .field textarea{background:#000;border-color:#fff}
 
@@ -305,12 +306,8 @@ const LINKS = {
   join: "https://chat.whatsapp.com/C4aOEFNk1hL5gQas4Fg7NP",  // קבוצת הווטסאפ: מוצג רק אחרי שליחת טופס ההצטרפות
   site: "https://yinonz-bina.com/"  // האתר הרשמי של ינון זנו
 };
-// מסד הנתונים (Supabase). המפתח ציבורי בכוונה: הטבלה מאפשרת לאורחים רק הוספה, לא קריאה.
-const DB = {
-  url: "https://xyiyhyrvboygwtsknrem.supabase.co",
-  key: "sb_publishable_T6BJDv6yjNEmfTOQMTq4Mw_8apWqavt",
-  table: "signups"
-};
+// הטפסים נשמרים ב-Netlify Forms של הפרויקט bina-gea (Forms → community-signups). אין מסד נתונים חיצוני.
+const FORM = { name: "community-signups" };
 const A11Y = { contact: "", date: "דצמבר 2026" }; // רכז/ת נגישות ליצירת קשר (שם + דרך פנייה)
 </script>
 
@@ -575,7 +572,10 @@ const A11Y = { contact: "", date: "דצמבר 2026" }; // רכז/ת נגישות
         </div>
       </div>
 
-      <form class="join-form" id="join-form" data-kind="join" novalidate>
+      <form class="join-form" id="join-form" name="community-signups" method="POST" data-netlify="true" netlify-honeypot="website" data-kind="join" novalidate>
+        <input type="hidden" name="form-name" value="community-signups">
+        <p class="hp" aria-hidden="true"><label>אל תמלאו: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="kind" value="join">
         <div class="kind-switch" role="group" aria-label="סוג הטופס">
           <button type="button" data-kind="join" aria-pressed="true">הצטרפות לקהילה</button>
           <button type="button" data-kind="volunteer" aria-pressed="false">התנדבות והובלה</button>
@@ -820,7 +820,7 @@ showTab(0);
     volunteer: { title: 'פרטי המתנדב/ת',  lead: 'במה הייתם רוצים להוביל או לתרום?', btn: 'שליחת הפרטים' },
   };
   const setKind = k => {
-    form.dataset.kind = k;
+    form.dataset.kind = k; form.elements.kind.value = k;
     $$('.kind-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === k)));
     $('#form-title').textContent = COPY[k].title; $('#f-lead-label').textContent = COPY[k].lead; btn.textContent = COPY[k].btn;
     $('#f-lead').required = k === 'volunteer';
@@ -861,12 +861,18 @@ showTab(0);
     btn.disabled = true; msg.textContent = 'שולחים...';
     let saved = false;
     try {
-      const r = await fetch(`${DB.url}/rest/v1/${DB.table}`, {
-        method: 'POST',
-        headers: { apikey: DB.key, Authorization: `Bearer ${DB.key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify(row),
-      });
-      saved = r.ok;
+      if (d.get('website')) { saved = true; } // מלכודת לבוטים: לא שולחים כלום
+      else {
+        const body = new URLSearchParams({ 'form-name': FORM.name });
+        for (const [k, v] of Object.entries(row)) if (v !== null) body.set(k, String(v));
+        const r = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+          signal: AbortSignal.timeout(15000),
+        });
+        saved = r.ok;
+      }
     } catch (err) { saved = false; }
     btn.disabled = false; msg.textContent = '';
     finish(kind, name, saved);
