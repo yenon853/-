@@ -398,6 +398,7 @@ html{scroll-padding-block-start:5rem}
 .hdr-nav{align-items:center;gap:.2rem;margin-inline-start:auto}
 .hdr-nav a,.mobile-nav a{display:flex;align-items:center;gap:.45rem;min-height:44px;padding:.35rem .65rem;border-radius:.65rem;opacity:1}
 .hdr-nav a:hover,.mobile-nav a:hover{background:rgba(255,255,255,.12);color:var(--accent)}
+.hdr-nav a[aria-current],.mobile-nav a[aria-current]{background:rgba(255,255,255,.14);font-weight:700}
 .hdr :is(a,button,summary):focus-visible,.gate :focus-visible{outline-color:var(--accent)}
 .hdr .nav-library{color:#fff}
 .hdr .nav-join{background:var(--amber);color:var(--deep);font-weight:700}
@@ -582,13 +583,14 @@ const homeIntroFinished = new Promise(resolve => {
       <span>בינה גאה</span>
     </a>
     <nav class="hdr-nav" aria-label="ניווט">
-      <a href="#top">בית</a>
+      <a aria-current="page" href="/">בית</a>
       <a href="#training">ההדרכה הראשונה</a>
-      <a href="#leaders">מי אנחנו</a>
-      <a href="#gain">מה אנחנו עושים</a>
-      <a class="nav-library" href="#prompt-library"><span class="library-icon" aria-hidden="true"></span> הספרייה</a>
-      <a href="#rules">הכללים</a>
-      <a class="nav-join" href="#join">הצטרפות</a>
+      <a href="/about/">מי אנחנו</a>
+      <a href="/what-we-do/">מה אנחנו עושים</a>
+      <a class="nav-library" href="/prompts/"><span class="library-icon" aria-hidden="true"></span> הספרייה</a>
+      <a href="/rules/">הכללים</a>
+      <a href="/share/">שיתוף רעיון</a>
+      <a class="nav-join" href="/join/">הצטרפות</a>
     </nav>
     <div class="hdr-actions">
       <button type="button" class="voice-btn" id="voice-btn" aria-label="לשון פנייה" aria-haspopup="dialog" aria-controls="voice-gate">
@@ -608,13 +610,14 @@ const homeIntroFinished = new Promise(resolve => {
       <details class="mobile-nav" id="mobile-nav">
         <summary>ניווט <span aria-hidden="true">☰</span></summary>
         <nav aria-label="ניווט בנייד">
-          <a href="#top">בית</a>
+          <a aria-current="page" href="/">בית</a>
           <a href="#training">ההדרכה הראשונה</a>
-      <a href="#leaders">מי אנחנו</a>
-          <a href="#gain">מה אנחנו עושים</a>
-          <a class="nav-library" href="#prompt-library"><span class="library-icon" aria-hidden="true"></span> הספרייה</a>
-          <a href="#rules">הכללים</a>
-          <a class="nav-join" href="#join">הצטרפות</a>
+          <a href="/about/">מי אנחנו</a>
+          <a href="/what-we-do/">מה אנחנו עושים</a>
+          <a class="nav-library" href="/prompts/"><span class="library-icon" aria-hidden="true"></span> הספרייה</a>
+          <a href="/rules/">הכללים</a>
+          <a href="/share/">שיתוף רעיון</a>
+          <a class="nav-join" href="/join/">הצטרפות</a>
         </nav>
       </details>
     </div>
@@ -865,7 +868,7 @@ const homeIntroFinished = new Promise(resolve => {
 <footer class="foot">
   <p class="sig">מבית ינון זנו | בינה אנושית. יתרון טכנולוגי.</p>
   <p class="foot-links"><a href="#" data-site hidden>לאתר הרשמי של ינון זנו</a><button type="button" class="link" id="stmt-open">הצהרת נגישות</button><a href="/privacy/">מדיניות פרטיות</a><a href="mailto:Yinonzan@gmail.com">יצירת קשר</a></p>
-  <nav class="foot-links" aria-label="עמודי האתר"><a href="/about/">מי אנחנו</a><a href="/what-we-do/">מה אנחנו עושים</a><a href="/prompts/">הספרייה</a><a href="/rules/">הכללים</a><a href="/join/">הצטרפות</a></nav>
+  <nav class="foot-links" aria-label="עמודי האתר"><a href="/about/">מי אנחנו</a><a href="/what-we-do/">מה אנחנו עושים</a><a href="/prompts/">הספרייה</a><a href="/rules/">הכללים</a><a href="/share/">שיתוף רעיון</a><a href="/join/">הצטרפות</a><a href="/privacy/">פרטיות</a></nav>
 </footer>
 
 <script type="module">

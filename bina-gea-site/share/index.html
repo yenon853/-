@@ -32,7 +32,10 @@
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0}
 header{background:#0b2e33;color:#fff;padding:.85rem max(1rem,calc((100% - 46rem)/2))}
-header a{color:inherit;text-underline-offset:.2em}
+header nav{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
+header a{color:inherit;text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center}
+header a[aria-current]{font-weight:700;text-decoration:none;color:#5fd4d7}
+header .library-icon{display:none}
 main{width:min(calc(100% - 2rem),46rem);margin:clamp(1.2rem,5vw,3.5rem) auto;background:#fff;border:1px solid #cfe4e6;border-radius:1.5rem;padding:clamp(1.15rem,4vw,2.6rem)}
 h1{font-size:clamp(1.8rem,5vw,2.85rem);line-height:1.14;margin:0 0 .75rem}
 p{margin:0}
@@ -59,7 +62,16 @@ footer a{color:#125B63;display:inline-flex;align-items:center;min-height:44px}
 <script type="module" src="/share/submit.js"></script>
 </head>
 <body>
-<header><a href="/#prompt-library">חזרה לספרייה של בינה גאה</a></header>
+<header><nav aria-label="ניווט">
+  <a href="/">בית</a>
+  <a href="/#training">ההדרכה הראשונה</a>
+  <a href="/about/">מי אנחנו</a>
+  <a href="/what-we-do/">מה אנחנו עושים</a>
+  <a class="nav-library" href="/prompts/"><span class="library-icon" aria-hidden="true"></span> הספרייה</a>
+  <a href="/rules/">הכללים</a>
+  <a aria-current="page" href="/share/">שיתוף רעיון</a>
+  <a class="nav-join" href="/join/">הצטרפות</a>
+</nav></header>
 <main>
   <section class="share-idea" id="share-page" aria-labelledby="share-title">
     <h1 id="share-title">משתפים עם בינה גאה</h1>
