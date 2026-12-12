@@ -30,13 +30,11 @@ ideaForm.addEventListener('submit', async event => {
   ideaStatus.textContent = 'שולחים את ההצעה…';
   try {
     if (data.get('website')) { ideaForm.reset(); ideaStatus.textContent = 'תודה על השיתוף! ההצעה הגיעה אלינו.'; return; }
-    const body = new URLSearchParams({ 'form-name': 'community-ideas' });
-    for (const [field, value] of Object.entries(row)) if (value !== null) body.set(field, String(value));
-    const response = await fetch('/', {
+    const response = await fetch('/api/share', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body,
-      signal: AbortSignal.timeout(15000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...row, website: data.get('website') || '' }),
+      signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error('Submission failed');
     ideaForm.reset();

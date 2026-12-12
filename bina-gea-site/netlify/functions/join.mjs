@@ -8,6 +8,7 @@
 // אופציונלי: MAIL_BCC (עותק נסתר), MAIL_REPLY_TO (כתובת למענה).
 
 import nodemailer from 'nodemailer';
+import { notifyAddress, noticeEmail, sendMail } from '../lib/mail.mjs';
 
 const FORM_NAME = 'community-signups';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -129,6 +130,16 @@ export async function handle(req, env = process.env, fetchFn = fetch, transportF
   try { await saveToForms(row, siteUrl, fetchFn); }
   catch (e) { console.error('save failed', e); return json({ ok: false }, 502); }
 
+  // הודעה פנימית על כל הרשמה (לא חוסמת את התשובה למשתמש אם נכשלת)
+  const to = notifyAddress(env);
+  if (to) {
+    const n = noticeEmail(row.kind === 'join' ? `הצטרפות חדשה: ${row.name}` : `התנדבות חדשה: ${row.name}`, [
+      ['סוג', row.kind === 'join' ? 'הצטרפות לקהילה' : 'התנדבות והובלה'], ['שם', row.name], ['לשון פנייה', row.voice], ['קשר', row.contact], ['מייל', row.email],
+      ['מרכז', row.center], ['רוצה ללמוד', row.learn], ['רוצה להוביל', row.lead], ['עדכונים', row.updates ? 'כן' : 'לא'],
+    ], 'https://app.netlify.com/projects/bina-gea/forms');
+    try { await sendMail({ to, subject: `בינה גאה · ${row.kind === 'join' ? 'הצטרפות' : 'התנדבות'} חדשה: ${row.name}`, ...n, replyTo: row.email || undefined }, env, { fetchFn, transportFactory }); }
+    catch (e) { console.error('notify failed', e); }
+  }
   if (row.kind !== 'join') return json({ ok: true, inviteUrl: '', emailed: false });
   const inviteUrl = env.WHATSAPP_INVITE_URL || '';
   let emailed = false;
