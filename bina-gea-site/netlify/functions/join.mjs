@@ -1,7 +1,13 @@
 // /api/join — קולט את טופס ההצטרפות וההתנדבות של בינה גאה.
 // 1) מאמת את השדות  2) שומר ב-Netlify Forms (community-signups)
 // 3) למצטרפים: שולח במייל את הקישור לקבוצת הווטסאפ (Resend) ומחזיר אותו גם למסך.
-// משתני סביבה: WHATSAPP_INVITE_URL (חובה), RESEND_API_KEY + MAIL_FROM (למייל), MAIL_BCC (אופציונלי).
+// משתני סביבה: WHATSAPP_INVITE_URL (חובה).
+// שליחת המייל, אחת משתי דרכים:
+//   א. Gmail:  GMAIL_USER (הכתובת) + GMAIL_APP_PASSWORD (סיסמת אפליקציה). השולח הוא הכתובת הזו.
+//   ב. Resend: RESEND_API_KEY + MAIL_FROM (דורש דומיין מאומת ב-Resend).
+// אופציונלי: MAIL_BCC (עותק נסתר), MAIL_REPLY_TO (כתובת למענה).
+
+import nodemailer from 'nodemailer';
 
 const FORM_NAME = 'community-signups';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -75,9 +81,20 @@ async function saveToForms(row, siteUrl, fetchFn) {
   if (!r.ok) throw new Error(`forms ${r.status}`);
 }
 
-async function sendInvite(row, inviteUrl, siteUrl, env, fetchFn) {
-  if (!env.RESEND_API_KEY || !env.MAIL_FROM) return false;
-  const mail = inviteEmail({ name: row.name, voice: row.voice, inviteUrl, siteUrl });
+async function sendViaGmail(mail, row, env, transportFactory) {
+  const transport = transportFactory({
+    host: 'smtp.gmail.com', port: 465, secure: true,
+    auth: { user: env.GMAIL_USER, pass: env.GMAIL_APP_PASSWORD },
+    connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000,
+  });
+  const msg = { from: { name: 'בינה גאה', address: env.GMAIL_USER }, to: row.email, subject: mail.subject, text: mail.text, html: mail.html };
+  if (env.MAIL_BCC) msg.bcc = env.MAIL_BCC;
+  if (env.MAIL_REPLY_TO) msg.replyTo = env.MAIL_REPLY_TO;
+  await transport.sendMail(msg);
+  return true;
+}
+
+async function sendViaResend(mail, row, env, fetchFn) {
   const payload = { from: env.MAIL_FROM, to: [row.email], subject: mail.subject, text: mail.text, html: mail.html };
   if (env.MAIL_BCC) payload.bcc = [env.MAIL_BCC];
   if (env.MAIL_REPLY_TO) payload.reply_to = env.MAIL_REPLY_TO;
@@ -90,7 +107,14 @@ async function sendInvite(row, inviteUrl, siteUrl, env, fetchFn) {
   return true;
 }
 
-export async function handle(req, env = process.env, fetchFn = fetch) {
+export async function sendInvite(row, inviteUrl, siteUrl, env, fetchFn, transportFactory = nodemailer.createTransport) {
+  const mail = inviteEmail({ name: row.name, voice: row.voice, inviteUrl, siteUrl });
+  if (env.GMAIL_USER && env.GMAIL_APP_PASSWORD) return sendViaGmail(mail, row, env, transportFactory);
+  if (env.RESEND_API_KEY && env.MAIL_FROM) return sendViaResend(mail, row, env, fetchFn);
+  return false;
+}
+
+export async function handle(req, env = process.env, fetchFn = fetch, transportFactory = nodemailer.createTransport) {
   if (req.method !== 'POST') return json({ ok: false }, 405);
   let input;
   try { input = await req.json(); } catch { return json({ ok: false, errors: { name: 'הבקשה לא תקינה.' } }, 400); }
@@ -108,7 +132,7 @@ export async function handle(req, env = process.env, fetchFn = fetch) {
   if (row.kind !== 'join') return json({ ok: true, inviteUrl: '', emailed: false });
   const inviteUrl = env.WHATSAPP_INVITE_URL || '';
   let emailed = false;
-  if (inviteUrl) { try { emailed = await sendInvite(row, inviteUrl, siteUrl, env, fetchFn); } catch (e) { console.error('mail failed', e); } }
+  if (inviteUrl) { try { emailed = await sendInvite(row, inviteUrl, siteUrl, env, fetchFn, transportFactory); } catch (e) { console.error('mail failed', e); } }
   return json({ ok: true, inviteUrl, emailed });
 }
 
