@@ -288,3 +288,4 @@ html.mo .hero-photo{transform:none}
 #about .about-copy h2{text-align:start}
 #about .about-copy h2::after{inset-inline:0 auto;width:64px}
 @media (max-width:700px){.about .photo img{object-position:center 38%}}
+@media (min-width:701px){#about .about .photo{order:-1}#about .about-copy{order:1}}
