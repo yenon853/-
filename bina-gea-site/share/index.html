@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משתפים עם בינה גאה</title>
+<meta name="description" content="טופס בינה גאה לשיתוף רעיונות, פרומפטים וכלי בינה מלאכותית.">
+<link rel="canonical" href="https://gaava.yinonz-bina.com/share/">
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="בינה גאה" />
+<meta property="og:locale" content="he_IL" />
+<meta property="og:title" content="משתפים עם בינה גאה" />
+<meta property="og:description" content="טופס בינה גאה לשיתוף רעיונות, פרומפטים וכלי בינה מלאכותית." />
+<meta property="og:url" content="https://gaava.yinonz-bina.com/share/" />
+<meta property="og:image" content="https://gaava.yinonz-bina.com/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="הלוגו של בינה גאה והכיתוב: קהילה גאה ובינה מלאכותית" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="משתפים עם בינה גאה" />
+<meta name="twitter:description" content="טופס בינה גאה לשיתוף רעיונות, פרומפטים וכלי בינה מלאכותית." />
+<meta name="twitter:image" content="https://gaava.yinonz-bina.com/og-image.png" />
+<meta name="twitter:image:alt" content="הלוגו של בינה גאה והכיתוב: קהילה גאה ובינה מלאכותית" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#0B2E33" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap">
+<style>
+:root{color-scheme:light;font:100%/1.55 "Varela Round",Arial,sans-serif;color:#0b2e33;background:#f4fafa}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+header{background:#0b2e33;color:#fff;padding:.85rem max(1rem,calc((100% - 46rem)/2))}
+header a{color:inherit;text-underline-offset:.2em}
+main{width:min(calc(100% - 2rem),46rem);margin:clamp(1.2rem,5vw,3.5rem) auto;background:#fff;border:1px solid #cfe4e6;border-radius:1.5rem;padding:clamp(1.15rem,4vw,2.6rem)}
+h1{font-size:clamp(1.8rem,5vw,2.85rem);line-height:1.14;margin:0 0 .75rem}
+p{margin:0}
+form{display:grid;gap:1rem;margin-block-start:1.35rem}
+.field,.identity-fields{display:grid;gap:.35rem}
+.identity-fields{grid-template-columns:1fr 1fr;gap:1rem}
+.field label{font-weight:700}
+input,textarea,select,button{font:inherit}
+input,textarea,select{width:100%;min-width:0;min-height:44px;padding:.6rem .75rem;border:1px solid #65868a;border-radius:.55rem;background:#fff;color:#0b2e33}
+textarea{resize:vertical}
+input[type=email],input[type=url]{direction:ltr;text-align:start}
+#idea-help{color:#425d60;font-size:.92rem}
+.pill{justify-self:start;border:0;border-radius:2rem;min-height:46px;padding:.6rem 1.3rem;background:#f0a63c;color:#0b2e33;font-weight:700;cursor:pointer}
+.pill:disabled{opacity:.65;cursor:wait}
+.err{color:#8c2020}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.note{color:#425d60;font-size:.92rem}
+.note a{color:#125B63}
+footer{width:min(calc(100% - 2rem),46rem);margin:0 auto 2rem;color:#425d60;font-size:.92rem;display:flex;gap:1.25rem;flex-wrap:wrap}
+footer a{color:#125B63;display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid #2b7680;outline-offset:3px}
+@media(max-width:530px){.identity-fields{grid-template-columns:1fr}.pill{width:100%}}
+</style>
+<script type="module" src="/share/submit.js"></script>
+</head>
+<body>
+<header><a href="/#prompt-library">חזרה לספרייה של בינה גאה</a></header>
+<main>
+  <section class="share-idea" id="share-page" aria-labelledby="share-title">
+    <h1 id="share-title">משתפים עם בינה גאה</h1>
+    <p>יש לנו מקום לרעיונות, להצעות, לפרומפטים שעובדים לכם ולכלים ששווה להכיר. ההצעות יגיעו אלינו לעיון לפני פרסום.</p>
+    <form id="community-idea-form">
+      <div class="identity-fields">
+        <div class="field">
+          <label for="idea-name">שם מלא</label>
+          <input id="idea-name" name="submitter_name" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="idea-email">כתובת מייל</label>
+          <input id="idea-email" name="submitter_email" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="idea-kind">מה נשתף?</label>
+        <select name="kind" id="idea-kind" required>
+          <option value="">בחירת סוג השיתוף</option>
+          <option value="idea">רעיון או הצעה לקהילה</option>
+          <option value="prompt">פרומפט שעובד לי</option>
+          <option value="tool">כלי בינה מלאכותית שאני ממליץ או ממליצה עליו</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="idea-title">כותרת קצרה</label>
+        <input id="idea-title" name="title" maxlength="120" required>
+      </div>
+      <div class="field">
+        <label for="idea-content">הרעיון, הפרומפט או ההמלצה</label>
+        <p id="idea-help">ספרו מה ניסיתם, מה עבד או מה הייתם רוצים שנעשה. שמרו על פרטיות ואל תכללו מידע מזהה.</p>
+        <textarea id="idea-content" name="content" rows="5" maxlength="5000" aria-describedby="idea-help" required></textarea>
+      </div>
+      <div class="field">
+        <label for="idea-link">קישור לכלי או לדוגמה (רשות)</label>
+        <input type="url" inputmode="url" id="idea-link" name="link" maxlength="2048" placeholder="https://">
+      </div>
+      <div class="hp" aria-hidden="true"><label>אין למלא את השדה הזה <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="pill">שליחה לקהילה</button>
+      <p class="note">הפרטים נשמרים לפי <a href="/privacy/">מדיניות הפרטיות</a>.</p>
+      <p id="idea-status" class="form-msg" role="status"></p>
+    </form>
+  </section>
+
+</main>
+<footer><a href="/">לעמוד הבית</a><a href="/privacy/">מדיניות פרטיות</a><a href="mailto:Yinonzan@gmail.com">יצירת קשר</a></footer>
+</body>
+</html>
