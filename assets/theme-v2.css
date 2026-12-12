@@ -279,3 +279,12 @@ html.mo .hero-photo{transform:none}
 .card--core{order:-1}
 .step::before{display:none}
 .hero h1{font-size:clamp(32px,3.9vw,50px);max-width:960px}
+/* about: real introduction, second on the page */
+.about-lead{font-family:var(--font-display);font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--pt);margin-bottom:8px}
+.about-copy p+p{margin-top:14px}
+.about-why{margin-top:18px;padding:16px 18px;border-inline-start:3px solid var(--p);background:#fff;border-radius:12px}
+.about-more-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+#about.sec--tint{padding-block:clamp(56px,7vw,88px)}
+#about .about-copy h2{text-align:start}
+#about .about-copy h2::after{inset-inline:0 auto;width:64px}
+@media (max-width:700px){.about .photo img{object-position:center 38%}}
