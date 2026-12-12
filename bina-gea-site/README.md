@@ -7,6 +7,10 @@
 - `netlify/functions/join.mjs` – `/api/join`: אימות, שמירה ב-Netlify Forms (`community-signups`),
   ולמצטרפים גם שליחת הקישור לקבוצת הווטסאפ במייל (Resend) והחזרתו למסך.
 - `share/submit.js` – שולח ישירות ל-Netlify Forms (`community-ideas`).
+- `social/` – פוסט הגיוס לפייסבוק (טקסט + תמונה).
+
+בעמוד הבית: hero → **טיזר ההדרכה הראשונה** (`#training`) → מי אנחנו → מה אנחנו עושים → הספרייה → הכללים → הצטרפות.
+הגרסה החד-עמודית הישנה נמצאת ב-`archive/bina-gea-onepage/`.
 
 ## משתני סביבה (Netlify → Site configuration → Environment variables)
 | משתנה | תפקיד |
