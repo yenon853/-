@@ -370,7 +370,7 @@ body.a11y-contrast .course{background:#000}
   .hero .promise{font-size:clamp(18px,1.6vw,22px);max-width:560px;font-family:var(--font-body,inherit);font-weight:400;color:rgba(255,255,255,.92)}
   .hero-portrait{display:block;margin:0;position:relative;justify-self:start;width:min(100%,440px);opacity:0;animation:yz-rise .7s cubic-bezier(.2,.7,.2,1) .2s forwards}
   .hero-portrait::before{content:"";position:absolute;inset:-14px;border-radius:36px;background:linear-gradient(150deg,rgba(95,212,215,.55),rgba(214,51,155,.35));filter:blur(26px);opacity:.6;z-index:-1}
-  .hero-portrait img{display:block;width:100%;height:auto;aspect-ratio:713/860;object-fit:cover;object-position:center top;border-radius:30px;transform:scaleX(-1);box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.35)}
+  .hero-portrait img{display:block;width:100%;height:auto;aspect-ratio:713/900;object-fit:cover;object-position:center top;border-radius:30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.35)}
 }
 @media (prefers-reduced-motion:reduce){.hero-portrait{opacity:1!important;animation:none!important}}
 body.a11y-noanim .hero-portrait{opacity:1!important;animation:none!important}
