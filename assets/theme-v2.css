@@ -584,3 +584,12 @@ body.a11y-noanim .hero-half{animation:none}
   .ls-end::before,.ls-end::after{content:"";position:absolute;width:24px;height:24px;background:radial-gradient(circle at 100% 100%,transparent 23.5px,var(--ls-page) 24px)}
   .ls-end::before{top:0;inset-inline-end:100%}.ls-end::after{top:100%;inset-inline-end:0}}
 @media (prefers-reduced-motion:reduce){.ls-list a,.ls-list a p,.ls-tags em,.ls-end i,.ls-end svg,.ls-end img{transition:none}}
+
+/* hero: tidy right-aligned copy, bold pink CTAs */
+.hero .hero-copy{align-items:flex-start;text-align:start;gap:18px;max-width:640px}
+.hero .hero-copy h1,.hero .hero-copy .promise{text-align:start}
+.hero .hero-actions{gap:14px;justify-content:flex-start}
+.hero .btn--primary{background:linear-gradient(120deg,#D6339B,#B5217F)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 16px 36px -10px rgba(214,51,155,.75),0 0 0 4px rgba(214,51,155,.18)!important;font-size:17px;padding:14px 30px}
+.hero .btn--primary:hover{transform:translateY(-3px);box-shadow:0 22px 44px -10px rgba(214,51,155,.9),0 0 0 6px rgba(214,51,155,.22)!important}
+.hero .btn--outline{background:#fff!important;color:#0B2E33!important;border-color:#fff!important;font-size:17px;padding:14px 30px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.hero .btn--outline:hover{background:#E6F4F5!important}
