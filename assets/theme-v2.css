@@ -347,3 +347,9 @@ body.a11y-contrast .course{background:#000}
 :root:has(.crumbs) .sec+.sec{padding-top:clamp(24px,3vw,40px)}
 .bhero{min-height:clamp(380px,52vh,520px)!important}
 .blogpage-header~main .hero,body:has(.post-hero) .hero{min-height:0!important}
+
+/* course entry points */
+.sm-tag--course{background:rgba(214,51,155,.12);color:#B5217F}
+.card--course .card-media{background:linear-gradient(135deg,#0B2E33,#1AA3AC)}
+.card--course .card-media .chip{color:#fff}
+.hero .promise{max-width:700px}
