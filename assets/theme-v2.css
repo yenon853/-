@@ -473,3 +473,6 @@ body.a11y-noanim .proj-visual .tilt-wrap{animation:none!important}
 /* no portrait in hero */
 .hero-portrait,.hp-chip{display:none!important}
 @media (min-width:1000px){.hero-top{grid-template-columns:minmax(0,1fr)!important}.hero-copy{max-width:760px}}
+.course-origin{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-weight:700;font-size:15px;color:#a9f2ea}
+.course-origin i{font-size:20px;color:#5FD4D7}
+section:not(.course) .course-origin,.guide-wrap .course-origin,main > .course-origin{color:#127C83}
