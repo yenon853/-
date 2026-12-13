@@ -354,37 +354,6 @@ body.a11y-contrast .course{background:#000}
 .card--course .card-media .chip{color:#fff}
 .hero .promise{max-width:700px}
 
-/* community band: בינה גאה */
-.community{padding-block:clamp(40px,5vw,64px) clamp(56px,7vw,88px);background:#fff}
-.comm-card{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3.6vw,48px);border-radius:28px;background:linear-gradient(135deg,#FDF2F8 0%,#F3FBFB 55%,#E6F4F5 100%);border:1px solid rgba(214,51,155,.14);position:relative;overflow:hidden}
-.comm-card::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,#D6339B,#5FD4D7)}
-.comm-kicker{margin:0 0 10px;font-weight:800;font-size:14px;letter-spacing:.02em;color:#B5217F}
-.comm-kicker span{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(214,51,155,.12)}
-.community h2{margin:0 0 6px;font-family:var(--font-display);font-size:clamp(36px,4.6vw,52px);line-height:1.05;color:#0B2E33}
-.comm-lead{margin:0 0 14px;font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);line-height:1.3;color:#1AA3AC}
-.comm-copy>p{font-size:17px;line-height:1.75;color:#2a4d52;max-width:620px}
-.comm-points{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
-.comm-points li{display:flex;align-items:flex-start;gap:10px;font-weight:700;font-size:15.5px;color:#0B2E33}
-.comm-points i{font-size:22px;color:#D6339B;flex:none;margin-top:1px}
-.comm-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.comm-note{margin:14px 0 0;font-size:13.5px;color:#5b7a7e}
-.comm-lib{background:#fff;border-radius:22px;border:1px solid rgba(11,46,51,.1);box-shadow:0 24px 60px -30px rgba(11,46,51,.35);padding:18px;display:grid;gap:14px}
-.comm-lib-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.comm-lib-head b{font-family:var(--font-display);font-size:22px;color:#0B2E33}
-.comm-lib-head span{font-size:13px;color:#5b7a7e}
-.comm-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.comm-tabs span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:#F1F7F8;color:#2a4d52}
-.comm-tabs span.on{background:#0B2E33;color:#fff}
-.comm-items{display:grid;gap:8px}
-.comm-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F7FBFB;border:1px solid rgba(11,46,51,.07)}
-.comm-item i{font-size:26px;color:#1AA3AC;flex:none}
-.comm-item b{display:block;font-size:14.5px;color:#0B2E33}
-.comm-item span{display:block;font-size:12.5px;color:#5b7a7e;margin-top:2px}
-.comm-lib-foot{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#D6339B,#B5217F);color:#fff;font-weight:700;font-size:13.5px}
-.comm-lib-foot i{font-size:18px}
-@media (max-width:860px){.comm-card{grid-template-columns:1fr}.comm-lib{max-width:420px}}
-@media (max-width:560px){.comm-card{padding:22px 18px 22px 22px;border-radius:22px}.community h2{font-size:34px}.comm-actions .btn{flex:1 1 100%;justify-content:center}}
-body.a11y-contrast .comm-card{background:#fff;border-color:#000}
 
 /* icon-only whatsapp link in contact lines */
 .wa-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#25D366;color:#fff!important;vertical-align:middle;text-decoration:none!important;box-shadow:0 6px 16px -8px rgba(37,211,102,.7)}
