@@ -295,60 +295,103 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
 <!-- /chrome:header -->
 
 <main id="main">
-<section class="chero" aria-labelledby="page-title">
-  <div class="chero-photo" aria-hidden="true"></div>
-  <div class="chero-scrim" aria-hidden="true"></div>
+<section class="cphero" aria-labelledby="page-title">
+  <div class="cphero-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="grid"></span></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">ינון זנו</a><span aria-hidden="true">›</span><span aria-current="page">העתיד בגיל שלנו</span></nav>
-    <div class="chero-grid">
-      <div>
+    <div class="cphero-grid">
+      <div class="cphero-copy">
         <p class="kicker"><span>קורס יסוד בבינה מלאכותית</span> · לגיל השלישי</p>
         <h1 id="page-title">העתיד בגיל שלנו</h1>
         <p class="lead">לומדים משהו חדש, בכל גיל. בקצב שלכם, בטלפון שלכם, ובלי ידע קודם.</p>
-        <p class="sub">הנכדים שולחים סטיקרים, ואתם רוצים לשלוח להם ברכה שתשאיר אותם בלי מילים? קיבלתם מכתב רשמי ואין כוח לנסח תשובה? רוצים להפוך זיכרון ילדות לגלויה צבעונית? כל זה אפשרי היום עם בינה מלאכותית, בטלפון שכבר נמצא אצלכם בכיס.</p>
-        <ul class="facts" aria-label="בקצרה">
-          <li><b>8</b><span>מפגשים</span></li>
-          <li><b>45</b><span>דקות למפגש</span></li>
-          <li><b>0</b><span>ידע קודם</span></li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn--wa" href="https://wa.me/972542314371?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A0%D7%95%D7%9F%2C%20%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1%20%D7%94%D7%A2%D7%AA%D7%99%D7%93%20%D7%91%D7%92%D7%99%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>לפרטים והרשמה בוואטסאפ</a>
-        </div>
-        <p class="contact-line">מנהלים מתנ״ס, מועדון או מרכז קהילתי? <a href="#centers">פתיחת קבוצה אצלכם</a></p>
+        <ul class="cp-pills"><li><i class="ph-duotone ph-microphone" aria-hidden="true"></i>מדברים, לא מקלידים</li><li><i class="ph-duotone ph-seal-check" aria-hidden="true"></i>בלי ידע קודם</li><li><i class="ph-duotone ph-gift" aria-hidden="true"></i>תוצר אישי בכל מפגש</li></ul>
+        <ul class="facts" aria-label="בקצרה"><li><b>8</b><span>מפגשים</span></li><li><b>45</b><span>דקות למפגש</span></li><li><b>0</b><span>ידע קודם</span></li></ul>
+        <div class="actions"><a class="btn btn--wa" href="https://wa.me/972542314371?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A0%D7%95%D7%9F%2C%20%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1%20%D7%94%D7%A2%D7%AA%D7%99%D7%93%20%D7%91%D7%92%D7%99%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener"><i class="ph-duotone ph-whatsapp-logo" aria-hidden="true"></i> לפרטים והרשמה בוואטסאפ</a><a class="btn btn--ghost" href="#journey">לראות את המסע</a></div>
+        <p class="course-origin"><i class="ph-duotone ph-graduation-cap" aria-hidden="true"></i>הקורס פותח במסגרת סמינריון ב־HIT</p>
       </div>
-      <div>
-        <p class="house-h">כללי הבית שלנו</p>
-        <ul class="house">
-          <li><i class="ph-duotone ph-chat-circle-dots" aria-hidden="true"></i><span><b>אין שאלה לא לגיטימית</b><span>שואלים הכול, וכמה פעמים שצריך.</span></span></li>
-          <li><i class="ph-duotone ph-arrow-counter-clockwise" aria-hidden="true"></i><span><b>הכול הפיך</b><span>אי אפשר לקלקל את הטלפון או את האינטרנט.</span></span></li>
-          <li><i class="ph-duotone ph-person-simple-walk" aria-hidden="true"></i><span><b>כל אחד בקצב שלו</b><span>אין מבחנים ואין מרוץ.</span></span></li>
-          <li><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i><span><b>הטלפון נשאר אצלכם</b><span>המנחה מסביר, אתם לוחצים. ככה הידיים זוכרות.</span></span></li>
-        </ul>
+      <div class="cphero-vis" aria-hidden="true">
+        <div class="cx-phone cp-phone"><div class="cx-bar"><i></i></div><div class="cx-chat">
+          <div class="b me"><i class="ph-duotone ph-microphone"></i>תכתוב ברכה ליום ההולדת של נועה, הנכדה שלי</div>
+          <div class="b ai"><i class="ph-duotone ph-sparkle"></i>בשמחה! נועה היקרה, מזל טוב. סבתא גאה בך ואוהבת אותך מאוד…</div>
+          <div class="b me"><i class="ph-duotone ph-microphone"></i>עכשיו שלח לה בוואטסאפ</div></div></div>
+        <span class="cx-float cx-float--a"><i class="ph-duotone ph-heart"></i>ברכה לנכדים</span><span class="cx-float cx-float--b"><i class="ph-duotone ph-airplane-tilt"></i>תוכנית לטיול</span><span class="cx-float cx-float--c"><i class="ph-duotone ph-shield-check"></i>הגנה מהונאות</span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="goals-title">
+<section class="sec cp-before" aria-labelledby="before-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="goals-title">מה לוקחים מהקורס</h2><p>לומדים להשתמש בכלי בינה מלאכותית כמו ChatGPT ו־Gemini ישירות מהטלפון האישי: מדברים אליו בקול, בלי מקלדת ובלי מחשב.</p></div>
+    <div class="sec-head"><h2 id="before-title">מכירים את זה?</h2><p>שלוש סיטואציות יומיומיות, וכולן נפתרות מהטלפון שכבר בכיס.</p></div>
+    <div class="cp-cards">
+      <article class="cp-card" data-reveal><span class="ic"><i class="ph-duotone ph-chats-circle" aria-hidden="true"></i></span><h3>הנכדים שולחים סטיקרים</h3><p>ואתם רוצים לשלוח להם ברכה שתשאיר אותם בלי מילים.</p></article>
+      <article class="cp-card" data-reveal style="--d:.1s"><span class="ic"><i class="ph-duotone ph-envelope-open" aria-hidden="true"></i></span><h3>הגיע מכתב רשמי</h3><p>ואין כוח לנסח תשובה. מבקשים עזרה, מתקנים וחותמים.</p></article>
+      <article class="cp-card" data-reveal style="--d:.2s"><span class="ic"><i class="ph-duotone ph-image" aria-hidden="true"></i></span><h3>זיכרון ילדות</h3><p>שהופך לגלויה צבעונית, במילים שלכם ובלי לדעת לצייר.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint" aria-labelledby="goals-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="goals-title">מה לוקחים מהקורס</h2><p>כלי בינה מלאכותית כמו ChatGPT ו־Gemini, ישירות מהטלפון האישי.</p></div>
     <div class="goals">
-      <div class="goal"><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i><h3>היכרות עם כלי AI בטלפון האישי</h3><p>העוזר האישי שכבר יושב בכיס, ואיך מדברים איתו.</p></div>
-      <div class="goal"><i class="ph-duotone ph-hand-heart" aria-hidden="true"></i><h3>ביטחון לשאול, להתנסות ולנסות שוב</h3><p>בלי פחד לקלקל, ובלי תלות בילדים ובנכדים.</p></div>
-      <div class="goal"><i class="ph-duotone ph-pen-nib" aria-hidden="true"></i><h3>כלים מעשיים לכתיבה וליצירה</h3><p>ברכות, מכתבים, גלויות וחידונים, שעושים לבד.</p></div>
-      <div class="goal"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><h3>שימוש ביקורתי ובטוח</h3><p>מזהים הונאות ברשת ובודקים מידע לפני שסומכים עליו.</p></div>
+      <div class="goal" data-reveal><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i><h3>היכרות עם כלי AI בטלפון</h3><p>העוזר האישי שכבר יושב בכיס, ואיך מדברים איתו.</p></div>
+      <div class="goal" data-reveal style="--d:.08s"><i class="ph-duotone ph-hand-heart" aria-hidden="true"></i><h3>ביטחון לשאול ולנסות שוב</h3><p>בלי פחד לקלקל, ובלי תלות בילדים ובנכדים.</p></div>
+      <div class="goal" data-reveal style="--d:.16s"><i class="ph-duotone ph-pen-nib" aria-hidden="true"></i><h3>כלים לכתיבה וליצירה</h3><p>ברכות, מכתבים, גלויות וחידונים, שעושים לבד.</p></div>
+      <div class="goal" data-reveal style="--d:.24s"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><h3>שימוש ביקורתי ובטוח</h3><p>מזהים הונאות ובודקים מידע לפני שסומכים עליו.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec sec--tint" aria-labelledby="plan-title">
+<section class="sec cp-journey" id="journey" aria-labelledby="plan-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="plan-title">שמונה מפגשים, שמונה תוצרים</h2><p>בכל מפגש יוצאים עם משהו שעשיתם בעצמכם, ושולחים למשפחה עוד באותו יום.</p></div>
-    <ol class="meetings"><li><span class="cm-num" aria-hidden="true">01</span><h3>לא, הטלפון לא יתפוצץ!</h3><p>מפיגים חששות, מכירים את העוזר האישי ומנסחים ברכה ראשונה.</p><span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i>התוצר: ברכה משפחתית אישית</span></li><li><span class="cm-num" aria-hidden="true">02</span><h3>בלי משקפי קריאה ובלי מקלדת</h3><p>מדברים אל הבינה המלאכותית בקול, שואלים ומקבלים עזרה בלי להקליד.</p><span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i>התוצר: תוכנית לטיול או לפעילות</span></li><li><span class="cm-num" aria-hidden="true">03</span><h3>עורך הדין הפרטי שלכם</h3><p>מבינים מסמכים וטפסים ומנסחים פנייה רשמית, תוך שמירה על פרטיות.</p><span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i>התוצר: טיוטת מכתב רשמי</span></li><li><span class="cm-num" aria-hidden="true">04</span><h3>שוקיסטים בוואטסאפ המשפחתי!</h3><p>יוצרים תמונות וגלויות ממילים, מדמיון ומזיכרונות.</p><span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i>התוצר: גלויה דיגיטלית אישית</span></li><li><span class="cm-num" aria-hidden="true">05</span><h3>ג׳יימס בונד בפיג׳מה</h3><p>מזהים הודעות פישינג והונאות ובונים כללי בטיחות אישיים.</p><span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i>התוצר: רשימת כללי בטיחות ברשת</span></li><li><span class="cm-num" aria-hidden="true">06</span><h3>חדר כושר לאפורים</h3><p>משחקים טריוויה ובונים חידון משפחתי בנושא אהוב.</p><span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i>התוצר: חידון בנושא אהוב</span></li><li><span class="cm-num" aria-hidden="true">07</span><h3>תופסים את המחשב על חם!</h3><p>גם בינה מלאכותית טועה. לומדים לבדוק מידע מול מקורות וניסיון החיים.</p><span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i>התוצר: כרטיסיית בדיקת מידע</span></li><li><span class="cm-num" aria-hidden="true">08</span><h3>עופו על זה בעצמכם!</h3><p>בוחרים משימה אישית, מיישמים את מה שלמדנו ומשתפים. מסיימים עם תעודה.</p><span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i>התוצר: ארגז כלים אישי ותעודה</span></li></ol>
+    <div class="sec-head"><h2 id="plan-title">שמונה מפגשים, שמונה תוצרים</h2><p>בוחרים מפגש ורואים מה עושים בו, כמה זמן, ואיך נראית בקשה אמיתית.</p></div>
+    <div class="cp-tabs" role="tablist" aria-label="מפגשי הקורס"><button type="button" role="tab" class="cp-tab is-on" id="cpt0" aria-selected="true" aria-controls="cpPanel" data-i="0"><span class="n">01</span><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i><span class="t">לא, הטלפון לא יתפוצץ!</span></button><button type="button" role="tab" class="cp-tab" id="cpt1" aria-selected="false" aria-controls="cpPanel" data-i="1"><span class="n">02</span><i class="ph-duotone ph-microphone" aria-hidden="true"></i><span class="t">בלי משקפי קריאה ובלי מקלדת</span></button><button type="button" role="tab" class="cp-tab" id="cpt2" aria-selected="false" aria-controls="cpPanel" data-i="2"><span class="n">03</span><i class="ph-duotone ph-scales" aria-hidden="true"></i><span class="t">עורך הדין הפרטי שלכם</span></button><button type="button" role="tab" class="cp-tab" id="cpt3" aria-selected="false" aria-controls="cpPanel" data-i="3"><span class="n">04</span><i class="ph-duotone ph-image" aria-hidden="true"></i><span class="t">שוקיסטים בוואטסאפ המשפחתי!</span></button><button type="button" role="tab" class="cp-tab" id="cpt4" aria-selected="false" aria-controls="cpPanel" data-i="4"><span class="n">05</span><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><span class="t">ג׳יימס בונד בפיג׳מה</span></button><button type="button" role="tab" class="cp-tab" id="cpt5" aria-selected="false" aria-controls="cpPanel" data-i="5"><span class="n">06</span><i class="ph-duotone ph-puzzle-piece" aria-hidden="true"></i><span class="t">חדר כושר לאפורים</span></button><button type="button" role="tab" class="cp-tab" id="cpt6" aria-selected="false" aria-controls="cpPanel" data-i="6"><span class="n">07</span><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i><span class="t">תופסים את המחשב על חם!</span></button><button type="button" role="tab" class="cp-tab" id="cpt7" aria-selected="false" aria-controls="cpPanel" data-i="7"><span class="n">08</span><i class="ph-duotone ph-rocket-launch" aria-hidden="true"></i><span class="t">עופו על זה בעצמכם!</span></button></div>
+    <div class="cp-panel" id="cpPanel" role="tabpanel" aria-live="polite">
+      <div class="cp-pl">
+        <span class="cp-pn" id="cpN"></span>
+        <h3 id="cpT"></h3>
+        <p id="cpD"></p>
+        <span class="cm-out"><i class="ph-duotone ph-gift" aria-hidden="true"></i><span id="cpO"></span></span>
+        <p class="cp-tip"><i class="ph-duotone ph-lightbulb" aria-hidden="true"></i><span id="cpTip"></span></p>
+      </div>
+      <div class="cp-pr">
+        <p class="cp-h">45 דקות, ארבעה שלבים</p>
+        <ol class="cp-steps" id="cpSteps"></ol>
+        <p class="cp-h">דוגמה לבקשה מהמפגש</p>
+        <blockquote class="cp-prompt" id="cpP"></blockquote>
+      </div>
+    </div>
+    <div class="cp-nav"><button type="button" class="cx-btn cp-arrow" id="cpPrev" aria-label="המפגש הקודם"><i class="ph-duotone ph-arrow-right" aria-hidden="true"></i></button><button type="button" class="cx-btn cp-arrow" id="cpNext" aria-label="המפגש הבא"><i class="ph-duotone ph-arrow-left" aria-hidden="true"></i></button></div>
   </div>
 </section>
 
-<section class="sec" id="centers" aria-labelledby="centers-title">
+<section class="sec sec--tint" aria-labelledby="house-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="house-title">כללי הבית שלנו</h2><p>ככה מרגישים בנוח, מהמפגש הראשון.</p></div>
+    <ul class="cp-house">
+      <li data-reveal><i class="ph-duotone ph-chat-circle-dots" aria-hidden="true"></i><b>אין שאלה לא לגיטימית</b><span>שואלים הכול, וכמה פעמים שצריך.</span></li>
+      <li data-reveal style="--d:.08s"><i class="ph-duotone ph-arrow-counter-clockwise" aria-hidden="true"></i><b>הכול הפיך</b><span>אי אפשר לקלקל את הטלפון או את האינטרנט.</span></li>
+      <li data-reveal style="--d:.16s"><i class="ph-duotone ph-person-simple-walk" aria-hidden="true"></i><b>כל אחד בקצב שלו</b><span>אין מבחנים ואין מרוץ.</span></li>
+      <li data-reveal style="--d:.24s"><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i><b>הטלפון נשאר אצלכם</b><span>המנחה מסביר, אתם לוחצים. ככה הידיים זוכרות.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="kit-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="kit-title">ארגז הכלים שלוקחים הביתה</h2><p>בסוף הקורס נשארים עם משהו ביד.</p></div>
+    <div class="cp-kit">
+      <div data-reveal><i class="ph-duotone ph-cards" aria-hidden="true"></i><b>כרטיסיות תרגול</b><span>הנוסחה, הדיבור בקול, המכתב והתמונה</span></div>
+      <div data-reveal style="--d:.08s"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><b>כללי בטיחות</b><span>כרטיס למקרר, מהמפגש החמישי</span></div>
+      <div data-reveal style="--d:.16s"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i><b>כרטיסיית בדיקת מידע</b><span>מהמפגש השביעי</span></div>
+      <div data-reveal style="--d:.24s"><i class="ph-duotone ph-users-three" aria-hidden="true"></i><b>חברים לדרך</b><span>שותפים לתרגול ולשאלות</span></div>
+      <div data-reveal style="--d:.32s"><i class="ph-duotone ph-certificate" aria-hidden="true"></i><b>תעודת סיום</b><span>במפגש האחרון, עם צילום קבוצתי</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="centers" aria-labelledby="centers-title">
   <div class="wrap centers">
     <div>
       <h2 id="centers-title">למתנ״סים, למועדוני גמלאים ולמרכזים קהילתיים</h2>
@@ -360,7 +403,7 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
         <li><i class="ph-duotone ph-check-circle" aria-hidden="true"></i><span>מה צריך מכם: חדר שקט, מסך או מקרן, חיבור Wi-Fi, והמשתתפים מגיעים עם הטלפון שלהם</span></li>
       </ul>
       <p class="course-origin"><i class="ph-duotone ph-graduation-cap" aria-hidden="true"></i>הקורס פותח במסגרת סמינריון ב־HIT</p>
-      <div class="guide"><img src="assets/portrait-sm.jpg" alt="" width="342" height="480"><div><b>מנחה: ינון זנו</b><span>מומחה טכנולוגיות למידה (M.A.) ומורה. מלווה בתי ספר וצוותי הוראה בהטמעת בינה מלאכותית, ומלמד בגובה העיניים.</span></div></div>
+      <div class="guide"><div><b>מנחה: ינון זנו</b><span>מומחה טכנולוגיות למידה (M.A.) ומורה. מלווה בתי ספר וצוותי הוראה בהטמעת בינה מלאכותית, ומלמד בגובה העיניים.</span></div></div>
     </div>
     <div>
       <div class="box"><h3>הרצאת טעימה של 60 דקות</h3><p>מפגש היכרות חד־פעמי במסגרת פעילות קיימת: הרצאה חווייתית והתנסות ראשונה בטלפון. דרך טובה לפתוח רשימת הרשמה לקורס המלא.</p><a class="btn btn--outline" href="https://wa.me/972542314371?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A0%D7%95%D7%9F%2C%20%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1%20%D7%94%D7%A2%D7%AA%D7%99%D7%93%20%D7%91%D7%92%D7%99%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">לתאם הרצאת טעימה</a></div>
@@ -369,7 +412,7 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
   </div>
 </section>
 
-<section class="sec sec--tint" aria-labelledby="faq-title">
+<section class="sec" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="sec-head"><h2 id="faq-title">שאלות נפוצות</h2></div>
     <div class="faq"><details><summary>צריך ידע קודם?<span class="pl" aria-hidden="true"><i class="ph-duotone ph-plus"></i></span></summary><p>לא. מתחילים מאפס, ואין שאלה לא לגיטימית. שואלים הכול, וכמה פעמים שצריך.</p></details><details><summary>צריך מחשב?<span class="pl" aria-hidden="true"><i class="ph-duotone ph-plus"></i></span></summary><p>לא. כל הקורס מתקיים מהטלפון הנייד האישי, ורוב העבודה נעשית בדיבור קולי, בלי להקליד.</p></details><details><summary>מה אם אקלקל משהו?<span class="pl" aria-hidden="true"><i class="ph-duotone ph-plus"></i></span></summary><p>הטלפון לא יתפוצץ. הכול הפיך, ואי אפשר לקלקל את הטלפון או את האינטרנט. המנחה מסביר, ואתם לוחצים, כדי שהידיים יזכרו.</p></details><details><summary>איך פותחים קבוצה במתנ״ס או במועדון?<span class="pl" aria-hidden="true"><i class="ph-duotone ph-plus"></i></span></summary><p>פונים אליי בוואטסאפ או בטלפון. אפשר להתחיל בהרצאת טעימה של 60 דקות במסגרת פעילות קיימת, ולפתוח רשימת הרשמה לקורס המלא.</p></details></div>
@@ -388,6 +431,7 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
     </div>
   </div>
 </section>
+<script>(function(){var D=[{"n": "01", "t": "לא, הטלפון לא יתפוצץ!", "ic": "device-mobile", "d": "מפיגים חששות, מכירים את העוזר האישי ושולחים למשפחה ברכה ראשונה.", "out": "ברכה משפחתית אישית", "steps": [["היכרות", 5], ["מה זו בינה מלאכותית?", 10], ["שיחה ראשונה", 12], ["ברכה למשפחה", 15]], "prompt": "כתוב ברכת יום הולדת לנכדה שלי נועה, בת 8, שאוהבת ריקוד וחתולים. 4 שורות מחורזות, בשפה חמה ופשוטה.", "tip": "הנוסחה לבקשה טובה: למי? מה רוצים? איך זה ייראה?"}, {"n": "02", "t": "בלי משקפי קריאה ובלי מקלדת", "ic": "microphone", "d": "מדברים עם הטלפון כמו בשיחה, שואלים ומקבלים עזרה בלי להקליד.", "out": "תוכנית לטיול או לפעילות", "steps": [["חזרה קצרה", 5], ["מדברים בקול", 10], ["תרגול בקול", 12], ["תוכנית לטיול", 15]], "prompt": "תכנן לי יום טיול בגליל לזוג בני 68 עם שני נכדים בני 6 ו־9. מעט הליכה, הרבה הפסקות ומקום טוב לארוחת צהריים.", "tip": "הוא לא הבין אותי? מדברים לאט, משפט אחד בכל פעם."}, {"n": "03", "t": "עורך הדין הפרטי שלכם", "ic": "scales", "d": "מבינים מסמכים וטפסים ומנסחים פנייה רשמית, תוך שמירה על פרטיות.", "out": "טיוטת מכתב רשמי", "steps": [["חזרה קצרה", 5], ["מזכיר אישי לכתיבה", 8], ["מסבירים מסמך", 12], ["מכתב רשמי", 17]], "prompt": "כתוב מכתב רשמי ומנומס למחלקת הגבייה בעירייה. חויבתי פעמיים בארנונה על חודש מרץ ואני מבקש החזר. השאר מקום לשם, לכתובת ולמספר הנכס.", "tip": "לא כותבים בצ׳אט תעודת זהות, חשבון בנק או סיסמה. את הפרטים משלימים לבד."}, {"n": "04", "t": "שוקיסטים בוואטסאפ המשפחתי!", "ic": "image", "d": "יוצרים תמונות וגלויות ממילים, מדמיון ומזיכרונות, ושולחים למשפחה.", "out": "גלויה דיגיטלית אישית", "steps": [["חזרה קצרה", 5], ["מילים שהופכות לתמונה", 8], ["תמונה ראשונה", 12], ["גלויה למשפחה", 17]], "prompt": "צור תמונה של שולחן שבת משפחתי עם חלות, נרות ופרחים, באור חם של ערב, בסגנון איור צבעוני. בלי טקסט בתמונה.", "tip": "מתארים במילים, והוא מצייר. לא צריך לדעת לצייר, צריך דמיון."}, {"n": "05", "t": "ג׳יימס בונד בפיג׳מה", "ic": "shield-check", "d": "מזהים הודעות פישינג והונאות ובונים כללי בטיחות אישיים.", "out": "רשימת כללי בטיחות ברשת", "steps": [["חזרה קצרה", 5], ["איך נראית הונאה", 12], ["בודקים הודעה חשודה", 12], ["הכללים שלי", 13]], "prompt": "עזור לי לכתוב 6 כללי בטיחות קצרים לשימוש בטלפון, בשפה פשוטה, לאדם בן 70. כל כלל בשורה אחת.", "tip": "שלוש שאלות לפני שלוחצים: מי שלח? מה מבקשים? למה עכשיו?"}, {"n": "06", "t": "חדר כושר לאפורים", "ic": "puzzle-piece", "d": "משחקים טריוויה עם העוזר ובונים חידון משפחתי בנושא אהוב.", "out": "חידון בנושא אהוב", "steps": [["חזרה קצרה", 5], ["שותף למשחק", 6], ["משחקים יחד", 12], ["חידון משלי", 17]], "prompt": "בנה חידון של 8 שאלות אמריקאיות על שירי ארץ ישראל הישנה, לכל המשפחה. 4 תשובות לכל שאלה, והתשובות הנכונות בסוף.", "tip": "שותף משחק שלא מתעייף, ולא מתעצבן כשמפסידים."}, {"n": "07", "t": "תופסים את המחשב על חם!", "ic": "magnifying-glass", "d": "גם בינה מלאכותית טועה. לומדים לבדוק מידע מול מקורות ומול ניסיון החיים.", "out": "כרטיסיית בדיקת מידע", "steps": [["חזרה קצרה", 5], ["למה הוא טועה?", 8], ["תופסים טעות", 14], ["כרטיסיית בדיקה", 15]], "prompt": "עזור לי לבנות כרטיסייה קצרה: 5 שאלות שאשאל את עצמי לפני שאני סומך על מידע מהאינטרנט או מבינה מלאכותית. בשפה פשוטה, שורה לכל שאלה.", "tip": "הוא לא משקר, הוא מנחש. הניסיון שלכם יתפוס אותו."}, {"n": "08", "t": "עופו על זה בעצמכם!", "ic": "rocket-launch", "d": "בוחרים משימה אישית, מיישמים את מה שלמדנו ומשתפים. מסיימים עם תעודה.", "out": "ארגז כלים אישי ותעודה", "steps": [["המסע שעברנו", 5], ["בוחרים משימה", 5], ["עובדים לבד", 20], ["מציגים וחוגגים", 12]], "prompt": "עזור לי לתכנן מסיבת יום הולדת 70 לבעלי: 20 אורחים, בבית, תקציב צנוע. תן לי רשימת משימות, תפריט פשוט וברכה קצרה שאקריא.", "tip": "הנוסחה של הקורס: מה ולמי, איך זה ייראה, בודקים ומשפרים."}];var i=0,$=function(x){return document.getElementById(x)},tabs=[].slice.call(document.querySelectorAll(".cp-tab"));function show(k,f){i=(k+D.length)%D.length;var d=D[i];$("cpN").textContent=d.n;$("cpT").textContent=d.t;$("cpD").textContent=d.d;$("cpO").textContent="התוצר: "+d.out;$("cpTip").textContent=d.tip;$("cpP").textContent="״"+d.prompt+"״";$("cpSteps").innerHTML=d.steps.map(function(s,j){return"<li><span class=\"m\">"+s[1]+" דק׳</span><span class=\"s\" style=\"--w:"+Math.round(s[1]/20*100)+"%\"><i></i></span><b>"+s[0]+"</b></li>"}).join("");tabs.forEach(function(t,j){t.classList.toggle("is-on",j===i);t.setAttribute("aria-selected",j===i)});var p=$("cpPanel");p.classList.remove("swap");void p.offsetWidth;p.classList.add("swap");if(f)tabs[i].scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}tabs.forEach(function(t){t.addEventListener("click",function(){show(+t.dataset.i,true)})});$("cpPrev").addEventListener("click",function(){show(i-1,true)});$("cpNext").addEventListener("click",function(){show(i+1,true)});show(0)})();</script>
 </main>
 
 <footer class="site-footer">
