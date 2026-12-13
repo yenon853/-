@@ -480,8 +480,8 @@ section:not(.course) .course-origin,.guide-wrap .course-origin,main > .course-or
 /* hero: half-screen blurred photo, text on the right */
 @keyframes yz-halfin{from{opacity:0;transform:translateX(-60px) scale(1.18)}to{opacity:1;transform:none}}
 .hero-half{position:absolute;inset-block:0;left:0;width:56%;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to right,#000 35%,transparent 100%);mask-image:linear-gradient(to right,#000 35%,transparent 100%);animation:yz-halfin 1.5s cubic-bezier(.2,.7,.2,1) both}
-.hero-half img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:blur(11px) saturate(.9) brightness(1.08);transform:scale(1.12)}
-.hero-half::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(95,212,215,.42) 55%,rgba(26,163,172,.25))}
+.hero-half img{width:100%;height:100%;object-fit:cover;object-position:left center;filter:blur(6px) saturate(.95);transform:scale(1.06)}
+.hero-half::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(95,212,215,.40) 55%,rgba(26,163,172,.25))}
 .hero .wrap{position:relative;z-index:2}
 @media (max-width:999px){.hero-half{width:100%;height:55%;inset-block-end:auto;opacity:.5;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);mask-image:linear-gradient(to bottom,#000 30%,transparent 100%)}}
 @media (prefers-reduced-motion:reduce){.hero-half{animation:none}}
