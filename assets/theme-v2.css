@@ -593,3 +593,20 @@ body.a11y-noanim .hero-half{animation:none}
 .hero .btn--primary:hover{transform:translateY(-3px);box-shadow:0 22px 44px -10px rgba(214,51,155,.9),0 0 0 6px rgba(214,51,155,.22)!important}
 .hero .btn--outline{background:#fff!important;color:#0B2E33!important;border-color:#fff!important;font-size:17px;padding:14px 30px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
 .hero .btn--outline:hover{background:#E6F4F5!important}
+
+/* course explainer + dock */
+.cp-how-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cp-how-list li{position:relative;background:#fff;border:1px solid #cfe6e8;border-radius:22px;padding:30px 24px 26px;text-align:center;box-shadow:0 14px 34px -22px rgba(11,46,51,.4)}
+.cp-how-list .hn{position:absolute;top:-16px;inset-inline-start:50%;transform:translateX(50%);width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#D6339B,#B5217F);color:#fff;font:700 1.1rem/36px 'Suez One',sans-serif;text-align:center}
+.cp-how-list i{font-size:2.6rem;color:#127C83;display:block;margin-bottom:8px}
+.cp-how-list h3{margin:0 0 6px;font-size:1.35rem}
+.cp-how-list p{margin:0;font-size:1.05rem;line-height:1.55}
+.cp-how-note{margin:26px auto 0;text-align:center;font-weight:700;color:#0B2E33;font-size:1.05rem}
+.cp-how-note i{margin-inline-end:6px;color:#127C83;vertical-align:-2px}
+.cp-dock{position:fixed;z-index:40;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:20px;background:rgba(11,46,51,.94);box-shadow:0 14px 34px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.cp-dock a{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;color:#fff;text-decoration:none;font-weight:700;font-size:1rem;white-space:nowrap}
+.cp-dock a b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#5FD4D7;color:#0B2E33;font-size:.85rem}
+.cp-dock a:hover,.cp-dock a:focus-visible{background:rgba(95,212,215,.22)}
+body:has(.cp-dock){padding-bottom:84px}
+@media(max-width:860px){.cp-how-list{grid-template-columns:1fr;gap:28px}}
+@media(max-width:600px){.cp-dock{left:8px;right:8px;transform:none;justify-content:space-between;gap:2px}.cp-dock a{flex:1;flex-direction:column;gap:2px;padding:8px 2px;font-size:.78rem;white-space:normal;text-align:center;line-height:1.15}}

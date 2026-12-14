@@ -320,6 +320,18 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
   </div>
 </section>
 
+<section class="sec cp-how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="how-title">איך זה עובד? שלושה צעדים</h2><p>הקורס בנוי כך שאפשר להבין אותו בחצי דקה.</p></div>
+    <ol class="cp-how-list">
+      <li data-reveal><span class="hn">1</span><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i><h3>מגיעים עם הטלפון</h3><p>הטלפון שכבר אצלכם. בלי להתקין כלים מסובכים ובלי ידע קודם.</p></li>
+      <li data-reveal style="--d:.1s"><span class="hn">2</span><i class="ph-duotone ph-microphone" aria-hidden="true"></i><h3>מדברים ומבקשים</h3><p>אומרים לבינה המלאכותית מה צריך, במילים שלכם, ורואים מה יוצא.</p></li>
+      <li data-reveal style="--d:.2s"><span class="hn">3</span><i class="ph-duotone ph-gift" aria-hidden="true"></i><h3>לוקחים תוצר הביתה</h3><p>בכל מפגש יוצאים עם משהו אמיתי: ברכה, מכתב או גלויה.</p></li>
+    </ol>
+    <p class="cp-how-note"><i class="ph-duotone ph-info" aria-hidden="true"></i>8 מפגשים, 45 דקות כל אחד. אפשר לעבור על כולם בהמשך העמוד.</p>
+  </div>
+</section>
+
 <section class="sec cp-before" aria-labelledby="before-title">
   <div class="wrap">
     <div class="sec-head"><h2 id="before-title">מכירים את זה?</h2><p>שלוש סיטואציות יומיומיות, וכולן נפתרות מהטלפון שכבר בכיס.</p></div>
@@ -345,7 +357,7 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
 
 <section class="sec cp-journey" id="journey" aria-labelledby="plan-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="plan-title">שמונה מפגשים, שמונה תוצרים</h2><p>בוחרים מפגש ורואים מה עושים בו, כמה זמן, ואיך נראית בקשה אמיתית.</p></div>
+    <div class="sec-head"><h2 id="plan-title">שמונה מפגשים, שמונה תוצרים</h2><p>לחצו על מספר מפגש למטה כדי לראות מה עושים בו.</p></div>
     <div class="cp-tabs" role="tablist" aria-label="מפגשי הקורס"><button type="button" role="tab" class="cp-tab is-on" id="cpt0" aria-selected="true" aria-controls="cpPanel" data-i="0"><span class="n">01</span><i class="ph-duotone ph-device-mobile" aria-hidden="true"></i><span class="t">לא, הטלפון לא יתפוצץ!</span></button><button type="button" role="tab" class="cp-tab" id="cpt1" aria-selected="false" aria-controls="cpPanel" data-i="1"><span class="n">02</span><i class="ph-duotone ph-microphone" aria-hidden="true"></i><span class="t">בלי משקפי קריאה ובלי מקלדת</span></button><button type="button" role="tab" class="cp-tab" id="cpt2" aria-selected="false" aria-controls="cpPanel" data-i="2"><span class="n">03</span><i class="ph-duotone ph-scales" aria-hidden="true"></i><span class="t">עורך הדין הפרטי שלכם</span></button><button type="button" role="tab" class="cp-tab" id="cpt3" aria-selected="false" aria-controls="cpPanel" data-i="3"><span class="n">04</span><i class="ph-duotone ph-image" aria-hidden="true"></i><span class="t">שוקיסטים בוואטסאפ המשפחתי!</span></button><button type="button" role="tab" class="cp-tab" id="cpt4" aria-selected="false" aria-controls="cpPanel" data-i="4"><span class="n">05</span><i class="ph-duotone ph-shield-check" aria-hidden="true"></i><span class="t">ג׳יימס בונד בפיג׳מה</span></button><button type="button" role="tab" class="cp-tab" id="cpt5" aria-selected="false" aria-controls="cpPanel" data-i="5"><span class="n">06</span><i class="ph-duotone ph-puzzle-piece" aria-hidden="true"></i><span class="t">חדר כושר לאפורים</span></button><button type="button" role="tab" class="cp-tab" id="cpt6" aria-selected="false" aria-controls="cpPanel" data-i="6"><span class="n">07</span><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i><span class="t">תופסים את המחשב על חם!</span></button><button type="button" role="tab" class="cp-tab" id="cpt7" aria-selected="false" aria-controls="cpPanel" data-i="7"><span class="n">08</span><i class="ph-duotone ph-rocket-launch" aria-hidden="true"></i><span class="t">עופו על זה בעצמכם!</span></button></div>
     <div class="cp-panel" id="cpPanel" role="tabpanel" aria-live="polite">
       <div class="cp-pl">
@@ -419,7 +431,7 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
   </div>
 </section>
 
-<section class="sec" aria-labelledby="cta-title">
+<section class="sec" id="contact" aria-labelledby="cta-title">
   <div class="wrap">
     <div class="cta">
       <h2 id="cta-title">מכירים מישהו שזה בשבילו?</h2>
@@ -539,5 +551,6 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
 })();
 </script>
 <script src="assets/motion.js" defer></script>
+<nav class="cp-dock" aria-label="ניווט בעמוד הקורס"><a href="#how"><b>1</b>איך זה עובד</a><a href="#journey"><b>2</b>מה לומדים</a><a href="#centers"><b>3</b>למי מתאים</a><a href="#contact"><b>4</b>צרו קשר</a></nav>
 </body>
 </html>
