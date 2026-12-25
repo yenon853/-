@@ -431,16 +431,24 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
   </div>
 </section>
 
-<section class="sec" id="contact" aria-labelledby="cta-title">
-  <div class="wrap">
-    <div class="cta">
-      <h2 id="cta-title">מכירים מישהו שזה בשבילו?</h2>
-      <p>שלחו לו את העמוד הזה, או כתבו לי ונקבע יחד מפגש ראשון. בוואטסאפ או במייל.</p>
-      <div class="actions">
-        <a class="btn btn--wa" href="https://wa.me/972542314371?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A0%D7%95%D7%9F%2C%20%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1%20%D7%94%D7%A2%D7%AA%D7%99%D7%93%20%D7%91%D7%92%D7%99%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener"><i class="ph-duotone ph-whatsapp-logo" aria-hidden="true"></i> וואטסאפ</a>
-        <a class="btn btn--light" href="mailto:yinonzan@gmail.com">yinonzan@gmail.com</a>
-      </div>
+<section class="sec cp-lead" id="contact" aria-labelledby="cta-title">
+  <div class="wrap cp-lead-grid">
+    <div class="cp-lead-copy">
+      <h2 id="cta-title">רוצים לדעת כשנפתחת קבוצה?</h2>
+      <p>עוד אין תאריך. השאירו פרטים, ואכתוב לכם כשיהיה. זה לא מחייב לכלום.</p>
+      <p>ממלאים בשביל אמא, אבא, סבא או סבתא? מצוין, כתבו את זה בהודעה.</p>
+      <p class="cp-lead-alt">נוח יותר ישירות? <a href="https://wa.me/972542314371?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A0%D7%95%D7%9F%2C%20%D7%9E%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%90%D7%95%D7%AA%D7%99%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1%20%D7%94%D7%A2%D7%AA%D7%99%D7%93%20%D7%91%D7%92%D7%99%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">וואטסאפ</a> · <a href="mailto:yinonzan@gmail.com">yinonzan@gmail.com</a></p>
     </div>
+    <form class="cform js-lead" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?sent=1#contact">
+      <input type="hidden" name="form-name" value="contact">
+      <input type="hidden" name="service" value="course">
+      <p hidden><label>אל תמלאו <input name="bot-field"></label></p>
+      <label><span>שם</span><input name="name" autocomplete="name" required></label>
+      <label><span>טלפון או מייל</span><input name="contact" dir="auto" required></label>
+      <label><span>משהו שחשוב שאדע? (לא חובה)</span><textarea name="need" rows="2"></textarea></label>
+      <button class="btn btn--pink" type="submit">עדכנו אותי</button>
+      <p class="cform-msg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 <script>(function(){var D=[{"n": "01", "t": "לא, הטלפון לא יתפוצץ!", "ic": "device-mobile", "d": "מפיגים חששות, מכירים את העוזר האישי ושולחים למשפחה ברכה ראשונה.", "out": "ברכה משפחתית אישית", "steps": [["היכרות", 5], ["מה זו בינה מלאכותית?", 10], ["שיחה ראשונה", 12], ["ברכה למשפחה", 15]], "prompt": "כתוב ברכת יום הולדת לנכדה שלי נועה, בת 8, שאוהבת ריקוד וחתולים. 4 שורות מחורזות, בשפה חמה ופשוטה.", "tip": "הנוסחה לבקשה טובה: למי? מה רוצים? איך זה ייראה?"}, {"n": "02", "t": "בלי משקפי קריאה ובלי מקלדת", "ic": "microphone", "d": "מדברים עם הטלפון כמו בשיחה, שואלים ומקבלים עזרה בלי להקליד.", "out": "תוכנית לטיול או לפעילות", "steps": [["חזרה קצרה", 5], ["מדברים בקול", 10], ["תרגול בקול", 12], ["תוכנית לטיול", 15]], "prompt": "תכנן לי יום טיול בגליל לזוג בני 68 עם שני נכדים בני 6 ו־9. מעט הליכה, הרבה הפסקות ומקום טוב לארוחת צהריים.", "tip": "הוא לא הבין אותי? מדברים לאט, משפט אחד בכל פעם."}, {"n": "03", "t": "עורך הדין הפרטי שלכם", "ic": "scales", "d": "מבינים מסמכים וטפסים ומנסחים פנייה רשמית, תוך שמירה על פרטיות.", "out": "טיוטת מכתב רשמי", "steps": [["חזרה קצרה", 5], ["מזכיר אישי לכתיבה", 8], ["מסבירים מסמך", 12], ["מכתב רשמי", 17]], "prompt": "כתוב מכתב רשמי ומנומס למחלקת הגבייה בעירייה. חויבתי פעמיים בארנונה על חודש מרץ ואני מבקש החזר. השאר מקום לשם, לכתובת ולמספר הנכס.", "tip": "לא כותבים בצ׳אט תעודת זהות, חשבון בנק או סיסמה. את הפרטים משלימים לבד."}, {"n": "04", "t": "שוקיסטים בוואטסאפ המשפחתי!", "ic": "image", "d": "יוצרים תמונות וגלויות ממילים, מדמיון ומזיכרונות, ושולחים למשפחה.", "out": "גלויה דיגיטלית אישית", "steps": [["חזרה קצרה", 5], ["מילים שהופכות לתמונה", 8], ["תמונה ראשונה", 12], ["גלויה למשפחה", 17]], "prompt": "צור תמונה של שולחן שבת משפחתי עם חלות, נרות ופרחים, באור חם של ערב, בסגנון איור צבעוני. בלי טקסט בתמונה.", "tip": "מתארים במילים, והוא מצייר. לא צריך לדעת לצייר, צריך דמיון."}, {"n": "05", "t": "ג׳יימס בונד בפיג׳מה", "ic": "shield-check", "d": "מזהים הודעות פישינג והונאות ובונים כללי בטיחות אישיים.", "out": "רשימת כללי בטיחות ברשת", "steps": [["חזרה קצרה", 5], ["איך נראית הונאה", 12], ["בודקים הודעה חשודה", 12], ["הכללים שלי", 13]], "prompt": "עזור לי לכתוב 6 כללי בטיחות קצרים לשימוש בטלפון, בשפה פשוטה, לאדם בן 70. כל כלל בשורה אחת.", "tip": "שלוש שאלות לפני שלוחצים: מי שלח? מה מבקשים? למה עכשיו?"}, {"n": "06", "t": "חדר כושר לאפורים", "ic": "puzzle-piece", "d": "משחקים טריוויה עם העוזר ובונים חידון משפחתי בנושא אהוב.", "out": "חידון בנושא אהוב", "steps": [["חזרה קצרה", 5], ["שותף למשחק", 6], ["משחקים יחד", 12], ["חידון משלי", 17]], "prompt": "בנה חידון של 8 שאלות אמריקאיות על שירי ארץ ישראל הישנה, לכל המשפחה. 4 תשובות לכל שאלה, והתשובות הנכונות בסוף.", "tip": "שותף משחק שלא מתעייף, ולא מתעצבן כשמפסידים."}, {"n": "07", "t": "תופסים את המחשב על חם!", "ic": "magnifying-glass", "d": "גם בינה מלאכותית טועה. לומדים לבדוק מידע מול מקורות ומול ניסיון החיים.", "out": "כרטיסיית בדיקת מידע", "steps": [["חזרה קצרה", 5], ["למה הוא טועה?", 8], ["תופסים טעות", 14], ["כרטיסיית בדיקה", 15]], "prompt": "עזור לי לבנות כרטיסייה קצרה: 5 שאלות שאשאל את עצמי לפני שאני סומך על מידע מהאינטרנט או מבינה מלאכותית. בשפה פשוטה, שורה לכל שאלה.", "tip": "הוא לא משקר, הוא מנחש. הניסיון שלכם יתפוס אותו."}, {"n": "08", "t": "עופו על זה בעצמכם!", "ic": "rocket-launch", "d": "בוחרים משימה אישית, מיישמים את מה שלמדנו ומשתפים. מסיימים עם תעודה.", "out": "ארגז כלים אישי ותעודה", "steps": [["המסע שעברנו", 5], ["בוחרים משימה", 5], ["עובדים לבד", 20], ["מציגים וחוגגים", 12]], "prompt": "עזור לי לתכנן מסיבת יום הולדת 70 לבעלי: 20 אורחים, בבית, תקציב צנוע. תן לי רשימת משימות, תפריט פשוט וברכה קצרה שאקריא.", "tip": "הנוסחה של הקורס: מה ולמי, איך זה ייראה, בודקים ומשפרים."}];var i=0,$=function(x){return document.getElementById(x)},tabs=[].slice.call(document.querySelectorAll(".cp-tab"));function show(k,f){i=(k+D.length)%D.length;var d=D[i];$("cpN").textContent=d.n;$("cpT").textContent=d.t;$("cpD").textContent=d.d;$("cpO").textContent="התוצר: "+d.out;$("cpTip").textContent=d.tip;$("cpP").textContent="״"+d.prompt+"״";$("cpSteps").innerHTML=d.steps.map(function(s,j){return"<li><span class=\"m\">"+s[1]+" דק׳</span><span class=\"s\" style=\"--w:"+Math.round(s[1]/20*100)+"%\"><i></i></span><b>"+s[0]+"</b></li>"}).join("");tabs.forEach(function(t,j){t.classList.toggle("is-on",j===i);t.setAttribute("aria-selected",j===i)});var p=$("cpPanel");p.classList.remove("swap");void p.offsetWidth;p.classList.add("swap");if(f)tabs[i].scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}tabs.forEach(function(t){t.addEventListener("click",function(){show(+t.dataset.i,true)})});$("cpPrev").addEventListener("click",function(){show(i-1,true)});$("cpNext").addEventListener("click",function(){show(i+1,true)});show(0)})();</script>
@@ -551,6 +559,7 @@ body.a11y-contrast .chero,body.a11y-contrast .cta{background:#000}
 })();
 </script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/lead-form.js" defer></script>
 <nav class="cp-dock" aria-label="ניווט בעמוד הקורס"><a href="#how"><b>1</b>איך זה עובד</a><a href="#journey"><b>2</b>מה לומדים</a><a href="#centers"><b>3</b>למי מתאים</a><a href="#contact"><b>4</b>צרו קשר</a></nav>
 </body>
 </html>

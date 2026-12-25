@@ -610,3 +610,58 @@ body.a11y-noanim .hero-half{animation:none}
 body:has(.cp-dock){padding-bottom:84px}
 @media(max-width:860px){.cp-how-list{grid-template-columns:1fr;gap:28px}}
 @media(max-width:600px){.cp-dock{left:8px;right:8px;transform:none;justify-content:space-between;gap:2px}.cp-dock a{flex:1;flex-direction:column;gap:2px;padding:8px 2px;font-size:.78rem;white-space:normal;text-align:center;line-height:1.15}}
+
+/* pink action button */
+.btn--pink{background:linear-gradient(135deg,#D6339B,#B5217F);color:#fff;border-color:transparent}
+.btn--pink:hover{filter:brightness(1.06);color:#fff}
+/* try-it tool */
+.try{background:#0B2E33;color:#fff}
+.try-head{max-width:760px;margin-bottom:34px}
+.try-head h2{color:#fff;margin:0 0 12px;text-align:start}
+.try-head p{color:#cfe9ea;font-size:1.15rem;margin:0}
+.try-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.try-pick{display:flex;flex-direction:column;gap:28px}
+.try fieldset{border:0;margin:0;padding:0;min-width:0}
+.try legend,.try-about>span{font-weight:700;font-size:1.1rem;margin-bottom:12px;padding:0;display:flex;align-items:center;gap:10px}
+.try legend b,.try-about>span>b{width:28px;height:28px;border-radius:50%;background:#5FD4D7;color:#0B2E33;display:inline-grid;place-items:center;font-size:.95rem}
+.try-who{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.try-what{display:flex;flex-wrap:wrap;gap:10px}
+.try-pick button{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid rgba(95,212,215,.45);border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer;transition:background .2s,color .2s}
+.try-who button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px}
+.try-who button i{font-size:1.9rem}
+.try-pick button:hover{background:rgba(95,212,215,.18)}
+.try-pick button[aria-pressed=true]{background:#5FD4D7;border-color:#5FD4D7;color:#0B2E33}
+.try-about{display:block}
+.try-about input{width:100%;font:inherit;font-size:1.1rem;color:#0B2E33;background:#fff;border:2px solid #fff;border-radius:14px;padding:14px 16px}
+.try-about input::placeholder{color:#55757a}
+.try :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.try-out{background:#fff;color:#0B2E33;border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.try-cap{font-family:'Suez One',serif;font-size:1.35rem;margin:0 0 14px}
+.try-text{flex:1;min-height:232px}
+.try-text p{margin:0 0 10px;padding:8px 14px;border-radius:10px;font-size:1.1rem;line-height:1.55;overflow-wrap:anywhere}
+.try .k1{background:#E6F4F5}.try .k2{background:#fbe3f1}.try .k3{background:#cdeff0}.try .k4{background:#eef1f2}
+.try-key{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px;padding:0;font-size:.95rem}
+.try-key li{padding:3px 12px;border-radius:8px}
+.try-act{display:flex;flex-wrap:wrap;gap:10px}
+.try-act .btn--ghost{background:#fff;color:#0B2E33;border:1.5px solid #127C83}
+.try-msg{margin:14px 0 0;font-size:.98rem;color:#3d5c61}
+.try-next{margin-top:16px;padding-top:16px;border-top:1px solid #d5e8ea;font-weight:700;color:#0f6b71}
+/* guides: six cards, three per row */
+@media(min-width:961px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+#free .center{margin-top:28px;text-align:center}
+/* course interest form */
+.cp-lead{background:#0B2E33;color:#fff}
+.cp-lead-grid{display:grid;grid-template-columns:1fr minmax(0,460px);gap:48px;align-items:center}
+.cp-lead h2{color:#fff;text-align:start}.cp-lead-copy p{font-size:1.2rem;line-height:1.6;color:#d7f3f2;max-width:32em}
+.cp-lead-alt a{color:#5FD4D7}
+.cp-lead .cform{background:#fff;color:#0B2E33;display:flex;flex-direction:column;gap:14px}
+.cp-lead .cform label{display:flex;flex-direction:column;gap:6px;font-size:1.05rem}
+.cp-lead .cform input,.cp-lead .cform textarea{font:inherit;font-weight:400;font-size:1.1rem;padding:13px;width:100%}
+.cform-msg{margin:0;min-height:1.3em}.cform-msg.ok{color:#127C83;font-weight:700}
+@media(max-width:860px){.try-grid,.cp-lead-grid{grid-template-columns:1fr;gap:28px}.try-out{padding:20px}.try-act .btn{width:100%}}
+@media(max-width:600px){.try-who button{font-size:.95rem;padding:14px 4px}}
+
+.try .try-head h2,.cp-lead .cp-lead-copy h2{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.2}
+.fgrid .fthumb{aspect-ratio:16/9}
+.fthumb .vplay{inset:auto auto 10px 10px;transform:none;width:40px;height:40px;font-size:18px;background:#0B2E33}
+.fthumb .vplay i{color:#fff}
