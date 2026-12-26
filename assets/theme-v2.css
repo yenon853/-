@@ -665,3 +665,23 @@ body:has(.cp-dock){padding-bottom:84px}
 .fgrid .fthumb{aspect-ratio:16/9}
 .fthumb .vplay{inset:auto auto 10px 10px;transform:none;width:40px;height:40px;font-size:18px;background:#0B2E33}
 .fthumb .vplay i{color:#fff}
+
+/* calmer pages: hero doors, folded details */
+.hero .doors{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.hero .hero-copy{max-width:760px}
+.doors a{display:flex;align-items:center;gap:12px;height:100%;padding:16px;border-radius:18px;background:#fff;color:#0B2E33;text-decoration:none;transition:background .2s}
+.doors a:hover,.doors a:focus-visible{background:#d3f3f3}
+.doors i{font-size:2rem;color:#127C83;flex:none}
+.doors b{display:block;font-size:1.1rem;line-height:1.25}.doors small{font-size:.98rem;color:#3d5c61}
+.hero-go{display:flex;flex-wrap:wrap;gap:12px}
+.more{margin-top:20px}
+.more>summary{cursor:pointer;font-weight:700;font-size:1.1rem;color:#0f6b71;padding:12px 0;min-height:44px}
+.more--dark>summary{color:#5FD4D7}
+.ls-list a{grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.2fr) 88px;min-height:96px}
+.ls-list a p{font-size:1.1rem}
+@media(max-width:960px){.ls-list a{grid-template-columns:48px minmax(0,1fr) 56px;grid-template-areas:"num title end" ". text end"}}
+@media(max-width:600px){.ls-list a{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "text";min-height:0}
+.hero .doors{grid-template-columns:1fr;gap:8px}.doors a{padding:11px 14px}.hero-go .btn{width:100%}}
+.hero .hero-slogan{order:1}.hero .hero-copy h1{order:2}.hero .hero-copy .promise{order:3}.hero .doors{order:4}.hero .hero-go{order:5}
+@media(min-width:861px){.cphero{padding-bottom:110px}}
+.cphero .course-origin{color:#BFEFF0}
